@@ -1155,6 +1155,7 @@
           <circle class="mpin-halo" cx="36" cy="350" r="5"/><circle class="mpin" cx="36" cy="350" r="3.4"/>
           <circle class="mpin-halo" cx="297" cy="168" r="5"/><circle class="mpin" cx="297" cy="168" r="3.4"/>
           <circle class="mpin-halo" cx="42" cy="334" r="5"/><circle class="mpin" cx="42" cy="334" r="3.4"/>
+          <circle class="mpin-halo" cx="174" cy="255" r="5"/><circle class="mpin" cx="174" cy="255" r="3.4"/>
         </g>
       </svg>
       <p class="map-legend"><span class="legend-pin" aria-hidden="true"></span>公開中の温泉地（おおよその位置）<span class="legend-sep" aria-hidden="true"></span>地方はタップで選べます<span class="legend-sep" id="mapSelSep" aria-hidden="true" hidden></span><span class="legend-sel" id="mapSelLabel" hidden>選択中：<span id="mapSelName"></span></span></p>
@@ -1167,12 +1168,12 @@
           <button type="button" class="region-row live" data-region-go="kanto"><span class="r-main"><span class="r-name">関東甲信</span><span class="r-areas">草津温泉 ・ 箱根湯本 ・ 越後湯沢 ・ 野沢温泉 ・ 伊香保温泉 ・ 鬼怒川温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="hokuriku"><span class="r-main"><span class="r-name">北陸</span><span class="r-areas">山代温泉 ・ 和倉温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="tokai"><span class="r-main"><span class="r-name">東海</span><span class="r-areas">下呂温泉 ・ 熱海温泉</span></span><span class="r-status">公開中</span></button>
-          <button type="button" class="region-row live" data-region-go="kinki"><span class="r-main"><span class="r-name">近畿</span><span class="r-areas">城崎温泉 ・ 有馬温泉</span></span><span class="r-status">公開中</span></button>
+          <button type="button" class="region-row live" data-region-go="kinki"><span class="r-main"><span class="r-name">近畿</span><span class="r-areas">城崎温泉 ・ 有馬温泉 ・ 白浜温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="chugoku"><span class="r-main"><span class="r-name">中国</span><span class="r-areas">玉造温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="shikoku"><span class="r-main"><span class="r-name">四国</span><span class="r-areas">道後温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="kyushu"><span class="r-main"><span class="r-name">九州・沖縄</span><span class="r-areas">別府温泉 ・ 由布院温泉 ・ 黒川温泉 ・ 指宿温泉 ・ 那覇・国際通り</span></span><span class="r-status">公開中</span></button>
         </div>
-        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
+        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉・白浜温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
       </div>
       </div>
       <!-- STEP 2: prefectures of the chosen region, as in-page chips.
@@ -2480,6 +2481,62 @@
         {name:"麺屋二郎 指宿駅前店", signature:"特製焦がし指宿豚骨かさね味", walk:"指宿駅から徒歩約2分", late:"翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）", addr:"湊1-9-16", text:"Google評価4.1（口コミ591件）。指宿駅前のラーメン店で、看板は焦がし豚骨の「特製焦がし指宿豚骨かさね味」です。火〜土は深夜1:45まで開くので、到着が遅い日の一杯にも使えます。", night:true, x:228, y:210, lat:31.23890, lng:130.64273},
         {name:"ラーメン TAKETORA", signature:"開聞岳", walk:"指宿駅から徒歩約3分", late:"20:00まで（水〜日の夜の部17:30〜20:00・火曜定休、月曜は昼のみ）", addr:"大牟礼1-1-13", text:"Google評価4.0（口コミ1,100件）。鹿児島ラーメン王決定戦で第3回・第5回に優勝した店です。看板の「開聞岳」は、本枯節と豚ミンチをのせた一杯。夜の部は20時までなので、夕食前の一杯に向きます。", night:false, x:214, y:198, lat:31.23930, lng:130.64211}
       ]
+    },
+    {
+      id:"shirahama", name:"白浜温泉", pref:"和歌山県", region:"kinki", img:"/assets/695799d9a7d3cfa7.webp",
+      imgAlt:"白良浜の白い砂浜と円月島、断崖の海岸、湯けむりの温泉旅館とヤシの木のイラスト",
+      desc:"新大阪駅から特急くろしおで約2時間30分。白い砂浜の白良浜と、沖に浮かぶ円月島で知られる関西のリゾート温泉地です。白良浜周辺と湯崎の宿11軒と、湯上がりに歩けるラーメン2軒を掲載しました。",
+      tags:["特急くろしおで約2時間30分","日本三古泉","白良浜・円月島"],
+      innCount:11, ramenCount:2, realMap:true, mapCenterName:"白良浜", staticMap:"/assets/885656ca1d0f92b1.webp",
+      center:{label:"白良浜", x:250, y:240},
+      mapVB:"0 0 440 480", r5:25, r10:50,
+      mapCaption:"実座標で作図（約12m／px）。円は道のり換算の徒歩5分・10分圏の目安",
+      mapNote:"ピンは実際の緯度経度をもとに、白良浜を原点・北を上・約12m／pxの同じ縮尺で置いています（中心部はピンが重なるため少しずらして表示）。破線の円は道のり換算の目安で、半径は直線で約300m（徒歩5分圏）と約600m（徒歩10分圏）です。とれとれ市場・アドベンチャーワールド・白浜駅は円の外にあります。各ピンの詳細に住所とGoogleマップへのリンクを付けたので、そのまま照合できます。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#EFF6EA"/><path d="M0 0 L252 0 C228 80 244 140 218 205 C198 258 210 320 184 385 C170 420 166 450 168 480 L0 480 Z" fill="#AEDCF5"/><path d="M252 0 C228 80 244 140 218 205 C198 258 210 320 184 385" fill="none" stroke="#FFFFFF" stroke-width="10" opacity=".85"/><path d="M120 330 L196 318 L210 372 L150 402 L108 378 Z" fill="#D9A066"/><path d="M96 402 L176 388 L196 440 L128 462 L92 436 Z" fill="#C98F52"/><g fill="none" stroke="#C3CED4" stroke-linecap="round" stroke-linejoin="round"><path d="M258 470 C262 380 250 300 262 224 C270 168 262 96 276 16" stroke-width="9"/><path d="M262 214 C300 200 340 168 372 128" stroke-width="7"/><path d="M258 330 C300 322 348 330 396 344" stroke-width="7"/></g><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><path d="M258 470 C262 380 250 300 262 224 C270 168 262 96 276 16" stroke-width="5"/><path d="M262 214 C300 200 340 168 372 128" stroke-width="3.5"/><path d="M258 330 C300 322 348 330 396 344" stroke-width="3.5"/></g><g fill="#F6DDB9" stroke="#DDB98C" stroke-width="1.2"><rect x="238" y="252" width="18" height="12"/><rect x="228" y="292" width="20" height="13"/><rect x="240" y="120" width="16" height="11"/></g><ellipse cx="188" cy="160" rx="26" ry="13" fill="#B9D9A8"/><ellipse cx="188" cy="160" rx="8" ry="4.5" fill="#AEDCF5"/><g stroke="#2E7D4F" stroke-width="2.4" stroke-linecap="round"><path d="M252 292 C246 276 234 268 222 268 M252 292 C254 274 262 264 274 260 M252 292 C244 282 232 280 224 284 M252 292 C260 282 270 278 280 280"/><path d="M252 292 L252 316" stroke="#8A6B45"/></g><g><rect x="368" y="104" width="28" height="18" rx="3" fill="#FFFFFF" stroke="#43302A" stroke-width="2.2"/><text x="382" y="117" text-anchor="middle" font-size="9" font-weight="800" fill="#43302A">駅</text></g><g transform="translate(352,452)"><rect x="0" y="-4" width="16.5" height="4" fill="#43302A"/><rect x="16.5" y="-4" width="16.5" height="4" fill="#FFFFFF" stroke="#43302A" stroke-width="1"/><text x="16.5" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#43302A">1km</text></g><text x="52" y="240" font-size="10.5" font-weight="800" fill="#3FA7DC" transform="rotate(-90 52 240)">太平洋</text><text class="lbl" x="150" y="140" font-size="8.5">円月島</text><text class="lbl" x="262" y="232" font-size="8.5">白良浜</text><text class="lbl" x="150" y="292" font-size="8.5">湯崎</text><text class="lbl" x="98" y="352" font-size="8.5">千畳敷</text><text class="lbl" x="104" y="424" font-size="8.5">三段壁</text><text class="lbl" x="352" y="96" font-size="8.5">白浜駅</text><text class="lbl" x="300" y="466" font-size="8.5">空港・アドベンチャーワールド方面</text>',
+      about:"和歌山県・紀伊半島の南西部、太平洋に面した温泉地です。日本三古泉の一つに数えられ、日本書紀や万葉集に登場する「牟婁の湯」以来、1300年以上の歴史があります。中心は白い砂浜が続く白良浜で、沖には丸い海蝕洞で知られる円月島が浮かびます。南には岩畳の千畳敷と断崖の三段壁が連なり、湯崎エリアには海に面した露天風呂「崎の湯」があります。温泉街は白良浜周辺と湯崎に広がります。このページでは、楽天トラベルで掲載を確認できた宿11軒と、温泉街から歩けるラーメン2軒を紹介します。",
+      facts:[
+        {cls:"fact-spring", label:"泉質", val:"ナトリウム塩化物泉が中心（宿ごとに異なる）"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。白良浜で泳げるのは夏場で、海沿いの露天風呂と円月島の夕景は冬場も楽しめる"},
+        {cls:"fact-access", label:"アクセス", val:"新大阪駅から特急くろしおでJR白浜駅まで約2時間30分、駅から明光バスで温泉街まで約15分／羽田空港から南紀白浜空港へ直行便があり、空港から温泉街は車約10分"}
+      ],
+      spots:[
+        {name:"白良浜", meta:"温泉街の中心 ・ 海水浴は夏場", text:"約640m続く白い砂浜です。砂は石英質で白く、ハワイのワイキキビーチと姉妹浜提携を結んでいます。夏は海水浴場になり、それ以外の季節も散歩や夕景のスポットです。浜のそばには町営の外湯「白良湯」があります。", x:242, y:246, lat:33.68162, lng:135.34469},
+        {name:"円月島", meta:"白良浜の沖 ・ 夕景の名所", text:"白良浜の沖に浮かぶ小島で、中央の丸い海蝕洞に夕日が重なる景色で知られます。島には上陸できず、白良浜や臨海浦の展望スポットから眺めます。", x:186, y:162, lat:33.69006, lng:135.33646},
+        {name:"千畳敷", meta:"入場無料 ・ 岩畳の海岸", text:"太平洋の波に削られた砂岩の岩畳が約4ヘクタール広がります。岩の上を歩くことができ、夕景の名所でもあります。", x:143, y:336, lat:33.67128, lng:135.33090},
+        {name:"三段壁・三段壁洞窟", meta:"断崖の景勝地 ・ 洞窟は大人1,500円", text:"高さ約50mの断崖が連なる景勝地です。エレベーターで降りる三段壁洞窟（8:00〜16:50、大人1,500円）では、岩窟に打ち寄せる波を見られます。", x:177, y:390, lat:33.66544, lng:135.33522},
+        {name:"崎の湯", meta:"湯崎エリア ・ 入浴料500円（3歳以上）", text:"海に面した岩場の露天風呂で、白浜最古の湯とされます。営業時間は季節で変わり（10〜3月は8:00〜17:00）、湯がそのまま海へ流れ出るため石鹸やシャンプーは使えません。高波の日は休業することがあります。", x:183, y:276, lat:33.67696, lng:135.33702},
+        {name:"とれとれ市場", meta:"堅田エリア ・ 8:30〜18:30", text:"堅田漁業協同組合が直営する、西日本最大級の海鮮市場です。鮮魚や土産が並び、食事処「とれとれ横丁」（食事は17:30ごろラストオーダー）や海鮮バーベキューコーナーがあります。温泉街からはバスや車での移動になります。", x:486, y:242, lat:33.68140, lng:135.37521},
+        {name:"アドベンチャーワールド", meta:"動物園・水族館・遊園地が一体", text:"陸・海・空の約120種1,600頭の動物が暮らすテーマパークです。営業時間と入園料は時期で変わるため、公式サイトで確認してください。温泉街からはバスや車での移動になります。", x:464, y:385, lat:33.66590, lng:135.37243}
+      ],
+      course:[
+        {t:"10:30", w:"新大阪駅から特急くろしおで白浜駅へ（約2時間30分）"},
+        {t:"13:00", w:"明光バスで温泉街へ。チェックインして、まずはひと湯"},
+        {t:"14:30", w:"<b>崎の湯</b>で海を眺める露天風呂（閉館は季節で変わるので早めに）"},
+        {t:"16:30", w:"<b>白良浜</b>を散歩して、<b>円月島</b>に夕日が重なるのを待つ"},
+        {t:"18:30", w:"宿で夕食"},
+        {t:"20:15", w:"湯上がりに<b>ら〜めん幕末</b>の豚骨ら〜めん（21:00まで）。湯崎の宿なら<b>KEY NOODLE だきしめ鯛</b>の鯛担麺（21:30まで）"},
+        {t:"翌 9:00", w:"<b>千畳敷</b>の岩畳を歩く"},
+        {t:"翌 10:30", w:"<b>三段壁洞窟</b>へ（16:50まで）"},
+        {t:"翌 12:30", w:"<b>とれとれ市場</b>で海鮮ランチと土産"},
+        {t:"翌 15:00", w:"白浜駅から特急くろしおで帰路へ"}
+      ],
+      inns:[
+        {name:"白浜温泉 湯処むろべ", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F141226%2F141226.html&link_type=text", badges:[], price:"¥10,890", note:"料金は最安プランの目安（2026年11月確認）", state:"湯崎エリア ・ 海沿いの立地", addr:"1997", rating:"4.63", reviews:"631", text:"湯崎エリアにある宿です。崎の湯や千畳敷のある海岸沿いに近く、白良浜へも歩いて移動できます。", theme:[], x:240, y:308, lat:33.67430, lng:135.34342},
+        {name:"白浜温泉 ホテル川久", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F14111%2F14111.html&link_type=text", badges:[], price:"¥27,000", note:"料金は最安プランの目安（2026年11月確認）", state:"全室スイート ・ JR白浜駅から車約10分", addr:"3745", rating:"4.56", reviews:"3,839", text:"全室スイートのホテルで、「王様のビュッフェ」と呼ばれる食事が看板です。JR白浜駅からは車で約10分です。", theme:[], x:348, y:175, lat:33.68867, lng:135.35745},
+        {name:"白浜温泉 白良荘グランドホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F2909%2F2909.html&link_type=text", badges:[], price:"¥12,622", note:"料金は最安プランの目安（2026年11月確認）", state:"1929年創業 ・ 白良浜まで徒歩約30秒", addr:"868", rating:"4.51", reviews:"2,600", text:"1929年創業の老舗ホテルです。白良浜までは徒歩約30秒で、湯は含二酸化炭素-ナトリウム-塩化物強塩泉です。", theme:[], x:262, y:218, lat:33.68459, lng:135.34450},
+        {name:"インフィニート ホテル＆スパ 南紀白浜", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158742%2F158742.html&link_type=text", badges:[], price:"¥30,800", note:"料金は最安プランの目安（2026年11月確認）", state:"湯崎エリア ・ 南紀白浜空港から車約5分", addr:"2018", rating:"4.50", reviews:"732", text:"74室のホテル＆スパです。南紀白浜空港からは車で約5分で、湯崎の海岸沿いにあります。", theme:[], x:231, y:328, lat:33.67209, lng:135.34226},
+        {name:"白浜古賀の井リゾート＆スパ", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F18253%2F18253.html&link_type=text", badges:[], price:"¥16,900", note:"料金は最安プランの目安（2026年11月確認）", state:"全室オーシャンビュー ・ 172室", addr:"3212-1", rating:"4.43", reviews:"5,921", text:"全室オーシャンビューの172室のリゾートホテルです。食事はビュッフェが中心です。", theme:[], x:352, y:229, lat:33.68283, lng:135.35789},
+        {name:"浜千鳥の湯 海舟（共立リゾート）", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F68224%2F68224.html&link_type=text", badges:[], price:"¥22,482", note:"料金は最安プランの目安（2026年11月確認）", state:"湯崎エリア ・ 混浴露天風呂と貸切風呂", addr:"1698-1", rating:"4.34", reviews:"3,695", text:"共立リゾートの宿で、海を望む混浴露天風呂と貸切風呂があります。千畳敷へも歩ける距離です。", theme:["kashikiri"], x:170, y:319, lat:33.67310, lng:135.33435},
+        {name:"紀州・白浜温泉 むさし", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F19739%2F19739.html&link_type=text", badges:[], price:"¥8,800", note:"料金は最安プランの目安（2026年11月確認）", state:"白良浜まで徒歩約1分 ・ 白浜バスセンター前", addr:"868", rating:"4.31", reviews:"2,777", text:"白良浜まで徒歩約1分の148室のホテルです。白浜バスセンターの前にあり、路線バスでの移動にも便利です。", theme:[], x:248, y:212, lat:33.68459, lng:135.34450},
+        {name:"TAOYA白浜千畳（旧ホテル千畳）", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F107900%2F107900.html&link_type=text", badges:[], price:"¥14,700", note:"料金は最安プランの目安（2026年11月確認）", state:"千畳敷の近く ・ 海岸沿いの大型ホテル", addr:"1680-1", rating:"4.28", reviews:"1,931", text:"千畳敷の近くに建つ大型ホテルです。海岸沿いの散歩にも出やすい立地です。", theme:[], x:162, y:339, lat:33.67091, lng:135.33325},
+        {name:"SHIRAHAMA KEY TERRACE HOTEL SEAMORE", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F166965%2F166965.html&link_type=text", badges:[], price:"¥11,000", note:"料金は最安プランの目安（2026年11月確認）", state:"湯崎エリア ・ 160室、足湯あり", addr:"1821", rating:"4.27", reviews:"2,500", text:"160室のホテルで、足湯があります。ラーメン店「SHIRAHAMA KEY NOODLE だきしめ鯛」までは直線で約170mです。", theme:[], x:194, y:292, lat:33.67604, lng:135.33747},
+        {name:"HOTEL SHIRAHAMAKAN（白浜館）", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31661%2F31661.html&link_type=text", badges:[], price:"¥3,927", note:"料金は最安プランの目安（2026年11月確認）", state:"白良浜の近く ・ ら〜めん幕末が至近", addr:"1379", rating:"4.15", reviews:"838", text:"白良浜に近いホテルです。ら〜めん幕末 南紀白浜店がすぐ近くにあり、湯上がりの一杯に歩きやすい立地です。", theme:[], x:257, y:235, lat:33.68281, lng:135.34555},
+        {name:"温泉民宿 望海", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F50787%2F50787.html&link_type=text", badges:[], price:"¥7,100", note:"料金は最安プランの目安（2026年11月確認）", state:"温泉民宿 ・ 白良浜へ歩ける立地", addr:"2324-2", rating:"4.10", reviews:"97", text:"白良浜へ歩いて行ける温泉民宿です。", theme:[], x:246, y:278, lat:33.67751, lng:135.34419}
+      ],
+      ramens:[
+        {name:"ら〜めん幕末 南紀白浜店", signature:"豚骨ら〜めん", walk:"白浜館から徒歩約1分", late:"21:00まで（昼11:30〜14:30／夜17:00〜21:00、土日祝は通し営業）", addr:"1384-50", text:"Google評価4.2（口コミ673件）。白良浜のすぐそばのラーメン店で、看板は豚骨ら〜めんです。2019年に和歌山市内から進出しました。", night:true, x:265, y:242, lat:33.68216, lng:135.34563},
+        {name:"SHIRAHAMA KEY NOODLE だきしめ鯛", signature:"鯛担麺", walk:"SEAMOREから徒歩約2分", late:"21:30まで（火曜定休）", addr:"1779-10", text:"Google評価4.3（口コミ292件）。フレンチのシェフが手がける店で、看板は鯛の風味の担々麺「鯛担麺」です。辛さは0辛から選べ、伊勢海老のラーメンもあります。", night:true, x:194, y:310, lat:33.67453, lng:135.33742}
+      ]
     }
   ];
 
@@ -2874,7 +2931,7 @@
     { label:"関東", ids:["kusatsu","hakone","ikaho","kinugawa"] },
     { label:"中部", ids:["yuzawa","nozawa","gero","atami"] },
     { label:"北陸", ids:["yamashiro","wakura"] },
-    { label:"近畿", ids:["kinosaki","arima"] },
+    { label:"近畿", ids:["kinosaki","arima","shirahama"] },
     { label:"中国", ids:["tamatsukuri"] },
     { label:"四国", ids:["dogo"] },
     { label:"九州", ids:["beppu","yufuin","kurokawa","ibusuki"] },
@@ -2923,7 +2980,7 @@
   }
 
   /* --- deep links: each area guide has its own URL hash (#kusatsu,
-     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki) so posts can
+     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki, #shirahama) so posts can
      link straight to one area. Opening an area rewrites the hash with
      replaceState (no scroll, no extra history entry); the timeout lets a
      clicked <a href="#guide"> finish its own jump first. Section anchors
