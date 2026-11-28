@@ -1154,6 +1154,7 @@
           <circle class="mpin-halo" cx="46" cy="322" r="5"/><circle class="mpin" cx="46" cy="322" r="3.4"/>
           <circle class="mpin-halo" cx="36" cy="350" r="5"/><circle class="mpin" cx="36" cy="350" r="3.4"/>
           <circle class="mpin-halo" cx="297" cy="168" r="5"/><circle class="mpin" cx="297" cy="168" r="3.4"/>
+          <circle class="mpin-halo" cx="42" cy="334" r="5"/><circle class="mpin" cx="42" cy="334" r="3.4"/>
         </g>
       </svg>
       <p class="map-legend"><span class="legend-pin" aria-hidden="true"></span>公開中の温泉地（おおよその位置）<span class="legend-sep" aria-hidden="true"></span>地方はタップで選べます<span class="legend-sep" id="mapSelSep" aria-hidden="true" hidden></span><span class="legend-sel" id="mapSelLabel" hidden>選択中：<span id="mapSelName"></span></span></p>
@@ -1169,9 +1170,9 @@
           <button type="button" class="region-row live" data-region-go="kinki"><span class="r-main"><span class="r-name">近畿</span><span class="r-areas">城崎温泉 ・ 有馬温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="chugoku"><span class="r-main"><span class="r-name">中国</span><span class="r-areas">玉造温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="shikoku"><span class="r-main"><span class="r-name">四国</span><span class="r-areas">道後温泉</span></span><span class="r-status">公開中</span></button>
-          <button type="button" class="region-row live" data-region-go="kyushu"><span class="r-main"><span class="r-name">九州・沖縄</span><span class="r-areas">別府温泉 ・ 由布院温泉 ・ 黒川温泉 ・ 那覇・国際通り</span></span><span class="r-status">公開中</span></button>
+          <button type="button" class="region-row live" data-region-go="kyushu"><span class="r-main"><span class="r-name">九州・沖縄</span><span class="r-areas">別府温泉 ・ 由布院温泉 ・ 黒川温泉 ・ 指宿温泉 ・ 那覇・国際通り</span></span><span class="r-status">公開中</span></button>
         </div>
-        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
+        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
       </div>
       </div>
       <!-- STEP 2: prefectures of the chosen region, as in-page chips.
@@ -2422,6 +2423,63 @@
         {name:"ラーメン すーさん", signature:"チャーシューメン", walk:"鬼怒川温泉駅から徒歩約3分", late:"21:00まで（昼11:00〜14:30／夜18:00〜・水曜定休）", addr:"大原1395-101", text:"昔ながらのあっさり醤油ラーメンの店です。看板はチャーシューメンで、自家製の手作り餃子も評判。夜の部は21時までなので、夕食の前か、早めの〆の一杯に向きます。", night:false, x:228, y:134, lat:36.82524, lng:139.71615},
         {name:"お食事処 一富士", signature:"みそラーメン", walk:"滝地区 ・ 鬼怒川温泉あさやから徒歩約1分", late:"24:00まで（L.O.23:30・木曜と第1・第3水曜定休）", addr:"滝804", text:"滝地区の食事処。醤油・みそ・タンメン・チャーシューメンなど、ラーメンのメニューが一通り揃い、看板はみそラーメンです。夜は24時まで開くので、滝地区の宿に泊まった日の湯上がりの〆に歩けます。", night:true, x:257, y:20, lat:36.83550, lng:139.71940}
       ]
+    },
+    {
+      id:"ibusuki", name:"指宿温泉", pref:"鹿児島県", region:"kyushu", img:"/assets/5067873779e09942.webp",
+      imgAlt:"錦江湾の砂浜でパラソルの下で砂むし温泉を楽しむ浴衣姿の人たちと、ヤシの木、湯けむりの温泉旅館、開聞岳のイラスト",
+      desc:"鹿児島中央駅から特急で約50分。錦江湾に面した指宿の名物は、海岸の地熱で温まった砂に体を埋める砂むし温泉です。駅前と湯の浜の宿10軒と、湯上がりに歩けるラーメン3軒を掲載しました。",
+      tags:["特急で約50分","砂むし温泉","薩摩富士・開聞岳"],
+      innCount:10, ramenCount:3, realMap:true, mapCenterName:"砂むし会館「砂楽」", staticMap:"/assets/cd533b315ec6f6ec.webp",
+      center:{label:"砂むし会館「砂楽」", x:250, y:240},
+      mapVB:"0 0 440 480", r5:10, r10:20,
+      mapCaption:"実座標で作図（約30m／px）。円は道のり換算の徒歩5分・10分圏の目安",
+      mapNote:"ピンは実際の緯度経度をもとに、砂むし会館「砂楽」を原点・北を上・約30m／pxの同じ縮尺で置いています（中心部はピンが重なるため少しずらして表示）。破線の円は道のり換算の目安で、半径は直線で約300m（徒歩5分圏）と約600m（徒歩10分圏）です。知林ヶ島・池田湖・開聞岳・長崎鼻・西大山駅・たまて箱温泉は円の外にあります。各ピンの詳細に住所とGoogleマップへのリンクを付けたので、そのまま照合できます。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#EFF6EA"/><path d="M296 0 C286 80 306 150 292 230 C282 292 300 360 288 480 L440 480 L440 0 Z" fill="#AEDCF5"/><path d="M296 0 C286 80 306 150 292 230 C282 292 300 360 288 480" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".6"/><path d="M60 480 L104 396 L148 480 Z" fill="#B9D9A8"/><path d="M104 396 L118 424 L90 424 Z" fill="#8FBF7F"/><g fill="none" stroke="#C3CED4" stroke-linecap="round" stroke-linejoin="round"><path d="M262 470 C258 380 266 300 258 226 C252 168 258 96 250 20" stroke-width="9"/><path d="M254 210 C220 218 180 224 130 228" stroke-width="7"/><path d="M258 330 C210 344 160 356 110 372" stroke-width="7"/></g><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><path d="M262 470 C258 380 266 300 258 226 C252 168 258 96 250 20" stroke-width="5"/><path d="M254 210 C220 218 180 224 130 228" stroke-width="3.5"/><path d="M258 330 C210 344 160 356 110 372" stroke-width="3.5"/></g><g fill="#F6DDB9" stroke="#DDB98C" stroke-width="1.2"><rect x="238" y="252" width="18" height="12"/><rect x="228" y="292" width="20" height="13"/><rect x="238" y="120" width="16" height="11"/></g><g stroke="#2E7D4F" stroke-width="2.4" stroke-linecap="round"><path d="M196 268 C190 252 178 244 166 244 M196 268 C198 250 206 240 218 236 M196 268 C188 258 176 256 168 260 M196 268 C204 258 214 254 224 256"/><path d="M196 268 L196 292" stroke="#8A6B45"/></g><g><rect x="206" y="192" width="28" height="18" rx="3" fill="#FFFFFF" stroke="#43302A" stroke-width="2.2"/><text x="220" y="205" text-anchor="middle" font-size="9" font-weight="800" fill="#43302A">駅</text></g><g transform="translate(352,452)"><rect x="0" y="-4" width="16.5" height="4" fill="#43302A"/><rect x="16.5" y="-4" width="16.5" height="4" fill="#FFFFFF" stroke="#43302A" stroke-width="1"/><text x="16.5" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#43302A">1km</text></g><text x="392" y="240" font-size="10.5" font-weight="800" fill="#3FA7DC" transform="rotate(90 392 240)">錦江湾</text><text class="lbl" x="150" y="206" font-size="8.5">指宿駅</text><text class="lbl" x="238" y="238" font-size="8.5">湯の浜</text><text class="lbl" x="66" y="386" font-size="8.5">開聞岳</text><text class="lbl" x="30" y="466" font-size="8.5">山川・長崎鼻方面</text>',
+      about:"鹿児島県・薩摩半島の南東部、錦江湾に面した温泉地です。海岸の砂浜の下から温泉が湧き、地熱で温まった砂に体を埋める「砂むし温泉」が名物で、泉質はナトリウム塩化物泉です。温泉街は指宿駅前と海岸沿いの湯の浜に広がり、館内で砂むしができる宿も多くあります。周辺には「薩摩富士」と呼ばれる開聞岳、九州最大の池田湖、干潮時に砂州でつながる知林ヶ島、薩摩半島最南端の長崎鼻などの景勝地が点在します。このページでは、楽天トラベルで掲載を確認できた宿10軒と、温泉街から歩けるラーメン3軒を紹介します。",
+      facts:[
+        {cls:"fact-spring", label:"泉質", val:"ナトリウム塩化物泉"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。知林ヶ島の砂州は3〜10月の大潮・中潮の干潮時に出現"},
+        {cls:"fact-access", label:"アクセス", val:"鹿児島中央駅からJR指宿枕崎線の特急で約50分／車は九州自動車道・谷山ICから約50分"}
+      ],
+      spots:[
+        {name:"砂むし会館「砂楽」", meta:"湯の浜の海岸沿い ・ 砂むし大人1,500円（浴衣込み）", addr:"湯の浜5-25-18", text:"海岸の地熱で温まった砂に、浴衣姿で体を埋める砂むし温泉の専用施設です。営業は8:30〜21:00（受付は20:00まで、平日12:00〜13:00は受付休止）で、特別期間は大人2,000円になります。7月と12月にメンテナンス休館があります。", x:250, y:232, lat:31.22982, lng:130.65195},
+        {name:"ヘルシーランド露天風呂「たまて箱温泉」", meta:"山川エリア ・ 大人900円", addr:"山川福元3340-2", text:"開聞岳と東シナ海を望む露天風呂で、男女日替わりです。2025年11月にリニューアルしました。営業は9:30〜19:30（受付は19:00まで）、木曜定休です。", x:140, y:413, lat:31.18315, lng:130.61727},
+        {name:"知林ヶ島", meta:"3〜10月の干潮時に砂州が出現", text:"指宿の沖に浮かぶ無人島です。3〜10月の大潮・中潮の干潮時に、約800mの砂州「ちりりんロード」が現れて歩いて渡れます。必ずつながることから、縁結びの島とも呼ばれます。渡れる日時は事前に潮見表で確認してください。", x:329, y:68, lat:31.27642, lng:130.67690},
+        {name:"池田湖", meta:"九州最大のカルデラ湖", text:"周囲約15km、最大水深233mの九州最大の湖です。湖の向こうに開聞岳を望む景色で知られます。", x:-21, y:227, lat:31.23333, lng:130.56667},
+        {name:"開聞岳", meta:"標高924m ・ 日本百名山", text:"円錐形の山容から「薩摩富士」と呼ばれる活火山です。日本百名山の一つで、登山道が整備されています。指宿の市街地や錦江湾からも姿を望めます。", x:-143, y:424, lat:31.18000, lng:130.52833},
+        {name:"長崎鼻・龍宮神社", meta:"薩摩半島の最南端", text:"薩摩半島の南端にある岬です。浦島太郎伝説ゆかりの龍宮神社があり、貝殻に願いを書いて奉納する風習があります。岬からは開聞岳と海を望めます。", x:42, y:516, lat:31.15528, lng:130.58667},
+        {name:"西大山駅", meta:"JR日本最南端の駅", text:"JR指宿枕崎線の無人駅で、JRグループで最も南にある駅です。ホームの正面に開聞岳が望め、駅前には菜の花色の「幸せの黄色いポスト」があります。", x:10, y:386, lat:31.19028, lng:130.57639}
+      ],
+      course:[
+        {t:"11:00", w:"鹿児島中央駅から特急で指宿駅へ（約50分）"},
+        {t:"12:00", w:"駅前の<b>TAKETORA</b>で「開聞岳」"},
+        {t:"13:30", w:"チェックインして、まずはひと湯"},
+        {t:"15:00", w:"<b>砂むし会館「砂楽」</b>で砂むし温泉（受付は20:00まで）"},
+        {t:"17:30", w:"湯の浜の海岸沿いを散歩"},
+        {t:"18:30", w:"宿で夕食"},
+        {t:"20:30", w:"湯上がりに<b>二代目南州ラーメン</b>の鹿児島豚骨。駅前の宿なら<b>麺屋二郎 指宿駅前店</b>へ（火〜土は翌1:45まで）"},
+        {t:"翌 9:30", w:"<b>たまて箱温泉</b>で開聞岳を望む露天風呂"},
+        {t:"翌 11:30", w:"<b>西大山駅</b>で開聞岳と黄色いポスト"},
+        {t:"翌 13:00", w:"<b>長崎鼻・龍宮神社</b>へ。貝殻に願いを書いて奉納"},
+        {t:"翌 15:30", w:"指宿駅から特急で帰路へ"}
+      ],
+      inns:[
+        {name:"指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F56748%2F56748.html&link_type=text", badges:[], price:"¥19,250", note:"料金は最安プランの目安（2026年11月確認）", state:"指宿駅からタクシー約13分 ・ 全棟露天風呂つきの離れ宿", addr:"十二町6771-6", rating:"4.67", reviews:"267", text:"森の中に点在する離れの宿です。全棟に露天風呂が付き、温泉水プールのある棟もあります。指宿駅からはタクシーで約13分です。", theme:["roten"], x:165, y:218, lat:31.23568, lng:130.62529},
+        {name:"指宿温泉 いぶすき秀水園", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F15962%2F15962.html&link_type=text", badges:[], price:"¥25,300", note:"料金は最安プランの目安（2026年11月確認）", state:"砂むし会館「砂楽」まで徒歩約4分 ・ 料理の宿", addr:"湯の浜5-27-27", rating:"4.66", reviews:"566", text:"「プロが選ぶ日本のホテル・旅館100選」の料理部門で長年1位に選ばれてきた料理旅館です。砂むし会館「砂楽」までは徒歩約4分で、庭園と源泉かけ流しの湯があります。", theme:[], x:246, y:252, lat:31.22809, lng:130.65221},
+        {name:"指宿温泉 夫婦露天風呂の宿 吟松", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F49347%2F49347.html&link_type=text", badges:[], price:"¥14,300", note:"料金は最安プランの目安（2026年11月確認）", state:"砂むし会館「砂楽」まで徒歩約2分 ・ 9階に天空野天風呂", addr:"湯の浜5-26-29", rating:"4.59", reviews:"1,618", text:"9階の「天空野天風呂」から錦江湾を一望できる宿です。源泉かけ流しの湯は、メタケイ酸を含むナトリウム塩化物泉。砂むし会館「砂楽」の隣にあり、露天風呂つきの客室もあります。", theme:["roten"], x:258, y:240, lat:31.22827, lng:130.65281},
+        {name:"指宿温泉 指宿ロイヤルホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F10832%2F10832.html&link_type=text", badges:[], price:"¥10,450", note:"料金は最安プランの目安（2026年11月確認）", state:"高台の立地 ・ 錦江湾を一望", addr:"十二町4232-1", rating:"4.52", reviews:"1,689", text:"高台に建つホテルで、客室や露天風呂から錦江湾と大隅半島を望めます。", theme:[], x:244, y:284, lat:31.21797, lng:130.65001},
+        {name:"鹿児島 砂むし温泉 指宿白水館", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F12529%2F12529.html&link_type=text", badges:[], price:"¥14,630", note:"料金は最安プランの目安（2026年11月確認）", state:"指宿駅から無料送迎バスあり ・ 館内に砂むし温泉", addr:"東方12126-12", rating:"4.49", reviews:"2,537", text:"広い松林の敷地に建つ大型旅館です。館内で砂むし温泉が体験でき、大浴場「元禄風呂」など湯めぐりも楽しめます。指宿駅からはタクシーで約7分、無料送迎バスもあります。", theme:[], x:261, y:151, lat:31.25383, lng:130.65552},
+        {name:"指宿温泉 こらんの湯 錦江楼", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F76346%2F76346.html&link_type=text", badges:[], price:"¥14,100", note:"料金は最安プランの目安（2026年11月確認）", state:"宮ヶ浜駅から徒歩約9分 ・ メタケイ酸の湯", addr:"西方4507", rating:"4.25", reviews:"622", text:"全室が錦江湾に面した旅館です。湯はメタケイ酸を含むナトリウム塩化物泉で、貸切露天風呂もあります。最寄りの宮ヶ浜駅からは徒歩約9分です。", theme:["kashikiri"], x:168, y:80, lat:31.27315, lng:130.62603},
+        {name:"指宿温泉 指宿海上ホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31707%2F31707.html&link_type=text", badges:[], price:"¥9,927", note:"料金は最安プランの目安（2026年11月確認）", state:"湯の浜の海岸沿い ・ 館内に砂蒸し風呂", addr:"十二町3750", rating:"4.17", reviews:"932", text:"錦江湾に面したホテルで、館内には砂蒸し風呂と天然砂の足湯、展望大浴場があります。砂むし会館「砂楽」へも海岸沿いに歩けます。", theme:[], x:262, y:256, lat:31.22701, lng:130.65361},
+        {name:"料理自慢の宿 指宿温泉ホテル翔月", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F4870%2F4870.html&link_type=text", badges:[], price:"¥8,360", note:"料金は最安プランの目安（2026年11月確認）", state:"指宿駅から徒歩約15分 ・ 黒豚料理が看板", addr:"湯の浜2-12-7", rating:"4.16", reviews:"724", text:"黒豚しゃぶしゃぶや黒豚とんこつ煮など、黒豚料理が看板の宿です。指宿駅からは徒歩約15分で、砂むし温泉へは送迎があります。二代目南州ラーメンまでも歩ける立地です。", theme:[], x:248, y:216, lat:31.23471, lng:130.64956},
+        {name:"指宿温泉 指宿フェニックスホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F14036%2F14036.html&link_type=text", badges:[], price:"¥8,800", note:"料金は最安プランの目安（2026年11月確認）", state:"全室オーシャンビュー ・ 館内で砂蒸し温泉", addr:"十二町4320", rating:"3.95", reviews:"1,701", text:"全室から錦江湾を望む大型ホテルです。館内で砂蒸し温泉が楽しめ、貸切の家族風呂もあります。", theme:["kashikiri"], x:225, y:284, lat:31.21788, lng:130.64403},
+        {name:"指宿砂むし温泉 指宿シーサイドホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31775%2F31775.html&link_type=text", badges:[], price:"¥7,500", note:"料金は最安プランの目安（2026年11月確認）", state:"指宿駅からタクシー約5分 ・ 館内で砂むし温泉", addr:"十町1912", rating:"3.63", reviews:"847", text:"海岸沿いに建つホテルで、館内で砂むし温泉が体験できます。指宿駅からはタクシーで約5分です。", theme:[], x:251, y:173, lat:31.24802, lng:130.65241}
+      ],
+      ramens:[
+        {name:"二代目南州ラーメン", signature:"鹿児島豚骨ラーメン", walk:"ホテル翔月から徒歩約2分", late:"21:30まで（夜の部17:30〜21:30・木曜定休）", addr:"湯の浜3-8-5", text:"Google評価4.2（口コミ271件）。湯の浜のラーメン店で、鹿児島豚骨のラーメンと自家製の担担麺が看板です。ホテル翔月からは直線で約160mです。", night:true, x:232, y:228, lat:31.23507, lng:130.64795},
+        {name:"麺屋二郎 指宿駅前店", signature:"特製焦がし指宿豚骨かさね味", walk:"指宿駅から徒歩約2分", late:"翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）", addr:"湊1-9-16", text:"Google評価4.1（口コミ591件）。指宿駅前のラーメン店で、看板は焦がし豚骨の「特製焦がし指宿豚骨かさね味」です。火〜土は深夜1:45まで開くので、到着が遅い日の一杯にも使えます。", night:true, x:228, y:210, lat:31.23890, lng:130.64273},
+        {name:"ラーメン TAKETORA", signature:"開聞岳", walk:"指宿駅から徒歩約3分", late:"20:00まで（水〜日の夜の部17:30〜20:00・火曜定休、月曜は昼のみ）", addr:"大牟礼1-1-13", text:"Google評価4.0（口コミ1,100件）。鹿児島ラーメン王決定戦で第3回・第5回に優勝した店です。看板の「開聞岳」は、本枯節と豚ミンチをのせた一杯。夜の部は20時までなので、夕食前の一杯に向きます。", night:false, x:214, y:198, lat:31.23930, lng:130.64211}
+      ]
     }
   ];
 
@@ -2819,7 +2877,7 @@
     { label:"近畿", ids:["kinosaki","arima"] },
     { label:"中国", ids:["tamatsukuri"] },
     { label:"四国", ids:["dogo"] },
-    { label:"九州", ids:["beppu","yufuin","kurokawa"] },
+    { label:"九州", ids:["beppu","yufuin","kurokawa","ibusuki"] },
     { label:"沖縄", ids:["naha"] }
   ];
   function renderAreaPicker(){
@@ -2865,7 +2923,7 @@
   }
 
   /* --- deep links: each area guide has its own URL hash (#kusatsu,
-     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa) so posts can
+     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki) so posts can
      link straight to one area. Opening an area rewrites the hash with
      replaceState (no scroll, no extra history entry); the timeout lets a
      clicked <a href="#guide"> finish its own jump first. Section anchors
