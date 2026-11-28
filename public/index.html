@@ -1157,6 +1157,7 @@
           <circle class="mpin-halo" cx="297" cy="168" r="5"/><circle class="mpin" cx="297" cy="168" r="3.4"/>
           <circle class="mpin-halo" cx="42" cy="334" r="5"/><circle class="mpin" cx="42" cy="334" r="3.4"/>
           <circle class="mpin-halo" cx="174" cy="255" r="5"/><circle class="mpin" cx="174" cy="255" r="3.4"/>
+          <circle class="mpin-halo" cx="286" cy="166" r="5"/><circle class="mpin" cx="286" cy="166" r="3.4"/>
         </g>
       </svg>
       <p class="map-legend"><span class="legend-pin" aria-hidden="true"></span>公開中の温泉地（おおよその位置）<span class="legend-sep" aria-hidden="true"></span>地方はタップで選べます<span class="legend-sep" id="mapSelSep" aria-hidden="true" hidden></span><span class="legend-sel" id="mapSelLabel" hidden>選択中：<span id="mapSelName"></span></span></p>
@@ -1165,7 +1166,7 @@
         <p class="map-side-title">地方の一覧（地図からも選べます）</p>
         <div class="region-list">
           <button type="button" class="region-row live" data-region-go="hokkaido"><span class="r-main"><span class="r-name">北海道</span><span class="r-areas">登別温泉</span></span><span class="r-status">公開中</span></button>
-          <button type="button" class="region-row live" data-region-go="tohoku"><span class="r-main"><span class="r-name">東北</span><span class="r-areas">鳴子温泉 ・ 銀山温泉</span></span><span class="r-status">公開中</span></button>
+          <button type="button" class="region-row live" data-region-go="tohoku"><span class="r-main"><span class="r-name">東北</span><span class="r-areas">鳴子温泉 ・ 銀山温泉 ・ 蔵王温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="kanto"><span class="r-main"><span class="r-name">関東甲信</span><span class="r-areas">草津温泉 ・ 箱根湯本 ・ 越後湯沢 ・ 野沢温泉 ・ 伊香保温泉 ・ 鬼怒川温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="hokuriku"><span class="r-main"><span class="r-name">北陸</span><span class="r-areas">あわら温泉 ・ 山代温泉 ・ 和倉温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="tokai"><span class="r-main"><span class="r-name">東海</span><span class="r-areas">下呂温泉 ・ 熱海温泉</span></span><span class="r-status">公開中</span></button>
@@ -1174,7 +1175,7 @@
           <button type="button" class="region-row live" data-region-go="shikoku"><span class="r-main"><span class="r-name">四国</span><span class="r-areas">道後温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="kyushu"><span class="r-main"><span class="r-name">九州・沖縄</span><span class="r-areas">別府温泉 ・ 由布院温泉 ・ 黒川温泉 ・ 指宿温泉 ・ 那覇・国際通り</span></span><span class="r-status">公開中</span></button>
         </div>
-        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（あわら温泉・山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉・白浜温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
+        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉・蔵王温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（あわら温泉・山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉・白浜温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
       </div>
       </div>
       <!-- STEP 2: prefectures of the chosen region, as in-page chips.
@@ -2592,6 +2593,59 @@
         {name:"なん・なん亭 あわら本店", signature:"もやしラーメン", walk:"温泉街の北寄り・舟津", late:"23:00まで（10:00〜・L.O.22:45・火曜定休）", addr:"舟津10-29", text:"自家製麺のラーメンと定食の店です。看板はもやしラーメンと肉生姜醤油ラーメンで、地元で知られる「ふくカツ丼」もあります。23時まで開くので、遅い夕食の受け皿にもなります。", night:true, x:224, y:118, lat:36.229280, lng:136.193726},
         {name:"麺屋もみじ", signature:"醤油とんこつラーメン", walk:"温泉街の北・二面", late:"21:00まで（夜の部17:00〜・水曜定休）", addr:"二面46-3", text:"二面地区のラーメン店です。看板は醤油とんこつラーメンで、夜の部は17:00から21:00までです。越前あわら温泉 長谷川など北側の宿から歩けます。", night:false, x:258, y:142, lat:36.228997, lng:136.194898}
       ]
+    },
+    {
+      id:"zao", name:"蔵王温泉", pref:"山形県", region:"tohoku", img:"/assets/4a0af6627e3323fc.webp", foodName:"夜の一杯",
+      imgAlt:"雪の蔵王温泉街と湯けむり、樹氷の蔵王連峰とロープウェイ、御釜の湖と渓流沿いの大露天風呂のイラスト",
+      desc:"標高約880mの山あいに広がる、強酸性の硫黄泉で知られる古湯です。冬は樹氷とスキー、春から秋は大露天風呂と御釜が看板です。温泉街の宿11軒と、夜に開く食の受け皿3軒を掲載しました。",
+      tags:["強酸性の硫黄泉","冬の樹氷とスキー","開湯約1900年と伝わる古湯"],
+      innCount:11, ramenCount:3, realMap:true, mapCenterName:"蔵王温泉バスターミナル", staticMap:"/assets/513a50ffd2ffffc5.webp",
+      center:{label:"蔵王温泉バスターミナル", x:220, y:240},
+      mapVB:"0 0 440 480", r5:50, r10:100,
+      mapCaption:"実座標で作図（約6m／px）。円は道のり換算の徒歩5分・10分圏の目安",
+      mapNote:"ピンは実際の緯度経度をもとに、蔵王温泉バスターミナルを原点・北を上・約6m／pxの同じ縮尺で置いています（中心部はピンが重なるため少しずらして表示）。破線の円は道のり換算の目安で、半径は直線で約300m（徒歩5分圏）と約600m（徒歩10分圏）です。御釜と地蔵山頂駅（樹氷）は円の外にあり、この図では方向に合わせて右端に置いています。各ピンの詳細に住所とGoogleマップへのリンクを付けたので、そのまま照合できます。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/><g fill="#DCEBF5"><rect x="0" y="0" width="150" height="92"/><rect x="298" y="0" width="142" height="82"/><rect x="0" y="382" width="128" height="98"/><rect x="322" y="402" width="118" height="78"/></g><g fill="#D8EBD9"><rect x="24" y="112" width="88" height="58"/><rect x="332" y="118" width="84" height="54"/><rect x="38" y="298" width="78" height="46"/></g><path d="M440 296 C360 306 300 322 220 330 C140 338 60 344 0 352 L0 372 C80 364 160 356 240 348 C320 340 380 326 440 316 Z" fill="#AEDCF5"/><path d="M241 346 C290 380 340 420 380 480 L404 480 C366 414 308 372 252 340 Z" fill="#FFFFFF"/><g fill="none" stroke="#C3CED4" stroke-linecap="round" stroke-linejoin="round"><path d="M272 480 C274 400 268 320 274 240 C277 170 270 90 274 0" stroke-width="9"/><path d="M0 250 C110 244 300 246 440 238" stroke-width="9"/><path d="M96 302 C180 332 300 332 440 320" stroke-width="7"/><path d="M120 128 C220 116 330 118 440 106" stroke-width="7"/></g><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><path d="M272 480 C274 400 268 320 274 240 C277 170 270 90 274 0" stroke-width="5"/><path d="M0 250 C110 244 300 246 440 238" stroke-width="5"/><path d="M96 302 C180 332 300 332 440 320" stroke-width="3.5"/><path d="M120 128 C220 116 330 118 440 106" stroke-width="3.5"/></g><path d="M241 346 L428 322" fill="none" stroke="#8A97A3" stroke-width="2.5" stroke-dasharray="7 5"/><g fill="#FFFFFF" stroke="#43302A" stroke-width="1.8"><rect x="300" y="330" width="13" height="10" rx="2"/><rect x="356" y="326" width="13" height="10" rx="2"/></g><ellipse cx="416" cy="428" rx="17" ry="8" fill="#7FC8A9"/><g fill="#F6DDB9" stroke="#DDB98C" stroke-width="1.2"><rect x="238" y="254" width="18" height="12"/><rect x="192" y="204" width="20" height="13"/><rect x="148" y="238" width="16" height="11"/></g><g><rect x="204" y="230" width="32" height="18" rx="3" fill="#FFFFFF" stroke="#43302A" stroke-width="2.2"/><text x="220" y="243" text-anchor="middle" font-size="9" font-weight="800" fill="#43302A">バス</text></g><g transform="translate(24,452)"><rect x="0" y="-4" width="83" height="4" fill="#43302A"/><rect x="83" y="-4" width="83" height="4" fill="#FFFFFF" stroke="#43302A" stroke-width="1"/><text x="83" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#43302A">1km</text></g><text x="64" y="330" font-size="10.5" font-weight="800" fill="#3FA7DC" transform="rotate(-90 64 330)">三沢川</text><text class="lbl" x="330" y="46" font-size="8.5">蔵王連峰</text><text class="lbl" x="112" y="152" font-size="8.5">松尾山</text><text class="lbl" x="292" y="142" font-size="8.5">高湯通り</text><text class="lbl" x="240" y="226" font-size="8.5">湯の香通り</text><text class="lbl" x="330" y="310" font-size="8.5">蔵王ロープウェイ</text><text class="lbl" x="392" y="452" font-size="8.5">御釜</text><text class="lbl" x="292" y="466" font-size="8.5">山形駅方面</text>',
+      about:"山形県山形市の蔵王連峰の西麓、標高約880mに広がる温泉地です。開湯は約1900年前にさかのぼると伝わり、かつては「高湯」と呼ばれ、奥州三高湯のひとつに数えられました。泉質は強酸性の硫黄泉で、白濁した湯が特徴です。温泉街は高湯通りと湯の香通りを中心に宿が連なり、上湯・下湯・川原湯の3つの共同浴場があります。冬は蔵王ロープウェイで上がる地蔵山頂の樹氷と、温泉街に隣接するスキー場が看板で、春から秋は渓流沿いの蔵王温泉大露天風呂と、蔵王エコーライン経由の御釜が目的地になります。このページでは、楽天トラベルで掲載を確認できた宿11軒と、夜に歩ける食の受け皿3軒を紹介します。",
+      facts:[
+        {cls:"fact-spring", label:"泉質", val:"強酸性の硫黄泉（酸性・含硫黄-アルミニウム-硫酸塩・塩化物泉）。白濁した湯です"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。樹氷の見頃は例年1月から2月頃。御釜と蔵王温泉大露天風呂は冬季休業・通行止めのため、対象は春から秋です"},
+        {cls:"fact-access", label:"アクセス", val:"東京駅から山形新幹線「つばさ」でJR山形駅まで約2時間半、山形駅前から山交バスの蔵王温泉行きで約37分、終点の蔵王温泉バスターミナル下車。冬季は積雪や路面凍結でバスが遅れることがあるため、時間に余裕を持ってください"}
+      ],
+      spots:[
+        {name:"蔵王温泉大露天風呂", meta:"渓流沿いの大露天風呂 ・ 冬季休業", addr:"蔵王温泉", text:"渓流沿いの森の中にある、上下2段の大きな岩風呂です。一度に200人ほどが入れる広さで、白濁の源泉かけ流しの湯です。平日9:30〜17:00、土日祝日は9:30〜18:00で、11月下旬から4月上旬は冬期休業です。", x:339, y:265, lat:38.166088, lng:140.401881},
+        {name:"御釜", meta:"五色岳の火口湖 ・ 冬季は通行止め", addr:"蔵王エコーライン経由・刈田岳山頂付近", text:"五色岳の火口湖で、湖水の色が天候によって変わることから「五色沼」とも呼ばれます。蔵王エコーラインと蔵王ハイラインを経由して行きます。エコーラインは冬季に閉鎖されるため、冬は行けません。", x:430, y:395, lat:38.136430, lng:140.449536},
+        {name:"樹氷", meta:"蔵王ロープウェイ ・ 見頃は例年1月から2月頃", addr:"地蔵山頂駅周辺", text:"蔵王連峰のアオモリトドマツが雪と氷に覆われる現象です。蔵王ロープウェイで地蔵山頂駅まで上がると、山頂一帯に広がる樹氷原を見られます。見頃は例年1月から2月頃です。", x:430, y:320, lat:38.154735, lng:140.431084},
+        {name:"蔵王温泉スキー場", meta:"温泉街に隣接するスキー場", addr:"蔵王温泉 上の台エリア", text:"温泉街に隣接するスキー場です。上の台、中央、パラダイスなど複数のゲレンデがロープウェイやリフトでつながっています。宿から歩いてゲレンデに出られるエリアもあります。", x:420, y:352, lat:38.161317, lng:140.407735},
+        {name:"蔵王ロープウェイ", meta:"山麓駅から地蔵山頂駅まで", addr:"蔵王温泉（山麓駅）", text:"山麓駅から樹氷高原駅を経て、地蔵山頂駅までを結ぶロープウェイです。山頂駅からは蔵王連峰の山並みを望めます。樹氷の季節のほか、夏のハイキングの起点にもなります。", x:241, y:346, lat:38.161696, lng:140.395171},
+        {name:"共同浴場（上湯・下湯・川原湯）", meta:"温泉街の3つの共同浴場", addr:"高湯通り・湯の香通り", text:"温泉街には上湯、下湯、川原湯の3つの共同浴場があります。いずれも木造の素朴な湯小屋で、源泉かけ流しの湯を地元の人と旅人が使います。上湯は高湯通りの一番奥、おおみや旅館の目の前にあります。", x:274, y:210, lat:38.168676, lng:140.397446}
+      ],
+      course:[
+        {t:"13:00", w:"JR山形駅から山交バスで蔵王温泉バスターミナルへ（約37分）。チェックインして、まずは宿の湯でひと湯"},
+        {t:"15:30", w:"高湯通りを歩いて<b>共同浴場（上湯）</b>の湯小屋を見て、渓流沿いの<b>蔵王温泉大露天風呂</b>へ（冬季は休業）"},
+        {t:"18:30", w:"宿で夕食"},
+        {t:"20:30", w:"温泉街へ。<b>ZAO stand MY</b>のラーメンか、<b>湯けむり屋台つまみ</b>で山形牛と地酒（どちらも22:00まで。桃園酒家は21:00まで）"},
+        {t:"翌 9:00", w:"<b>蔵王ロープウェイ</b>で地蔵山頂駅へ。冬は<b>樹氷</b>、ほかの季節は蔵王連峰の眺め"},
+        {t:"翌 12:00", w:"冬は<b>蔵王温泉スキー場</b>の上の台ゲレンデへ。春から秋は蔵王エコーライン経由で<b>御釜</b>へ（冬季は閉鎖）"},
+        {t:"翌 15:00", w:"バスターミナルから山交バスで山形駅へ（約37分）。冬は積雪で遅れることがあるため、余裕を持って"}
+      ],
+      inns:[
+        {name:"蔵王国際ホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F5723%2F5723.html&link_type=text", badges:[], price:"¥13,860", note:"料金は最安プランの目安（2026年11月確認）", state:"全51室 ・ 総木造りの大浴場「八右衛門の湯」", addr:"蔵王温泉933", rating:"4.72", reviews:"1,585", text:"総木造りの大浴場「八右衛門の湯」が看板の宿です。湯は源泉かけ流しで、貸切風呂もあります。温泉街の南寄り、スキー場方面にあります。", theme:["kashikiri"], x:270, y:329, lat:38.162661, lng:140.397148},
+        {name:"五感の湯つるや", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F8411%2F8411.html&link_type=text", badges:[], price:"¥9,900", note:"料金は最安プランの目安（2026年11月確認）", state:"全41室 ・ 全プラン個室または部屋食", addr:"蔵王温泉710", rating:"4.54", reviews:"715", text:"蔵王温泉バスターミナルの目の前にある宿です。全プランで食事は個室または部屋食です。源泉かけ流しの有料貸切風呂は、宿泊者は1泊1回50分まで無料で使えます。", theme:["kashikiri","heya-shoku"], x:227, y:238, lat:38.167522, lng:140.394152},
+        {name:"蔵王・和歌の宿 わかまつや", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F12587%2F12587.html&link_type=text", badges:[], price:"¥18,000", note:"料金は最安プランの目安（2026年11月確認）", state:"全21室 ・ 自家源泉100%かけ流し", addr:"蔵王温泉951-1", rating:"4.75", reviews:"836", text:"1655年創業と伝わる、歌人・斎藤茂吉ゆかりの宿です。湯は自家源泉100%かけ流しで、貸切家族風呂は無料です。バスターミナルからは徒歩約3分で、到着時に電話をすれば送迎もあります。", theme:["kashikiri"], x:262, y:247, lat:38.167083, lng:140.396604},
+        {name:"おおみや旅館", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F5722%2F5722.html&link_type=text", badges:[], price:"¥10,500", note:"料金は最安プランの目安（2026年11月確認）", state:"全館畳敷き ・ 100%源泉かけ流し", addr:"蔵王温泉46", rating:"4.47", reviews:"1,359", text:"全館畳敷きの旅館です。湯は自家源泉の100%源泉かけ流しで、目の前には共同浴場の上湯があります。高湯通りの一番奥にあります。", theme:[], x:277, y:217, lat:38.168650, lng:140.397627},
+        {name:"蔵王温泉 吉田屋", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196554%2F196554.html&link_type=text", badges:[], price:"¥8,250", note:"料金は最安プランの目安（2026年11月確認）", state:"全19室 ・ 名湯一門高見屋グループ", addr:"蔵王温泉13", rating:"4.09", reviews:"163", text:"名湯一門高見屋グループの旅館です。源泉かけ流しの湯は24時間入れ、夕食は米の娘ぶたのしゃぶしゃぶと蔵王名物ジンギスカンから選べます。グループ8施設の湯めぐりが無料です。", theme:[], x:267, y:221, lat:38.168448, lng:140.396902},
+        {name:"蔵王四季のホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F16423%2F16423.html&link_type=text", badges:[], price:"¥10,500", note:"料金は最安プランの目安（2026年11月確認）", state:"離れ湯「百八歩」 ・ 2つの泉質", addr:"蔵王温泉1272", rating:"4.74", reviews:"1,586", text:"温泉街の南はずれにあるホテルです。木造の離れ湯「百八歩」が看板で、2つの泉質の湯を楽しめます。日帰り入浴にも対応しています。", theme:[], x:203, y:367, lat:38.160580, lng:140.392552},
+        {name:"深山荘 高見屋", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F38534%2F38534.html&link_type=text", badges:[], price:"¥28,500", note:"料金は最安プランの目安（2026年11月確認）", state:"創業300年 ・ 高湯通りの奥の高台", addr:"蔵王温泉54", rating:"4.61", reviews:"605", text:"創業300年の老舗です。高湯通りの一番奥の高台にあり、築100年以上の木造建築が残ります。玄関まで石段が約20段あり、館内にエレベーターはありません。", theme:[], x:283, y:215, lat:38.168756, lng:140.398031},
+        {name:"最上高湯 善七乃湯", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F8084%2F8084.html&link_type=text", badges:[], price:"¥17,000", note:"料金は最安プランの目安（2026年11月確認）", state:"全34室 ・ 無料の貸切風呂5つ", addr:"蔵王温泉825", rating:"4.44", reviews:"564", text:"無料の貸切風呂が5つある宿です。ペット専用の貸切風呂「ほたるの湯」があり、ペット同伴で泊まれる客室もあります。", theme:["kashikiri"], x:308, y:227, lat:38.168144, lng:140.399740},
+        {name:"名湯舎 創", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162736%2F162736.html&link_type=text", badges:[], price:"¥10,000", note:"料金は最安プランの目安（2026年11月確認）", state:"名湯一門高見屋グループ ・ 自家源泉100%", addr:"蔵王温泉48", rating:"4.17", reviews:"838", text:"名湯一門高見屋グループの宿です。自家源泉100%の湯で、大浴場と露天風呂は24時間入れます。高湯通りにあります。", theme:[], x:284, y:234, lat:38.167766, lng:140.398115},
+        {name:"源泉湯宿 蔵王プラザホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F7747%2F7747.html&link_type=text", badges:[], price:"¥10,500", note:"料金は最安プランの目安（2026年11月確認）", state:"標高約900mの高台 ・ 自家源泉100%掛け流し", addr:"蔵王温泉2", rating:"4.10", reviews:"509", text:"標高約900mの高台にあるホテルです。湯は加水・加温なしの自家源泉100%掛け流しです。バスターミナルからは徒歩約8分で、到着時に電話をすれば送迎があります。", theme:[], x:272, y:193, lat:38.169961, lng:140.397231},
+        {name:"堺屋森のホテルヴァルトベルク", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F38663%2F38663.html&link_type=text", badges:[], price:"¥10,000", note:"料金は最安プランの目安（2026年11月確認）", state:"全36室 ・ 森の中のホテル", addr:"蔵王温泉清水坂889-1", rating:"4.38", reviews:"887", text:"森の中にあるホテルです。貸切風呂があり、食事には山形の郷土料理が出ます。バスターミナルからは徒歩約15分で、送迎（要予約）もあります。", theme:["kashikiri"], x:279, y:302, lat:38.164106, lng:140.397727}
+      ],
+      ramens:[
+        {name:"ZAO stand MY", signature:"ラーメン（ディナーメニュー）", walk:"蔵王温泉バスターミナルから徒歩約2分", late:"22:00まで（ディナー17:00〜・L.O.21:30）", addr:"蔵王温泉25", text:"蔵王温泉街のレストラン＆バーです。ディナーメニューにラーメンがあり、バターチキンカレーや山形牛のメニューもあります。営業時間は公式サイトで確認しました。蔵王温泉はラーメン専門店の夜営業が少なく、掲載基準（Google評価★4.0以上・口コミ100件以上など）を通る店を確認できなかったため、このエリアは夜に開く食の店を「夜の一杯」として載せています。評価の数字は確認できなかったため表示していません。", night:true, x:244, y:237, lat:38.167569, lng:140.395376},
+        {name:"湯けむり屋台つまみ", signature:"山形牛・肉そば・鍋", walk:"温泉街の川原エリア", late:"22:00まで（11:00〜22:00）", addr:"蔵王温泉951", text:"山形酒のミュージアムに併設の屋台です。山形牛や肉そば、鍋などのメニューがあり、県内49蔵元の日本酒を扱うミュージアムが隣にあります。営業は11:00から22:00までで、公式サイトで確認しました。", night:true, x:269, y:254, lat:38.166691, lng:140.397078},
+        {name:"桃園酒家", signature:"麺料理・山形牛・ジンギスカン", walk:"高湯通りの入口そば", late:"21:00まで（夜18:00〜・月曜は夜営業なし）", addr:"蔵王温泉33", text:"温泉街の中華料理店です。夜の営業は18:00から21:00までで、月曜は夜営業がありません。地元の麺料理のほか、山形牛やジンギスカンのメニューがあります。", night:true, x:261, y:229, lat:38.168002, lng:140.396477}
+      ]
     }
   ];
 
@@ -2982,7 +3036,7 @@
      The Japan map above keeps its own region keys; this list only drives the picker. */
   var PICKER_GROUPS = [
     { label:"北海道", ids:["noboribetsu"] },
-    { label:"東北", ids:["naruko","ginzan"] },
+    { label:"東北", ids:["naruko","ginzan","zao"] },
     { label:"関東", ids:["kusatsu","hakone","ikaho","kinugawa"] },
     { label:"中部", ids:["yuzawa","nozawa","gero","atami"] },
     { label:"北陸", ids:["awara","yamashiro","wakura"] },
@@ -3035,7 +3089,7 @@
   }
 
   /* --- deep links: each area guide has its own URL hash (#kusatsu,
-     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki, #shirahama, #awara) so posts can
+     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki, #shirahama, #awara, #zao) so posts can
      link straight to one area. Opening an area rewrites the hash with
      replaceState (no scroll, no extra history entry); the timeout lets a
      clicked <a href="#guide"> finish its own jump first. Section anchors
