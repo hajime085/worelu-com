@@ -1158,6 +1158,7 @@
           <circle class="mpin-halo" cx="42" cy="334" r="5"/><circle class="mpin" cx="42" cy="334" r="3.4"/>
           <circle class="mpin-halo" cx="174" cy="255" r="5"/><circle class="mpin" cx="174" cy="255" r="3.4"/>
           <circle class="mpin-halo" cx="286" cy="166" r="5"/><circle class="mpin" cx="286" cy="166" r="3.4"/>
+          <circle class="mpin-halo" cx="246" cy="201" r="5"/><circle class="mpin" cx="246" cy="201" r="3.4"/>
         </g>
       </svg>
       <p class="map-legend"><span class="legend-pin" aria-hidden="true"></span>公開中の温泉地（おおよその位置）<span class="legend-sep" aria-hidden="true"></span>地方はタップで選べます<span class="legend-sep" id="mapSelSep" aria-hidden="true" hidden></span><span class="legend-sel" id="mapSelLabel" hidden>選択中：<span id="mapSelName"></span></span></p>
@@ -1167,7 +1168,7 @@
         <div class="region-list">
           <button type="button" class="region-row live" data-region-go="hokkaido"><span class="r-main"><span class="r-name">北海道</span><span class="r-areas">登別温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="tohoku"><span class="r-main"><span class="r-name">東北</span><span class="r-areas">鳴子温泉 ・ 銀山温泉 ・ 蔵王温泉</span></span><span class="r-status">公開中</span></button>
-          <button type="button" class="region-row live" data-region-go="kanto"><span class="r-main"><span class="r-name">関東甲信</span><span class="r-areas">草津温泉 ・ 箱根湯本 ・ 越後湯沢 ・ 野沢温泉 ・ 伊香保温泉 ・ 鬼怒川温泉</span></span><span class="r-status">公開中</span></button>
+          <button type="button" class="region-row live" data-region-go="kanto"><span class="r-main"><span class="r-name">関東甲信</span><span class="r-areas">草津温泉 ・ 箱根湯本 ・ 越後湯沢 ・ 野沢温泉 ・ 白馬 ・ 伊香保温泉 ・ 鬼怒川温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="hokuriku"><span class="r-main"><span class="r-name">北陸</span><span class="r-areas">あわら温泉 ・ 山代温泉 ・ 和倉温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="tokai"><span class="r-main"><span class="r-name">東海</span><span class="r-areas">下呂温泉 ・ 熱海温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="kinki"><span class="r-main"><span class="r-name">近畿</span><span class="r-areas">城崎温泉 ・ 有馬温泉 ・ 白浜温泉</span></span><span class="r-status">公開中</span></button>
@@ -1175,7 +1176,7 @@
           <button type="button" class="region-row live" data-region-go="shikoku"><span class="r-main"><span class="r-name">四国</span><span class="r-areas">道後温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="kyushu"><span class="r-main"><span class="r-name">九州・沖縄</span><span class="r-areas">別府温泉 ・ 由布院温泉 ・ 黒川温泉 ・ 指宿温泉 ・ 那覇・国際通り</span></span><span class="r-status">公開中</span></button>
         </div>
-        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉・蔵王温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・伊香保温泉・鬼怒川温泉）、北陸（あわら温泉・山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉・白浜温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
+        <p class="map-note" id="mapNote">公開中の地方は、北海道（登別温泉）、東北（鳴子温泉・銀山温泉・蔵王温泉）、関東甲信（草津温泉・箱根湯本・越後湯沢・野沢温泉・白馬・伊香保温泉・鬼怒川温泉）、北陸（あわら温泉・山代温泉・和倉温泉）、東海（下呂温泉・熱海温泉）、四国（道後温泉）、近畿（城崎温泉・有馬温泉・白浜温泉）、中国（玉造温泉）、九州・沖縄（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。地方を選ぶと、その地方の都道府県（STEP 2）が表示されます。</p>
       </div>
       </div>
       <!-- STEP 2: prefectures of the chosen region, as in-page chips.
@@ -2646,6 +2647,57 @@
         {name:"湯けむり屋台つまみ", signature:"山形牛・肉そば・鍋", walk:"温泉街の川原エリア", late:"22:00まで（11:00〜22:00）", addr:"蔵王温泉951", text:"山形酒のミュージアムに併設の屋台です。山形牛や肉そば、鍋などのメニューがあり、県内49蔵元の日本酒を扱うミュージアムが隣にあります。営業は11:00から22:00までで、公式サイトで確認しました。", night:true, x:269, y:254, lat:38.166691, lng:140.397078},
         {name:"桃園酒家", signature:"麺料理・山形牛・ジンギスカン", walk:"高湯通りの入口そば", late:"21:00まで（夜18:00〜・月曜は夜営業なし）", addr:"蔵王温泉33", text:"温泉街の中華料理店です。夜の営業は18:00から21:00までで、月曜は夜営業がありません。地元の麺料理のほか、山形牛やジンギスカンのメニューがあります。", night:true, x:261, y:229, lat:38.168002, lng:140.396477}
       ]
+    },
+    {
+      id:"hakuba", name:"白馬", pref:"長野県", region:"kanto", img:"/assets/5673ba7391abe307.webp",
+      imgAlt:"雪の白馬三山と八方尾根のゲレンデ、湯けむりの温泉街とジャンプ台、ラーメンのイラスト",
+      desc:"北アルプスの白馬三山を望む、長野県白馬村の温泉地です。pH11を超える強アルカリ性の白馬八方温泉で知られ、冬は八方尾根・岩岳・五竜のスキーが看板です。北城エリアの宿10軒と、夜に歩けるラーメン2軒を掲載しました。",
+      tags:["pH11超の強アルカリ泉","冬のスキーと雪見","白馬三山の眺望"],
+      innCount:10, ramenCount:2, realMap:true, mapCenterName:"白馬八方バスターミナル", staticMap:"/assets/971015703bfef496.webp",
+      center:{label:"白馬八方バスターミナル", x:200, y:240},
+      mapVB:"0 0 440 480", r5:38, r10:75,
+      mapCaption:"実座標で作図（約8m／px）。円は道のり換算の徒歩5分・10分圏の目安",
+      mapNote:"ピンは実際の緯度経度をもとに、白馬八方バスターミナルを原点・北を上・約8m／pxの同じ縮尺で置いています（中心部はピンが重なるため少しずらして表示）。破線の円は道のり換算の目安で、半径は直線で約300m（徒歩5分圏）と約600m（徒歩10分圏）です。白馬岩岳マウンテンリゾート、エイブル白馬五竜スキー場、大出公園と白馬ハイランドホテルは円の外にあり、この図では方向に合わせて図の端に置いています。各ピンの詳細に住所とGoogleマップへのリンクを付けたので、そのまま照合できます。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/><path d="M0 0 L190 0 C160 26 140 34 116 58 C96 78 70 84 44 96 C28 103 12 106 0 108 Z" fill="#FFFFFF"/><path d="M0 108 C30 96 52 78 78 62 M60 92 C84 70 104 52 132 34" fill="none" stroke="#B9CFE0" stroke-width="3" stroke-linecap="round"/><g fill="#D8EBD9"><rect x="24" y="330" width="88" height="58"/><rect x="332" y="330" width="84" height="54"/><rect x="238" y="392" width="120" height="60"/></g><path d="M40 308 L104 196 L158 308 Z" fill="#FFFFFF" opacity=".85"/><path d="M104 196 L110 308" fill="none" stroke="#C3CED4" stroke-width="3" stroke-dasharray="6 5"/><path d="M0 126 C90 116 190 122 280 116 C330 112 380 116 440 124" fill="none" stroke="#AEDCF5" stroke-width="10" stroke-linecap="round"/><path d="M392 124 C398 200 394 300 402 480" fill="none" stroke="#AEDCF5" stroke-width="10" stroke-linecap="round"/><g fill="none" stroke="#C3CED4" stroke-linecap="round" stroke-linejoin="round"><path d="M336 480 C334 400 338 300 336 200 C335 120 338 60 336 0" stroke-width="9"/><path d="M0 244 C110 240 220 242 336 240" stroke-width="8"/><path d="M200 240 C170 232 140 228 104 224" stroke-width="7"/></g><g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"><path d="M336 480 C334 400 338 300 336 200 C335 120 338 60 336 0" stroke-width="5"/><path d="M0 244 C110 240 220 242 336 240" stroke-width="4.5"/><path d="M200 240 C170 232 140 228 104 224" stroke-width="3.5"/></g><path d="M322 480 C320 400 324 300 322 200 C321 120 324 60 322 0" fill="none" stroke="#43302A" stroke-width="2.5" stroke-dasharray="8 6" opacity=".55"/><path d="M84 330 L98 318 M112 330 L98 318" fill="none" stroke="#8A97A3" stroke-width="3" stroke-linecap="round"/><g fill="#F6DDB9" stroke="#DDB98C" stroke-width="1.2"><rect x="150" y="252" width="18" height="12"/><rect x="238" y="206" width="20" height="13"/><rect x="120" y="356" width="16" height="11"/></g><g><rect x="184" y="230" width="32" height="18" rx="3" fill="#FFFFFF" stroke="#43302A" stroke-width="2.2"/><text x="200" y="243" text-anchor="middle" font-size="9" font-weight="800" fill="#43302A">バス</text></g><g transform="translate(24,452)"><rect x="0" y="-4" width="62" height="4" fill="#43302A"/><rect x="62" y="-4" width="63" height="4" fill="#FFFFFF" stroke="#43302A" stroke-width="1"/><text x="62" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#43302A">1km</text></g><text class="lbl" x="24" y="36" font-size="9">白馬三山</text><text class="lbl" x="52" y="176" font-size="8.5">八方尾根</text><text class="lbl" x="238" y="104" font-size="8.5">松川</text><text x="414" y="300" font-size="10.5" font-weight="800" fill="#3FA7DC" transform="rotate(90 414 300)">姫川</text><text class="lbl" x="346" y="262" font-size="8.5" transform="rotate(90 346 262)">国道148号</text><text class="lbl" x="300" y="226" font-size="8.5">北城・八方</text><text class="lbl" x="96" y="466" font-size="8.5">五竜方面</text><text class="lbl" x="330" y="30" font-size="8.5">岩岳方面</text>',
+      about:"長野県北安曇郡白馬村の北城を中心とする温泉地です。村内には白馬八方温泉、白馬姫川温泉など複数の源泉があり、このページでは宿が集まる北城・八方・和田野・エコーランドと駅周辺の宿を掲載しています。白馬八方温泉は、八方尾根の蛇紋岩の地層から湧くアルカリ性単純温泉で、温泉分析書のpHは11.2という日本屈指の強アルカリの湯です。冬は白馬八方尾根、白馬岩岳、エイブル白馬五竜のスキー場が村の看板で、1998年長野オリンピックの舞台になった白馬ジャンプ競技場があります。このページでは、楽天トラベルで掲載を確認できた宿10軒と、夜に歩けるラーメン2軒を紹介します。",
+      facts:[
+        {cls:"fact-spring", label:"泉質", val:"白馬八方温泉はアルカリ性単純温泉（アルカリ性低張性高温泉）。温泉分析書のpH11.2で、蛇紋岩の地層から湧く日本屈指の強アルカリの湯です。村内には白馬姫川温泉など、源泉の異なる湯もあります"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。スキーシーズンは例年12月から3月頃で、八方尾根・岩岳・五竜のスキー場が開きます。八方池へのトレッキングなど夏の登山は7月から10月頃が対象です"},
+        {cls:"fact-access", label:"アクセス", val:"東京駅から北陸新幹線で長野駅まで約1時間半、長野駅東口から特急バスの長野白馬線で白馬八方バスターミナルまで約1時間。新宿駅からは特急あずさの白馬行き直通列車（約3時間50分・本数は限られます）と、バスタ新宿からの高速バス（約4時間半）があります。車は長野自動車道の安曇野IC、上信越自動車道の長野ICから各約60分。冬季は積雪路になるため、村内の徒歩移動は滑りにくい靴で、時間に余裕を持ってください"}
+      ],
+      spots:[
+        {name:"白馬八方尾根スキー場", meta:"村の看板スキー場 ・ 長野五輪の舞台", addr:"北城（名木山ゴンドラ乗り場）", text:"白馬村の看板スキー場です。1998年長野オリンピックのアルペン滑降の舞台になりました。名木山のゴンドラでうさぎ平まで上がれます。夏は八方池へのトレッキングの起点です。", x:110, y:222, lat:36.702664, lng:137.837363},
+        {name:"白馬岩岳マウンテンリゾート", meta:"山頂テラスから白馬三山", addr:"北城岩岳", text:"ゴンドラで山頂に上がると、白馬三山を正面に望むテラス「HAKUBA MOUNTAIN HARBOR」があります。冬は白馬岩岳スノーフィールド、グリーンシーズンはマウンテンバイクなどの拠点です。", x:340, y:42, lat:36.717109, lng:137.858811},
+        {name:"エイブル白馬五竜スキー場", meta:"神城エリアのスキー場 ・ Hakuba47と共通券", addr:"白馬村神城", text:"村の南側、神城エリアのスキー場です。隣のHakuba47とは共通リフト券で行き来できます。北城の温泉街からはシャトルバスや車で約15分です。", x:132, y:452, lat:36.663668, lng:137.838752},
+        {name:"白馬ジャンプ競技場", meta:"長野五輪のジャンプ台 ・ リフトで見学可", addr:"北城3609", text:"1998年長野オリンピックのスキージャンプの会場です。ノーマルヒルとラージヒルの間にあるリフトで、スタートタワーまで上がれます。リフトの乗車時間は12月から3月は9:00から15:30です。", x:98, y:318, lat:36.695209, lng:137.837507},
+        {name:"白馬大橋", meta:"松川にかかる眺望の橋", addr:"北城（松川）", text:"岩岳方面へ向かう道の、松川にかかる橋です。橋の上から白馬三山の眺めが開けます。和田野・八方の宿からは歩いて行ける距離です。", x:208, y:150, lat:36.707977, lng:137.846470},
+        {name:"大出公園", meta:"姫川の吊橋と茅葺き屋根の古民家", addr:"北城大出", text:"姫川にかかる大出の吊橋と、茅葺き屋根の古民家、白馬三山を一緒に望める公園です。白馬駅から徒歩約15分から20分です。春は桜、秋は紅葉の時期に人が集まります。", x:426, y:298, lat:36.696731, lng:137.873683}
+      ],
+      course:[
+        {t:"13:00", w:"長野駅から特急バスで<b>白馬八方バスターミナル</b>へ（約1時間）。チェックインして、まずは宿の湯でひと湯"},
+        {t:"15:00", w:"八方エリアを歩いて<b>白馬ジャンプ競技場</b>へ。リフトでスタートタワーまで上がれます（12月から3月は9:00〜15:30）"},
+        {t:"18:00", w:"宿で夕食"},
+        {t:"19:30", w:"エコーランドへ。<b>麺屋まる玉 白馬店</b>の台湾まぜそば（水曜定休）。駅の東側の宿なら、国道148号沿いの<b>らー麺 とっつぁん</b>（20:00まで・水曜定休）"},
+        {t:"翌 8:30", w:"<b>白馬八方尾根スキー場</b>へ。ゴンドラでうさぎ平に上がり、白馬三山の眺めとスキー"},
+        {t:"翌 13:00", w:"<b>白馬岩岳マウンテンリゾート</b>の山頂テラスへ。帰りに松川にかかる<b>白馬大橋</b>からの眺め"},
+        {t:"翌 15:00", w:"白馬八方バスターミナルから特急バスで長野駅へ（約1時間）。冬は積雪で遅れることがあるため、余裕を持って"}
+      ],
+      inns:[
+        {name:"白馬東急ホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F1173%2F1173.html", badges:[], price:"¥13,950", note:"料金は最安プランの目安（2026年11月確認）", state:"露天風呂付温泉大浴場 ・ 八方バスターミナルから車で約3分", addr:"北城4688", rating:"4.58", reviews:"495", text:"白馬山麓に佇む正統派の山岳リゾートホテルです。湯は白馬八方温泉で、露天風呂付きの温泉大浴場があります。白馬八方バスターミナルからは車で約3分、白馬駅からは車で約8分で、送迎もあります。", theme:["roten"], x:134, y:170, lat:36.706763, lng:137.839227},
+        {name:"白馬樅の木ホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F28381%2F28381.html", badges:[], price:"¥24,000", note:"料金は最安プランの目安（2026年11月確認）", state:"貸切温泉と露天風呂「庄兵衛の湯」 ・ 八方尾根スキー場まで徒歩約7分", addr:"北城4683-2", rating:"4.32", reviews:"447", text:"和田野の森にあるホテルです。白馬八方温泉の露天風呂「庄兵衛の湯」と、2022年にオープンした貸切温泉があります。食事は信州の素材を使ったビュッフェです。", theme:["roten","kashikiri"], x:88, y:160, lat:36.707094, lng:137.836622},
+        {name:"白馬八方温泉 まるいし", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F30808%2F30808.html", badges:[], price:"¥9,000", note:"料金は最安プランの目安（2026年11月確認）", state:"白馬八方温泉の和風旅館 ・ 個室食あり", addr:"八方5061", rating:"4.76", reviews:"1,193", text:"八方尾根の麓にある和風旅館です。白馬八方温泉の湯と和食が看板で、個室で食事ができるプランや地酒もあります。", theme:[], x:150, y:230, lat:36.701711, lng:137.841969},
+        {name:"白馬八方温泉 しろうま荘", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F44234%2F44234.html", badges:[], price:"¥11,000", note:"料金は最安プランの目安（2026年11月確認）", state:"八方尾根スキー場まで徒歩約5分 ・ バスターミナルまで徒歩約3分", addr:"北城5004", rating:"4.73", reviews:"117", text:"白馬八方バスターミナルから徒歩約3分、八方尾根スキー場まで徒歩約5分の宿です。湯は白馬八方温泉です。", theme:[], x:182, y:220, lat:36.702578, lng:137.843388},
+        {name:"白馬八方温泉 白馬 丸金旅館", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F5940%2F5940.html", badges:[], price:"¥8,800", note:"料金は最安プランの目安（2026年11月確認）", state:"八方ゴンドラまで徒歩約7分 ・ 老舗旅館", addr:"八方5039", rating:"4.28", reviews:"163", text:"八方尾根のゴンドラリフトまで徒歩約7分で、湯は白馬八方温泉です。", theme:[], x:162, y:244, lat:36.701833, lng:137.841885},
+        {name:"ホテル ラ ヴィーニュ白馬 by 温故知新", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F192181%2F192181.html", badges:[], price:"¥26,350", note:"料金は最安プランの目安（2026年11月確認）", state:"エコーランド ・ 2024年12月オープン ・ 全38室", addr:"北城3020-1116", rating:"4.67", reviews:"15", text:"エコーランドの中心部にある、2024年12月にオープンした全38室のホテルです。麺屋まる玉 白馬店まで徒歩約2分です。", theme:[], x:191, y:366, lat:36.692428, lng:137.844920},
+        {name:"白馬八方温泉 ホテル五龍館", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F74561%2F74561.html", badges:[], price:"¥17,424", note:"料金は最安プランの目安（2026年11月確認）", state:"北アルプスを望む温泉宿 ・ 八方エリア", addr:"北城3353", rating:"4.29", reviews:"253", text:"八方エリアにある温泉宿です。北アルプスの山並みを望む立地で、白馬八方バスターミナルからも歩ける距離にあります。湯は白馬八方温泉です。", theme:[], x:170, y:280, lat:36.698631, lng:137.843007},
+        {name:"白馬姫川温泉 白馬 山のホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F2160%2F2160.html", badges:[], price:"¥9,800", note:"料金は最安プランの目安（2026年11月確認）", state:"ジャンプ台を望むクラシックホテル ・ 白馬姫川温泉", addr:"北城3477", rating:"4.30", reviews:"137", text:"白馬ジャンプ競技場を望む、欧州の山岳リゾートを思わせるクラシックなホテルです。湯は白馬姫川温泉です。", theme:[], x:124, y:348, lat:36.694234, lng:137.838069},
+        {name:"白馬姫川温泉 北アルプスを一望 ホテル白馬", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F15934%2F15934.html", badges:[], price:"¥12,500", note:"料金は最安プランの目安（2026年11月確認）", state:"北アルプスの眺望 ・ 白馬姫川温泉 ・ 創作バイキング", addr:"北城5470-1", rating:"4.41", reviews:"1,358", text:"白馬姫川温泉の宿です。北アルプスの眺望と、手作りの創作バイキングが看板です。白馬駅からは徒歩約10分です。", theme:[], x:294, y:303, lat:36.696970, lng:137.854157},
+        {name:"白馬姫川温泉 白馬ハイランドホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F68532%2F68532.html", badges:[], price:"¥12,825", note:"料金は最安プランの目安（2026年11月確認）", state:"白馬三山を望む2つの露天風呂 ・ 白馬駅から無料送迎あり", addr:"北城21582", rating:"4.26", reviews:"1,448", text:"白馬三山を一望できる2つの露天風呂がある宿です。湯は白馬姫川温泉で、料理は地消地産が看板です。JR白馬駅から徒歩約20分で、無料送迎があります。", theme:["roten","kashikiri"], x:420, y:385, lat:36.690755, lng:137.866697}
+      ],
+      ramens:[
+        {name:"麺屋まる玉 白馬店", signature:"台湾まぜそば・濃厚魚介豚骨つけ麺", walk:"エコーランドの中心部", late:"19:45まで（夜の部17:00〜・水曜定休。冬期12〜3月は21:00まで）", addr:"北城3020-1099", text:"エコーランドの複合施設MAHOROBAの1階にあるラーメン店です。名古屋発祥のフジヤマ55がプロデュースし、看板は台湾まぜそばと、濃厚魚介豚骨スープのつけ麺です。エコーランドの宿から歩けます。", night:false, x:216, y:382, lat:36.691876, lng:137.846000},
+        {name:"らー麺 とっつぁん", signature:"豚骨ラーメン", walk:"JR白馬駅から徒歩約10分 ・ 国道148号沿い", late:"20:00まで（夜の部17:00〜・水曜定休）", addr:"北城1386-1", text:"国道148号沿い、白馬駅から南へ徒歩約10分のラーメン店です。看板は12時間煮込んだ豚骨スープの豚骨ラーメンで、醤油・塩・味噌があります。白馬ハイランドホテルなど駅の東側の宿からも歩けます。", night:false, x:354, y:401, lat:36.689910, lng:137.859570}
+      ]
     }
   ];
 
@@ -3038,7 +3090,7 @@
     { label:"北海道", ids:["noboribetsu"] },
     { label:"東北", ids:["naruko","ginzan","zao"] },
     { label:"関東", ids:["kusatsu","hakone","ikaho","kinugawa"] },
-    { label:"中部", ids:["yuzawa","nozawa","gero","atami"] },
+    { label:"中部", ids:["yuzawa","nozawa","hakuba","gero","atami"] },
     { label:"北陸", ids:["awara","yamashiro","wakura"] },
     { label:"近畿", ids:["kinosaki","arima","shirahama"] },
     { label:"中国", ids:["tamatsukuri"] },
@@ -3089,7 +3141,7 @@
   }
 
   /* --- deep links: each area guide has its own URL hash (#kusatsu,
-     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki, #shirahama, #awara, #zao) so posts can
+     #hakone, #dogo, #yamashiro, #wakura, #yuzawa, #nozawa, #ikaho, #kinosaki, #gero, #beppu, #noboribetsu, #naruko, #tamatsukuri, #naha, #arima, #yufuin, #kurokawa, #ginzan, #atami, #kinugawa, #ibusuki, #shirahama, #awara, #zao, #hakuba) so posts can
      link straight to one area. Opening an area rewrites the hash with
      replaceState (no scroll, no extra history entry); the timeout lets a
      clicked <a href="#guide"> finish its own jump first. Section anchors
