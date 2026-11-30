@@ -1,0 +1,4 @@
+# 元の写真（公開しない）と、写真変換の作業環境
+photos/
+tools/.venv/
+.DS_Store
