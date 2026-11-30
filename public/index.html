@@ -464,6 +464,14 @@
   /* ---------- guide ---------- */
   /* area picker: region-grouped 2-column cards (replaces the sliding tab row) */
   .area-picker{display:grid;gap:22px;margin:2px 0 20px;}
+  /* 地方のボタンで切り替え：押した地方の温泉地だけを出す（地域が増えてもページが長くならない） */
+  .area-picker{gap:14px;}
+  .ap-tabs{display:flex;flex-wrap:wrap;gap:6px;}
+  .ap-tabs .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;}
+  .ap-tab-n{font-size:12px;font-weight:800;color:var(--mint);}
+  .ap-tabs .chip[aria-pressed="true"] .ap-tab-n{color:#fff;}
+  .ap-tab-now{width:7px;height:7px;flex:none;border-radius:50%;background:var(--pink);}
+  .ap-tabs .chip[aria-pressed="true"] .ap-tab-now{background:#fff;}
   .ap-region-name{
     display:flex;align-items:center;gap:9px;margin:0 0 10px;
     font-size:17px;font-weight:800;line-height:1.4;
@@ -4992,14 +5000,32 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       }).join("");
     }
   }
+  /* 地方のボタンで切り替える。選んでいる地方は pickerGroup。
+     ほかの場所（地図など）で温泉地が変わったら、その温泉地の地方に合わせる */
+  var pickerGroup = null, pickerArea = null;
+  function groupOfArea(id){
+    for(var i = 0; i < PICKER_GROUPS.length; i++){ if(PICKER_GROUPS[i].ids.indexOf(id) >= 0) return PICKER_GROUPS[i].label; }
+    return PICKER_GROUPS[0].label;
+  }
   function renderAreaPicker(){
     syncRegionList();
     var byId = {};
     AREAS.forEach(function(a){ byId[a.id] = a; });
-    pickerEl.innerHTML = PICKER_GROUPS.map(function(g){
-      var list = g.ids.map(function(id){ return byId[id]; }).filter(Boolean);
-      if(!list.length) return "";
-      return '<div class="ap-region"><h3 class="ap-region-name">'+esc(g.label)+'</h3><div class="ap-grid">'
+    if(pickerGroup === null || pickerArea !== state.area){ pickerGroup = groupOfArea(state.area); pickerArea = state.area; }
+    var groups = PICKER_GROUPS.map(function(g){
+      return { label:g.label, list:g.ids.map(function(id){ return byId[id]; }).filter(Boolean) };
+    }).filter(function(g){ return g.list.length; });
+    var nowGroup = groupOfArea(state.area);
+    var tabs = '<div class="ap-tabs" role="group" aria-label="地方を選ぶ">'
+      + groups.map(function(g){
+          var on = g.label === pickerGroup;
+          return '<button class="chip" type="button" data-ap-group="'+esc(g.label)+'" aria-pressed="'+on+'">'
+            + (g.label === nowGroup ? '<span class="ap-tab-now" aria-hidden="true"></span>' : '')
+            + esc(g.label)+'<span class="ap-tab-n">'+g.list.length+'</span></button>';
+        }).join("") + '</div>';
+    pickerEl.innerHTML = tabs + groups.filter(function(g){ return g.label === pickerGroup; }).map(function(g){
+      var list = g.list;
+      return '<div class="ap-region"><h3 class="ap-region-name">'+esc(g.label)+'<span class="ap-tab-n">'+list.length+'か所</span></h3><div class="ap-grid">'
         + list.map(function(a){
             var on = a.id === state.area;
             return '<button class="ap-card" type="button" data-area="'+a.id+'" aria-pressed="'+on+'">'
@@ -5014,6 +5040,8 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     }).join("");
   }
   pickerEl.addEventListener("click", function(e){
+    var t = e.target.closest("[data-ap-group]");
+    if(t){ pickerGroup = t.getAttribute("data-ap-group"); renderAreaPicker(); return; }
     var b = e.target.closest("[data-area]");
     if(b){ selectArea(b.getAttribute("data-area")); scrollToGuidePanel(); }
   });
