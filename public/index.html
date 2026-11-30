@@ -115,6 +115,15 @@
     .brand small{font-size:12px;}
     html{scroll-padding-top:92px;}
   }
+  /* 中くらいの幅（タブレットなど）では、ロゴとメニューが折れないよう少し詰める */
+  .brand > span:last-child,.navlinks a{white-space:nowrap;}
+  @media(min-width:760px) and (max-width:1023px){
+    .brand{font-size:21px;gap:10px;}
+    .brand .chick{width:50px;height:50px;}
+    .brand .chick svg{width:34px;height:34px;}
+    .navlinks{gap:0;}
+    .navlinks a{padding:10px 9px;font-size:13px;}
+  }
   .navlinks{display:none;gap:4px;}
   .navlinks a{
     text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:0;min-height:44px;display:inline-flex;align-items:center;
@@ -1162,6 +1171,16 @@
   }
   .rphoto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .35s ease;}
   @media(hover:hover){.rphoto:hover img{transform:scale(1.04);}}
+  /* 宿の写真（楽天トラベルの公式写真。押すと楽天トラベルの宿ページへ） */
+  .iphoto{display:block;position:relative;margin:-16px -16px 14px;border-bottom:2.5px solid var(--ink);background:var(--surface-2);overflow:hidden;}
+  .iphoto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease;}
+  @media(hover:hover){.iphoto:hover img{transform:scale(1.04);}}
+  @media(prefers-reduced-motion:reduce){.iphoto img{transition:none;}}
+  .iphoto-src{
+    position:absolute;right:8px;bottom:8px;padding:2px 7px;font-size:11px;font-weight:700;
+    color:#fff;background:rgba(43,30,36,.72);
+  }
+  .inn-pop-box .iphoto{margin:0 0 14px;border:2.5px solid var(--ink);}
   .rphoto-n{
     position:absolute;right:8px;bottom:8px;padding:3px 8px;font-size:12px;font-weight:800;
     color:#fff;background:var(--ink);border:2px solid #fff;
@@ -5487,10 +5506,24 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       + '<div class="cards">'+a.spots.map(function(s){ return spotCard(a, s); }).join("")+'</div>';
   }
 
+  /* 宿の写真：予約リンクに入っている楽天トラベルの宿番号から、公式写真の場所を作る。
+     写真は楽天のサーバーのものをそのまま表示し（保存・加工はしない）、楽天トラベルへのリンクで包む */
+  function innPhotoUrl(i){
+    var m = /HOTEL%2F(\d+)/.exec(i.rt || "");
+    return m ? "https://img.travel.rakuten.co.jp/share/HOTEL/" + m[1] + "/" + m[1] + ".jpg" : "";
+  }
+  function innPhotoBlock(i){
+    var u = innPhotoUrl(i);
+    if(!u) return "";
+    return '<a class="iphoto" href="'+i.rt+'" target="_blank" rel="sponsored noopener" aria-label="'+esc(i.name)+'を楽天トラベルで見る">'
+      + '<img src="'+u+'" alt="'+esc(i.name)+'の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()" />'
+      + '<span class="iphoto-src">写真：楽天トラベル</span></a>';
+  }
   function innCard(a, i, idx){
     var badges = i.badges.slice();
     if(i.threads) badges.push(["threads","Threadsで紹介", i.tpost || ""]);
     return '<article class="card">'
+      + innPhotoBlock(i)
       + '<div class="card-top"><h4>'+esc(i.name)+'</h4></div>'
       + '<div class="badges">'+badges.map(badgeHtml).join("")+'</div>'
       + (i.rating ? '<p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★'+esc(i.rating)+' <span>口コミ '+esc(i.reviews)+'件（楽天トラベル・2026年11月確認）</span></p>' : '')
@@ -5685,7 +5718,8 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     }).join("");
     innPopTitle.textContent = inn.name;
     innPopBody.innerHTML =
-      '<div class="badges">'+badges.map(badgeHtml).join("")+'</div>'
+      innPhotoBlock(inn)
+      + '<div class="badges">'+badges.map(badgeHtml).join("")+'</div>'
       + (inn.rating ? '<p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★'+esc(inn.rating)+' <span>口コミ '+esc(inn.reviews)+'件（楽天トラベル・2026年11月確認）</span></p>' : '')
       + '<p class="d-text">'+esc(inn.text)+'</p>'
       + '<div class="price-row"><span class="price">'+esc(inn.price)+'<small> 〜／1名（2名1室・目安）</small></span></div>'
