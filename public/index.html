@@ -5342,8 +5342,8 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
        original stacked order untouched. */
     panel.innerHTML = headHtml
       + (GOODS[a.id]
-          ? guideTabsHtml(a, innsHtml, foodHtml) + mapHtml + courseHtml + accessHtml
-          : mapHtml + courseHtml + innsHtml + foodHtml + accessHtml)
+          ? guideTabsHtml(a, innsHtml, foodHtml) + mapHtml + courseHtml + accessHtml + servicesHtml(a)
+          : mapHtml + courseHtml + innsHtml + foodHtml + accessHtml + servicesHtml(a))
       + '</div>';
 
     loadWeather(a);
@@ -5415,6 +5415,43 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
 
   /* --- travel goods cards: text only (Rakuten product photos may not be
      reused), plain product-page links with rel="sponsored noopener" --- */
+  var AREA_SERVICES = {
+    kusatsu: { bus: "東京・新宿から直行バスが出ているエリア。乗り換えなしで温泉街の近くまで行ける" },
+    ikaho: { bus: "東京駅から高速バスで直行できるエリア。電車より安く行ける便がある" },
+    kinosaki: { bus: "大阪・梅田から直行バスが出ているエリア。特急電車と比べて選べる",
+      exp: "着物レンタルなど、浴衣の温泉街らしい体験を探せる" },
+    atami: { bus: "東京・新宿から高速バスの便がある。電車と所要時間を比べて選べる" },
+    naha: { car: "那覇空港で借りるのが定番。国際通りから離れた海や見どころにも行きやすい" },
+    hakuba: { car: "長野駅・白馬駅周辺で借りると、八方尾根・栂池など点在するゲレンデ巡りに便利",
+      exp: "冬の白馬で楽しめる体験・アクティビティを探せる" },
+    noboribetsu: { car: "新千歳空港で借りて登別へ。地獄谷の先、カルルス方面にも足を伸ばせる" },
+    zao: { car: "山形駅周辺で借りると蔵王温泉まで山道ドライブ。冬は冬用装備の確認を" },
+    nozawa: { exp: "冬の野沢で楽しめる体験・アクティビティを探せる" }
+  };
+  var SVC_DEFS = [
+    { key:"bus", cat:"移動", title:"高速バス", btn:"楽天トラベルでバスを探す",
+      url:"https://hb.afl.rakuten.co.jp/hgc/5a2a43c7.c0e94499.5a2a43c8.dfe40ce4/?pc=https%3A%2F%2Fbus.travel.rakuten.co.jp%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" },
+    { key:"car", cat:"移動", title:"レンタカー", btn:"楽天トラベルでレンタカーを探す",
+      url:"https://hb.afl.rakuten.co.jp/hgc/5a2a36d1.161a3e77.5a2a36d2.e6955d2a/?pc=https%3A%2F%2Fcars.travel.rakuten.co.jp%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" },
+    { key:"exp", cat:"遊び", title:"観光体験・アクティビティ", btn:"楽天トラベル観光体験で探す",
+      url:"https://hb.afl.rakuten.co.jp/hgc/5a2a3510.8dfbd8dd.5a2a3511.cedf5460/?pc=https%3A%2F%2Fexperiences.travel.rakuten.co.jp%2F&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" }
+  ];
+  function servicesHtml(a){
+    var svcs = AREA_SERVICES[a.id];
+    if(!svcs) return "";
+    var cards = SVC_DEFS.filter(function(d){ return !!svcs[d.key]; }).map(function(d){
+      return '<article class="card gcard svc-card">'
+        + '<span class="g-cat">'+d.cat+'</span>'
+        + '<h4>'+d.title+'</h4>'
+        + '<p>'+esc(svcs[d.key])+'</p>'
+        + '<div class="card-foot"><a class="btn g-btn" href="'+d.url+'" target="_blank" rel="sponsored noopener">'+d.btn+'</a></div>'
+        + '</article>';
+    }).join("");
+    if(!cards) return "";
+    return '<h3 class="sub c-mint">移動と遊びの予約</h3>'
+      + '<p class="sec-sub">行き方と現地の遊びも、楽天トラベルでまとめて予約できます。このエリアで使いやすい入口だけを置いています。</p>'
+      + '<div class="goods-list">'+cards+'</div>';
+  }
   function goodsCard(g){
     return '<article class="card gcard">'
       + '<span class="g-cat">'+esc(g.cat)+'</span>'
