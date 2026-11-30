@@ -84,7 +84,14 @@ def load_areas(html):
         k += 1
     js = ("var AREAS=" + html[j:k + 1] + ";process.stdout.write(JSON.stringify(AREAS.map(a=>({id:a.id,name:a.name,pref:a.pref,"
           "places:[].concat(...['spots','inns','ramens'].map(kd=>(a[kd]||[]).map((s,i)=>({kind:kd,i,name:s.name,addr:s.addr||'',lat:s.lat,lng:s.lng}))))}))));")
-    return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    # 地域が増えるとコマンドの引数に入りきらないので、一時ファイルに書いてから node で読む
+    import tempfile, os
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+        f.write(js)
+    try:
+        return json.loads(subprocess.run(["node", f.name], capture_output=True, text=True, check=True).stdout)
+    finally:
+        os.unlink(f.name)
 
 
 # ---------------------------------------------------------------- 天気
