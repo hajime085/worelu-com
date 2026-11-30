@@ -1192,6 +1192,65 @@
   .rt-leg.d2 rect{stroke:#2F86C8;}
   .rt-leg.d2.now rect{fill:#2F86C8;stroke:var(--ink);}
   @media(prefers-reduced-motion:reduce){.rt-line.now{animation:none;}}
+  /* ===== 見どころの横スライド一覧（2026-11-30） ===== */
+  .ss{margin-top:4px;}
+  .ss-head{display:flex;align-items:center;gap:10px;}
+  .ss-head h3.sub{flex:1;min-width:0;}
+  .ss-nav{display:none;gap:8px;margin-top:18px;}
+  @media(min-width:760px) and (hover:hover){.ss-nav{display:flex;}}
+  .ss-arrow{display:grid;place-items:center;width:36px;height:36px;padding:0;cursor:pointer;color:var(--ink);background:var(--surface);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);}
+  .ss-arrow svg{width:18px;height:18px;}
+  .ss-arrow:active{transform:translate(2px,2px);box-shadow:none;}
+  .ss-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px;scrollbar-width:thin;}
+  .ss-card{
+    flex:0 0 230px;scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer;
+    font-family:inherit;color:var(--ink);background:var(--surface);border:2.5px solid var(--ink);
+    box-shadow:4px 4px 0 var(--sh);transition:transform .16s ease, box-shadow .16s ease;
+  }
+  @media(hover:hover){.ss-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh);}}
+  .ss-card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh);}
+  .ss-img{display:block;overflow:hidden;border-bottom:2.5px solid var(--ink);background:var(--surface-2);}
+  .ss-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;}
+  .ss-blank{aspect-ratio:4/3;display:grid;place-items:center;background:var(--sky-soft);color:var(--sky);}
+  .ss-blank svg{width:40px;height:40px;}
+  .ss-name{display:block;padding:10px 12px 2px;font-size:15px;font-weight:800;line-height:1.45;}
+  .ss-meta{display:block;padding:2px 12px 12px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.6;}
+  @media(max-width:559px){.ss-card{flex-basis:68vw;max-width:250px;}}
+  /* 写真が1枚もない地域は、空の枠を出さずに文字だけのカードにする */
+  .ss-textonly .ss-blank{display:none;}
+  .ss-textonly .ss-card{flex-basis:210px;border-top:6px solid var(--sky);}
+  .ss-textonly .ss-name{padding-top:12px;}
+  @media(max-width:559px){.ss-textonly .ss-card{flex-basis:60vw;}}
+  @media(prefers-reduced-motion:reduce){.ss-card{transition:none;}}
+  /* ===== 泉質・ベストシーズン・アクセス：ひとつの枠にまとめる（2026-11-30） =====
+     3つの色付きの箱をやめ、黒い枠とずらした影のひとつの枠に。項目の色は左の帯とアイコンだけに残す。
+     スマホは「項目名｜内容」の行、パソコンは横に3列。 */
+  .fact-chips{gap:0;grid-template-columns:1fr;border:2.5px solid var(--ink);background:var(--surface);box-shadow:4px 4px 0 var(--sh);}
+  .fact,.fact-spring,.fact-season,.fact-access{
+    position:relative;border:0;background:transparent;padding:12px 14px 12px 18px;
+    display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:10px;align-items:baseline;
+  }
+  .fact + .fact{border-top:2px dashed var(--line);}
+  .fact::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--fc);}
+  .fact .fact-label{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:var(--fc);}
+  .fact .fact-label::before{content:"";width:17px;height:17px;flex:none;background:currentColor;
+    -webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat;}
+  .fact .fact-val{font-size:14px;font-weight:700;line-height:1.6;color:var(--ink);}
+  .fact-spring{--fc:#2F86C8;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C8.2 7.6 5.5 11.3 5.5 14.8a6.5 6.5 0 0 0 13 0c0-3.5-2.7-7.2-6.5-12.3z' fill='black'/%3E%3C/svg%3E");}
+  .fact-season{--fc:#B07A00;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16v14H4zM4 10.5h16M8 3v5M16 3v5' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");}
+  .fact-access{--fc:#1E9C78;--fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 3h13v13.5h-13zM5.5 10.5h13M9 21l1.5-4.5M15 21l-1.5-4.5' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3Crect x='8' y='12.5' width='2.4' height='2.4' fill='black'/%3E%3Crect x='13.6' y='12.5' width='2.4' height='2.4' fill='black'/%3E%3C/svg%3E");}
+  .fact-spring .fact-label,.fact-season .fact-label,.fact-access .fact-label{color:var(--fc);}
+  @media(prefers-color-scheme:dark){
+    .fact-spring{--fc:#6CB8F0;} .fact-season{--fc:#F2C14E;} .fact-access{--fc:#5FD0A8;}
+  }
+  @media(max-width:479px){
+    .fact,.fact-spring,.fact-season,.fact-access{grid-template-columns:1fr;gap:3px;padding:10px 12px 11px 18px;}
+  }
+  @media(min-width:760px){
+    .fact-chips{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .fact,.fact-spring,.fact-season,.fact-access{grid-template-columns:1fr;gap:6px;align-content:start;padding:14px 16px 16px 20px;}
+    .fact + .fact{border-top:0;border-left:2px dashed var(--line);}
+  }
 </style>
 </head>
 <body>
@@ -4711,7 +4770,8 @@
       + '<span class="dot" style="background:var(--sun)"></span>黄色：'+foodWord(a)
       + '<span class="dot" style="background:var(--sky)"></span>青：見どころ'
       + (a.realMap ? '<br />実地図版です。ピンは実際の位置に置いています。' : '')
-      + '</p>';
+      + '</p>'
+      + spotStripHtml(a);
 
     var courseHtml =
       '<h3 class="sub c-coral">モデルコース（1泊2日）'
@@ -4992,6 +5052,40 @@
     } else {
       openPhotos(b.getAttribute("data-ph-area"), b.getAttribute("data-ph-name"), 0, b);
     }
+  });
+
+
+  /* ===== 見どころの横スライド一覧（2026-11-30） =====
+     地図の下に、その地域の見どころをカードで横に並べる。写真があれば写真、なければ名前と説明だけ。
+     カードを押すと、地図のピンを押したときと同じ説明（写真・説明・Googleマップ）が開く（data-pin を共有）。 */
+  function spotStripHtml(a){
+    if(!a.spots || !a.spots.length) return "";
+    var n = 0;
+    var cards = a.spots.map(function(s, i){
+      var ph = spotPhotos(a.id, s.name);
+      if(ph.length) n++;
+      return '<button type="button" class="ss-card' + (ph.length ? '' : ' ss-nophoto') + '" data-pin="spot-' + i + '" aria-label="' + photoAttr(s.name) + 'の説明を見る">'
+        + (ph.length
+            ? '<span class="ss-img">' + photoImg(ph[0], "240px") + '</span>'
+            : '<span class="ss-img ss-blank" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>')
+        + '<span class="ss-name">' + esc(s.name) + '</span>'
+        + '<span class="ss-meta">' + esc(s.meta || "") + '</span>'
+        + '</button>';
+    }).join("");
+    return '<div class="ss' + (n ? '' : ' ss-textonly') + '" aria-label="' + photoAttr(a.name) + 'の見どころ">'
+      + '<div class="ss-head"><h3 class="sub c-sky">見どころ<span class="h3-note">' + a.spots.length + 'か所' + (n ? '・写真' + n + '件' : '') + '</span></h3>'
+      + '<span class="ss-nav"><button type="button" class="ss-arrow" data-ss-dir="-1" aria-label="前の見どころ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>'
+      + '<button type="button" class="ss-arrow" data-ss-dir="1" aria-label="次の見どころ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></span></div>'
+      + '<div class="ss-row" role="list">' + cards + '</div>'
+      + '</div>';
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-ss-dir]");
+    if(!b) return;
+    var row = b.closest(".ss").querySelector(".ss-row");
+    var card = row.querySelector(".ss-card");
+    var step = card ? card.getBoundingClientRect().width + 12 : 240;
+    row.scrollBy({ left:step * (+b.getAttribute("data-ss-dir")) * 2, behavior:REDUCE ? "auto" : "smooth" });
   });
 
   /* --- inn detail popup --- */
