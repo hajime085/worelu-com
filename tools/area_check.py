@@ -34,7 +34,7 @@ DONE = os.path.join(ROOT, "tools", "area_check_done.json")
 UA = {"User-Agent": "konya-area-check/1.0"}
 FIX_M = 35
 WIDE = ("highway/", "natural/", "landuse/", "place/", "boundary/", "waterway/", "leisure/park", "leisure/nature_reserve",
-        "leisure/garden", "tourism/attraction", "leisure/ski", "route/", "information/", "aerialway/", "amenity/fountain")
+        "leisure/garden", "tourism/attraction", "water/", "landuse/reservoir", "leisure/ski", "route/", "information/", "aerialway/", "amenity/fountain")
 
 
 def get(url, tries=3):
@@ -244,6 +244,14 @@ def main():
         sys.exit("その地域IDはありません。ある地域：" + "、".join(sorted(ids)))
     done = json.load(open(DONE, encoding="utf-8")) if os.path.exists(DONE) else {}
     html, _ = update_weather(html, areas, only, dry)
+    # エリアガイドの地域カードの並び（PICKER_GROUPS）に入っていない地域を知らせる
+    pg = re.search(r"var PICKER_GROUPS = \[(.*?)\];", html, re.S)
+    if pg:
+        listed = set(re.findall(r'"([a-z0-9]+)"', pg.group(1)))
+        missing = [a["name"] + "（" + a["id"] + "）" for a in areas if a["id"] not in listed]
+        if missing:
+            print("※ エリアガイドの地域カードの並び（PICKER_GROUPS）に入っていない地域：" + "、".join(missing))
+            print("   public/index.html の PICKER_GROUPS の地方の ids に、北から順に足してください。")
 
     if "--all" in args:
         targets = areas
