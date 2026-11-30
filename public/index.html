@@ -4410,6 +4410,19 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       el.addEventListener("touchstart", touchGuard, { capture:true, passive:true });
       el.addEventListener("touchmove", touchGuard, { capture:true, passive:true });
     }
+    /* Wheel guard (desktop counterpart of the touch guard): while the map is
+       locked, mouse-wheel events over the map scroll the page instead of
+       zooming the map. Same pattern: stop the event in the capture phase
+       before it reaches MapLibre's own wheel listener, and do NOT
+       preventDefault, so the browser treats it as a page scroll. Clicking
+       「地図を動かす」 removes .map-locked and wheel zoom works again. */
+    if(!el._wheelGuard){
+      el._wheelGuard = true;
+      el.addEventListener("wheel", function(e){
+        if(!el.classList.contains("map-locked")) return;
+        e.stopPropagation();
+      }, { capture:true, passive:true });
+    }
     var fb = document.getElementById("realMapFallback");
     function showFallback(){
       el.style.display = "none";
