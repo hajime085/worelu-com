@@ -105,7 +105,9 @@ def weather_entry(a, AREA, AM, cache):
     lat, lng = center_of(a)
     rv = get("https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=%f&lon=%f" % (lat, lng))
     muni = rv["results"]["muniCd"]
-    c20 = muni + "00" if muni + "00" in AREA["class20s"] else [k for k in AREA["class20s"] if k.startswith(muni)][0]
+    # 政令市の区（例：名古屋市中区 23106）は、気象庁の区分けでは市（2310000）で持っているので、区で見つからなければ市で探す
+    cands = [muni + "00"] + [k for k in AREA["class20s"] if k.startswith(muni)] + [muni[:4] + "000", muni[:3] + "0000"]
+    c20 = next(k for k in cands if k in AREA["class20s"])
     c15 = AREA["class20s"][c20]["parent"]
     c10 = AREA["class15s"][c15]["parent"]
     off = AREA["class10s"][c10]["parent"]
