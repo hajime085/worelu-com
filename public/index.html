@@ -135,7 +135,7 @@
   .btn-pink{background:var(--pink);color:#fff;}
   .btn-mint{background:var(--mint);color:#fff;}
   .btn-rakuten{background:#BF0000;color:#fff;}
-  .hero-note{margin-top:16px;font-size:14px;color:var(--ink-soft);background:var(--surface-2);border:2px solid var(--line);border-radius:0;padding:10px 14px;font-weight:500;}
+  .hero-note{margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--ink-soft);font-weight:600;}
 
   /* ---------- representative areas (under hero) ---------- */
   .rep-areas{padding-top:20px;}
@@ -151,7 +151,7 @@
     h1{font-size:26px;line-height:1.24;margin-bottom:8px;}
     .hero-lead{font-size:15px;line-height:1.55;margin-bottom:12px;}
     .hero .btn{min-height:44px;padding:10px 18px;}
-    .hero-note{margin-top:10px;padding:7px 12px;}
+    .hero-note{margin-top:10px;}
     .rep-areas{padding-top:14px;}
   }
 
@@ -239,12 +239,9 @@
   .japan-map .region:focus-visible{outline:3px solid var(--pink);outline-offset:2px;}
   /* published-area pins: decoration only, clicks pass through to the region */
   .japan-map .map-pins{pointer-events:none;}
-  .japan-map .mpin{fill:var(--pink);stroke:#fff;stroke-width:1.5;pointer-events:none;}
-  .japan-map .mpin-halo{fill:#fff;opacity:.85;pointer-events:none;}
-  .map-note{
-    margin:14px 0 0;font-size:14px;font-weight:700;
-    background:var(--surface-2);border:2px solid var(--line);border-radius:0;padding:10px 14px;
-  }
+  /* 地方ごとの公開中の温泉地の数（点を並べると混み合うので、数字の丸1つにまとめる） */
+  .japan-map .mcount circle{fill:var(--pink);stroke:var(--ink);stroke-width:1.8;}
+  .japan-map .mcount text{fill:#fff;font-family:inherit;font-weight:800;font-size:10.5px;}
   /* map legend: what the pink pins mean + regions are tappable */
   .map-legend{
     display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
@@ -394,7 +391,7 @@
   /* phone: the STEP 1 list stays in the desktop side column, but the
      STEP 2 / STEP 3 blocks show under the map in normal flow */
   @media(max-width:879px){
-    .map-side .map-side-title,.map-side .region-list,.map-side .map-note{display:none;}
+    .map-side .map-side-title,.map-side .region-list{display:none;}
   }
   .pref-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;}
   .pref-pop[hidden]{display:none;}
@@ -778,7 +775,7 @@
   @media(max-width:640px){
     .wrap{padding:0 20px;}
     .sec-sub,.step3-sub,.guide-about,.area-desc,.about-card p,.card p,.post p,
-    .map-note,.memo-list li,.flow-step p,.legal-body p,.spot-pop-box p,.inn-pop-box .d-text{
+    .memo-list li,.flow-step p,.legal-body p,.spot-pop-box p,.inn-pop-box .d-text{
       line-height:1.9;
     }
     .guide-in{padding:22px 20px 26px;}
@@ -1375,7 +1372,7 @@
         <a class="btn btn-pink" href="#search"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>温泉地から<wbr>探す</a>
         <a class="btn" href="#features"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>おすすめ<wbr>特集を<wbr>見る</a>
       </div>
-      <p class="hero-note">※ 掲載の<wbr>宿・ラーメン店・<wbr>見どころは<wbr>実在の<wbr>施設で、<wbr>2026年11月に<wbr>公式サイトや<wbr>観光協会の<wbr>情報で<wbr>確認しました。<wbr>宿の<wbr>料金は<wbr>目安表示です。<br /><span class="pr-pill">PR</span>当サイトは<wbr>広告を<wbr>含みます。<wbr>宿の<wbr>リンクは<wbr>楽天トラベルの<wbr>アフィリエイトリンクです。</p>
+      <p class="hero-note"><span class="pr-pill">PR</span>当サイトは<wbr>広告<wbr>（楽天トラベルの<wbr>アフィリエイトリンク）を<wbr>含みます。</p>
     </div>
   </div>
 
@@ -1509,87 +1506,50 @@
         <!-- Tohoku -->
         <g class="region" data-region="tohoku" tabindex="0" role="button" aria-label="東北">
           <path d="M262 92 L306 88 L316 118 L306 168 L282 178 L262 156 L254 120 Z" fill="#DDF1FB"/>
-          <text x="285" y="132" text-anchor="middle" font-size="15">東北</text>
+          <text x="279" y="132" text-anchor="middle" font-size="15">東北</text>
         </g>
         <!-- Hokuriku -->
         <g class="region" data-region="hokuriku" tabindex="0" role="button" aria-label="北陸">
           <path d="M196 158 L252 148 L262 168 L240 192 L202 190 L190 172 Z" fill="#FFC24D"/>
-          <text x="226" y="176" text-anchor="middle" font-size="13">北陸</text>
+          <text x="222" y="176" text-anchor="middle" font-size="13">北陸</text>
         </g>
         <!-- Kanto-Koshin (live) -->
         <g class="region" data-region="kanto" tabindex="0" role="button" aria-label="関東甲信">
           <path d="M256 172 L306 172 L314 208 L296 244 L262 240 L248 208 Z" fill="#FFD93B"/>
-          <text x="281" y="204" text-anchor="middle" font-size="13">関東</text>
-          <text x="281" y="220" text-anchor="middle" font-size="13">甲信</text>
+          <text x="276" y="204" text-anchor="middle" font-size="13">関東</text>
+          <text x="276" y="220" text-anchor="middle" font-size="13">甲信</text>
         </g>
         <!-- Tokai (live) -->
         <g class="region" data-region="tokai" tabindex="0" role="button" aria-label="東海">
           <path d="M206 196 L258 196 L264 226 L240 248 L208 240 L198 218 Z" fill="#FFCE7A"/>
-          <text x="231" y="224" text-anchor="middle" font-size="13">東海</text>
+          <text x="226" y="224" text-anchor="middle" font-size="13">東海</text>
         </g>
         <!-- Kinki -->
         <g class="region" data-region="kinki" tabindex="0" role="button" aria-label="近畿">
           <path d="M158 200 L202 194 L206 232 L186 262 L158 250 L148 224 Z" fill="#FFF0C2"/>
-          <text x="177" y="230" text-anchor="middle" font-size="13">近畿</text>
+          <text x="172" y="230" text-anchor="middle" font-size="13">近畿</text>
         </g>
         <!-- Chugoku -->
         <g class="region" data-region="chugoku" tabindex="0" role="button" aria-label="中国">
           <path d="M66 214 L146 202 L152 226 L120 244 L74 240 L60 228 Z" fill="#E4F0D8"/>
-          <text x="106" y="228" text-anchor="middle" font-size="13">中国</text>
+          <text x="102" y="228" text-anchor="middle" font-size="13">中国</text>
         </g>
         <!-- Shikoku (live) -->
         <g class="region" data-region="shikoku" tabindex="0" role="button" aria-label="四国">
           <path d="M104 262 L176 254 L186 272 L160 288 L112 284 L98 274 Z" fill="#FFB800"/>
-          <text x="142" y="276" text-anchor="middle" font-size="13">四国</text>
+          <text x="138" y="276" text-anchor="middle" font-size="13">四国</text>
         </g>
         <!-- Kyushu (live) -->
         <g class="region" data-region="kyushu" tabindex="0" role="button" aria-label="九州・沖縄">
           <path d="M30 252 L74 246 L88 276 L76 326 L48 344 L26 318 L20 282 Z" fill="#EFB7F0"/>
-          <text x="54" y="292" text-anchor="middle" font-size="13">九州</text>
-          <text class="sub" x="54" y="308" text-anchor="middle" font-size="10">沖縄</text>
+          <text x="50" y="292" text-anchor="middle" font-size="13">九州</text>
+          <text class="sub" x="50" y="308" text-anchor="middle" font-size="10">沖縄</text>
           <circle cx="15" cy="350" r="3.2" fill="#EFB7F0" stroke="#43302A" stroke-width="1.6"/>
           <circle cx="29" cy="359" r="2.6" fill="#EFB7F0" stroke="#43302A" stroke-width="1.6"/>
           <circle cx="44" cy="364" r="2.2" fill="#EFB7F0" stroke="#43302A" stroke-width="1.6"/>
         </g>
         <!-- published-area pins (display only; clicks pass through to the region) -->
-        <g class="map-pins" aria-hidden="true">
-          <circle class="mpin-halo" cx="252" cy="58" r="5"/><circle class="mpin" cx="252" cy="58" r="3.4"/>
-          <circle class="mpin-halo" cx="272" cy="140" r="5"/><circle class="mpin" cx="272" cy="140" r="3.4"/>
-          <circle class="mpin-halo" cx="294" cy="152" r="5"/><circle class="mpin" cx="294" cy="152" r="3.4"/>
-          <circle class="mpin-halo" cx="274" cy="181" r="5"/><circle class="mpin" cx="274" cy="181" r="3.4"/>
-          <circle class="mpin-halo" cx="259" cy="194" r="5"/><circle class="mpin" cx="259" cy="194" r="3.4"/>
-          <circle class="mpin-halo" cx="270" cy="197" r="5"/><circle class="mpin" cx="270" cy="197" r="3.4"/>
-          <circle class="mpin-halo" cx="289" cy="231" r="5"/><circle class="mpin" cx="289" cy="231" r="3.4"/>
-          <circle class="mpin-halo" cx="267" cy="232" r="5"/><circle class="mpin" cx="267" cy="232" r="3.4"/>
-          <circle class="mpin-halo" cx="244" cy="162" r="5"/><circle class="mpin" cx="244" cy="162" r="3.4"/>
-          <circle class="mpin-halo" cx="208" cy="185" r="5"/><circle class="mpin" cx="208" cy="185" r="3.4"/>
-          <circle class="mpin-halo" cx="197" cy="193" r="5"/><circle class="mpin" cx="197" cy="193" r="3.4"/>
-          <circle class="mpin-halo" cx="220" cy="206" r="5"/><circle class="mpin" cx="220" cy="206" r="3.4"/>
-          <circle class="mpin-halo" cx="248" cy="234" r="5"/><circle class="mpin" cx="248" cy="234" r="3.4"/>
-          <circle class="mpin-halo" cx="170" cy="208" r="5"/><circle class="mpin" cx="170" cy="208" r="3.4"/>
-          <circle class="mpin-halo" cx="182" cy="248" r="5"/><circle class="mpin" cx="182" cy="248" r="3.4"/>
-          <circle class="mpin-halo" cx="88" cy="218" r="5"/><circle class="mpin" cx="88" cy="218" r="3.4"/>
-          <circle class="mpin-halo" cx="114" cy="268" r="5"/><circle class="mpin" cx="114" cy="268" r="3.4"/>
-          <circle class="mpin-halo" cx="76" cy="260" r="5"/><circle class="mpin" cx="76" cy="260" r="3.4"/>
-          <circle class="mpin-halo" cx="64" cy="272" r="5"/><circle class="mpin" cx="64" cy="272" r="3.4"/>
-          <circle class="mpin-halo" cx="46" cy="322" r="5"/><circle class="mpin" cx="46" cy="322" r="3.4"/>
-          <circle class="mpin-halo" cx="36" cy="350" r="5"/><circle class="mpin" cx="36" cy="350" r="3.4"/>
-          <circle class="mpin-halo" cx="297" cy="168" r="5"/><circle class="mpin" cx="297" cy="168" r="3.4"/>
-          <circle class="mpin-halo" cx="42" cy="334" r="5"/><circle class="mpin" cx="42" cy="334" r="3.4"/>
-          <circle class="mpin-halo" cx="174" cy="255" r="5"/><circle class="mpin" cx="174" cy="255" r="3.4"/>
-          <circle class="mpin-halo" cx="286" cy="166" r="5"/><circle class="mpin" cx="286" cy="166" r="3.4"/>
-          <circle class="mpin-halo" cx="246" cy="201" r="5"/><circle class="mpin" cx="246" cy="201" r="3.4"/>
-          <circle class="mpin-halo" cx="288" cy="132" r="5"/><circle class="mpin" cx="288" cy="132" r="3.4"/>
-          <circle class="mpin-halo" cx="300" cy="145" r="5"/><circle class="mpin" cx="300" cy="145" r="3.4"/>
-          <circle class="mpin-halo" cx="263" cy="148" r="5"/><circle class="mpin" cx="263" cy="148" r="3.4"/>
-          <circle class="mpin-halo" cx="296" cy="169" r="5"/><circle class="mpin" cx="296" cy="169" r="3.4"/>
-          <circle class="mpin-halo" cx="306" cy="182" r="5"/><circle class="mpin" cx="306" cy="182" r="3.4"/>
-          <circle class="mpin-halo" cx="271" cy="197" r="5"/><circle class="mpin" cx="271" cy="197" r="3.4"/>
-          <circle class="mpin-halo" cx="304" cy="202" r="5"/><circle class="mpin" cx="304" cy="202" r="3.4"/>
-          <circle class="mpin-halo" cx="291" cy="199" r="5"/><circle class="mpin" cx="291" cy="199" r="3.4"/>
-          <circle class="mpin-halo" cx="262" cy="206" r="5"/><circle class="mpin" cx="262" cy="206" r="3.4"/>
-          <circle class="mpin-halo" cx="238" cy="176" r="5"/><circle class="mpin" cx="238" cy="176" r="3.4"/>
-        </g>
+        <g class="map-pins" id="mapPins" aria-hidden="true"></g>
       </svg>
       <svg class="co-line" id="coLine" aria-hidden="true"><line id="coLineL" /><circle id="coLineDot" r="5" /></svg>
       <div class="tour" id="mapTour" role="dialog" aria-live="polite" aria-labelledby="tourText" hidden>
@@ -1604,7 +1564,7 @@
         <div class="co-list" id="coList"></div>
         <p class="co-soon" id="coSoon"></p>
       </div>
-      <p class="map-legend"><span class="legend-pin" aria-hidden="true"></span>公開中の<wbr>温泉地<wbr>（おおよその<wbr>位置）<span class="legend-sep" aria-hidden="true"></span>地方は<wbr>タップで<wbr>選べます<span class="legend-sep" id="mapSelSep" aria-hidden="true" hidden></span><span class="legend-sel" id="mapSelLabel" hidden>選択中：<span id="mapSelName"></span></span></p>
+      <p class="map-legend"><span class="legend-pin" aria-hidden="true"></span>数字は<wbr>公開中の<wbr>温泉地の<wbr>数<span class="legend-sep" aria-hidden="true"></span>地方は<wbr>タップで<wbr>選べます<span class="legend-sep" id="mapSelSep" aria-hidden="true" hidden></span><span class="legend-sel" id="mapSelLabel" hidden>選択中：<span id="mapSelName"></span></span></p>
       </div>
       <div class="map-side">
         <p class="map-side-title">地方の<wbr>一覧<wbr>（地図からも<wbr>選べます）</p>
@@ -1619,7 +1579,6 @@
           <button type="button" class="region-row live" data-region-go="shikoku"><span class="r-main"><span class="r-name">四国</span><span class="r-areas">道後温泉</span></span><span class="r-status">公開中</span></button>
           <button type="button" class="region-row live" data-region-go="kyushu"><span class="r-main"><span class="r-name">九州・沖縄</span><span class="r-areas">別府温泉 ・ 由布院温泉 ・ 黒川温泉 ・ 指宿温泉 ・ 那覇・国際通り</span></span><span class="r-status">公開中</span></button>
         </div>
-        <p class="map-note" id="mapNote">公開中の<wbr>地方は、<wbr>北海道<wbr>（登別温泉）、<wbr>東北<wbr>（鳴子温泉・銀山温泉・蔵王温泉）、<wbr>関東甲信<wbr>（草津温泉・箱根湯本・越後湯沢・野沢温泉・白馬・伊香保温泉・鬼怒川温泉）、<wbr>北陸<wbr>（あわら<wbr>温泉・山代温泉・和倉温泉）、<wbr>東海<wbr>（下呂温泉・熱海温泉）、<wbr>四国<wbr>（道後温泉）、<wbr>近畿<wbr>（城崎温泉・<wbr>有馬温泉・白浜温泉）、<wbr>中国<wbr>（玉造温泉）、<wbr>九州・沖縄<wbr>（別府温泉・由布院温泉・黒川温泉・指宿温泉・那覇・国際通り）です。<wbr>地方を<wbr>選ぶと、<wbr>その<wbr>地方の<wbr>都道府県<wbr>（STEP 2）が<wbr>表示されます。</p>
       </div>
       </div>
     </div>
@@ -4269,19 +4228,24 @@
     var order = [];
     PICKER_GROUPS.forEach(function(g){ order = order.concat(g.ids); });
     function sorted(list){ return list.slice().sort(function(a, b){ return order.indexOf(a.id) - order.indexOf(b.id); }); }
-    var parts = [];
-    document.querySelectorAll(".region-row[data-region-go]").forEach(function(row){
+        document.querySelectorAll(".region-row[data-region-go]").forEach(function(row){
       var r = row.getAttribute("data-region-go");
       var names = sorted(regionAreas(r)).map(function(a){ return a.name; });
       var el = row.querySelector(".r-areas");
       if(el) el.textContent = names.join(" ・ ");
-      if(names.length){
-        var label = row.querySelector(".r-name");
-        parts.push((label ? label.textContent : r) + "（" + names.join("・") + "）");
-      }
     });
-    var note = document.getElementById("mapNote");
-    if(note && parts.length) note.textContent = "公開中の地方は、" + parts.join("、") + "です。地方を選ぶと、その場で温泉地の一覧が開きます。";
+    /* 日本地図の数字の丸（どの地方も、名前のすぐ右に置く） */
+    var pinBox = document.getElementById("mapPins");
+    if(pinBox){
+      var POS = {hokkaido:[312,41], tohoku:[304,127], hokuriku:[246,171], kanto:[299,207], tokai:[249,219],
+                 kinki:[195,225], chugoku:[125,223], shikoku:[161,271], kyushu:[73,287]};
+      pinBox.innerHTML = Object.keys(POS).map(function(r){
+        var n = regionAreas(r).length;
+        if(!n) return "";
+        var x = POS[r][0], y = POS[r][1];
+        return '<g class="mcount"><circle cx="'+x+'" cy="'+y+'" r="8"/><text x="'+x+'" y="'+(y+3.7)+'" text-anchor="middle">'+n+'</text></g>';
+      }).join("");
+    }
   }
   function renderAreaPicker(){
     syncRegionList();
