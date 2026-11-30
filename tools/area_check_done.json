@@ -262,5 +262,30 @@
   "checked": "2026-12-01",
   "fixed": 1,
   "unsure": 5
+ },
+ "hachinohe": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 12
+ },
+ "sendai": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 10
+ },
+ "akitaeki": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 8
+ },
+ "akayu": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 12
+ },
+ "yugawara": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 12
  }
 }
