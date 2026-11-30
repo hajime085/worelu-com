@@ -701,6 +701,25 @@
     display:grid;place-items:center;color:var(--ink-soft);padding:0;
   }
   .fav svg{width:20px;height:20px;}
+  /* ラーメン店のカード：色つきの枠を重ねず、看板の一杯を主役に、ほかは表のように並べる */
+  .rc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;}
+  .rc-night{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:3px 9px;color:#fff;background:#2F3A5E;}
+  .rc-night svg{width:13px;height:13px;}
+  .rc-sig{display:block;margin:10px 0 12px;padding:10px 14px 11px;background:var(--sun-soft);border-left:6px solid var(--sun);}
+  .rc-sig-l{display:block;font-size:12px;font-weight:800;color:#9A6B00;letter-spacing:.04em;margin-bottom:2px;}
+  .rc-sig-v{display:block;font-size:17px;font-weight:800;line-height:1.45;color:var(--ink);}
+  @media (prefers-color-scheme: dark){.rc-sig-l{color:var(--sun);}}
+  .rc-info{margin:0 0 12px;}
+  .rc-info > div{display:flex;gap:10px;padding:8px 0;border-top:2px dashed var(--line);}
+  .rc-info > div:last-child{border-bottom:2px dashed var(--line);}
+  .rc-info dt{flex:none;width:6.6em;white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-soft);height:1.75em;}
+  .rc-info dt svg{width:16px;height:16px;flex:none;}
+  .rc-walk dt svg{color:var(--mint);}
+  .rc-time dt svg{color:var(--sky);}
+  .rc-inn dt svg{color:var(--pink);}
+  .rc-info dd{margin:0;flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.75;color:var(--ink);}
+  .rc-info dd span{font-weight:500;color:var(--ink-soft);}
+  .card p.rc-text{margin:0;}
   .fav.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft);}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
   .badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:0;color:#fff;word-break:keep-all;}
@@ -726,14 +745,6 @@
     display:block;text-align:center;margin-top:8px;padding:8px 4px;font-size:14px;font-weight:700;
     color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;
   }
-  .ramen-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
-  .rmeta{font-size:14px;font-weight:800;padding:6px 11px;border-radius:0;background:var(--surface);border:2px solid var(--line);display:inline-flex;align-items:center;gap:6px;}
-  .rmeta svg{width:16px;height:16px;}
-  .rmeta.walk{color:var(--mint);border-color:var(--mint);}
-  .rmeta.late{color:var(--sky);border-color:var(--sky);}
-  .signature{font-size:14px;font-weight:700;background:var(--sun-soft);border:2px solid var(--sun);border-radius:0;padding:8px 12px;margin:0 0 8px;color:var(--ink);}
-  .signature span{color:#9A6B00;font-weight:800;}
-  @media (prefers-color-scheme: dark){.signature span{color:var(--sun);}}
 
   .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px;}
   .chip{
@@ -3770,10 +3781,10 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     if(!nr) return "";
     return '<p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>'+(a.foodName ? '一番近い夜の一杯：' : '一番近いラーメン：')+'<b>'+esc(nr.item.name)+'</b>まで徒歩約'+walkMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・徒歩換算の目安）</span></p>';
   }
-  function nearInnLine(a, ramen){
+  function nearInnRow(a, ramen){
     var ni = nearestPlace(ramen, a.inns);
     if(!ni) return "";
-    return '<p class="near-line near-inn"><svg aria-hidden="true"><use href="#i-house"/></svg><span>最寄りの宿：<b>'+esc(ni.item.name)+'</b>（直線'+fmtDist(ni.dist)+'）</span></p>';
+    return '<div class="rc-inn"><dt><svg aria-hidden="true"><use href="#i-house"/></svg>近くの宿</dt><dd>'+esc(ni.item.name)+'<span>（直線'+fmtDist(ni.dist)+'）</span></dd></div>';
   }
 
   /* --- feature carousel --- */
@@ -5543,12 +5554,16 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       + phb
       + '<div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>'+esc(r.name)+'</h4>'
       + '<button class="fav'+on+'" type="button" data-fav="'+key+'" aria-label="お気に入りに追加"><svg aria-hidden="true"><use href="#'+(favs[key]?"i-heart-fill":"i-heart")+'"/></svg></button></div>'
-      + (r.threads ? '<div class="badges"><span class="badge threads">Threadsで紹介</span></div>' : '')
-      + '<p class="signature">看板の一杯：<span>'+esc(r.signature)+'</span></p>'
-      + '<div class="ramen-meta"><span class="rmeta walk"><svg aria-hidden="true"><use href="#i-walk"/></svg>'+esc(r.walk)+'</span>'
-      + '<span class="rmeta late"><svg aria-hidden="true"><use href="#i-clock"/></svg>'+esc(r.late)+'</span></div>'
-      + nearInnLine(a, r)
-      + '<p>'+esc(r.text)+'</p>'
+      + ((r.threads || r.night) ? '<div class="rc-tags">'
+          + (r.night ? '<span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span>' : '')
+          + (r.threads ? '<span class="badge threads">Threadsで紹介</span>' : '') + '</div>' : '')
+      + '<div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">'+esc(r.signature)+'</span></div>'
+      + '<dl class="rc-info">'
+      + '<div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>'+esc(r.walk)+'</dd></div>'
+      + '<div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>'+esc(r.late)+'</dd></div>'
+      + nearInnRow(a, r)
+      + '</dl>'
+      + '<p class="rc-text">'+esc(r.text)+'</p>'
       + '</article>';
   }
 
