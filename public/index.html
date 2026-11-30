@@ -5490,7 +5490,8 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
   })();
 
   /* ===== シェアボタン（2026-12-01） =====
-     スマホの共有メニュー（使える端末だけ）・X・Threads・LINE・リンクのコピー。 */
+     スマホの共有メニュー（使える端末だけ）・X・Threads・LINE・リンクのコピー。
+     リンクは /s/<id>/（tools/make_share_pages.py が作る、題と画像つきの転送ページ）。 */
   var SITE_URL = "https://worelu.com/";
   function shareBar(label, url, text){
     text = String(text).replace(/[\u200b\u00ad]/g, "");
@@ -5505,7 +5506,7 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
   }
   (function(){
     var fs = document.getElementById("footShare");
-    if(fs) fs.innerHTML = shareBar("このサイトをシェア", SITE_URL, "宿と、歩いて行けるラーメン。温泉×ラーメンのガイド｜今夜の宿と一杯");
+    if(fs) fs.innerHTML = shareBar("このサイトをシェア", SITE_URL + "s/", "宿と、歩いて行けるラーメン。温泉×ラーメンのガイド｜今夜の宿と一杯");
     document.addEventListener("click", function(e){
       var btn = e.target.closest("[data-share]");
       if(!btn) return;
@@ -5622,7 +5623,7 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       + '<h3 class="fp-h">この特集の温泉地（'+f.areas.length+'か所）</h3>'
       + '<div class="fp-areas">'+f.areas.map(function(fa, i){ return fpAreaCard(fa, i + 1); }).join("")+'</div>'
       + '<p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>'
-      + shareBar("この特集をシェア", SITE_URL + "#tokushu-" + f.id, f.title + "｜今夜の宿と一杯")
+      + shareBar("この特集をシェア", SITE_URL + "s/tokushu-" + f.id + "/", f.title + "｜今夜の宿と一杯")
       + '<h3 class="fp-h">ほかの特集</h3>'
       + '<div class="fp-others">'+others.map(function(o){
           return '<a class="fp-other" href="#tokushu-'+o.id+'" data-feature="'+o.id+'"><img src="'+o.img+'" alt="" loading="lazy" /><span><small>'+esc(o.period)+'</small>'+esc(o.title)+'</span></a>';
@@ -7197,7 +7198,7 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       + '<div class="fact-chips">'+a.facts.map(function(f){
           return '<div class="fact '+f.cls+'"><span class="fact-label">'+esc(f.label)+'</span><span class="fact-val">'+esc(f.val)+'</span></div>';
         }).join("")+'</div>'
-      + shareBar("この温泉地をシェア", SITE_URL + "#" + a.id, a.name + "（" + a.pref + "）の宿と、湯上がりに歩いて行けるラーメン｜今夜の宿と一杯");
+      + shareBar("この温泉地をシェア", SITE_URL + "s/" + a.id + "/", a.name + "（" + a.pref + "）の宿と、湯上がりに歩いて行けるラーメン｜今夜の宿と一杯");
     var wxHtml = '<section class="wx" id="wxBox" aria-label="天気予報"></section>';
 
     var mapHtml =

@@ -36,3 +36,12 @@ git add -A
 git commit -m "変更の内容"
 git push
 ```
+
+## シェア用ページ（tools/make_share_pages.py）
+
+    python3 tools/make_share_pages.py
+
+温泉地・特集ごとに `public/s/<id>/index.html`（題・説明・画像つきで、開くと `/#<id>` へ移るページ）と、
+`public/s/og/<id>.jpg`（1200×630 のシェア画像）を作る。サイトのシェアボタンはこのアドレスを使う。
+温泉地や特集を足したとき、温泉地の写真（public/img/<id>.jpg）を足したり差し替えたりしたときは、もう一度動かす。
+写真がまだない温泉地は、ちょうちんのロゴと温泉地名のカードになる。
