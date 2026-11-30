@@ -1262,6 +1262,47 @@
     .fact + .fact{border-top:0;border-left:2px dashed var(--line);}
   }
 </style>
+
+<style id="motion-20261130">
+/* ===== モーション強化 2026-11-30 =====
+   既存のPOPデザイン・色・レイアウトはそのまま。動きだけを足す。
+   速度の基本値: ボタン .2s / カード .3s / 表示 .65s / ズーム 14s */
+:root{ --mo-ease:cubic-bezier(.22,.61,.21,1); }
+/* スクロール表示（html.mo はJSが付けたときだけ＝JS無効時は全部見える） */
+html.mo .rv{ transition:opacity .65s var(--mo-ease), transform .65s var(--mo-ease); }
+html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
+/* CTAボタン: 浮き上がり＋アイコンが少し進む＋押し込み */
+.btn{ transition:transform .2s var(--mo-ease), box-shadow .2s var(--mo-ease), background-color .3s var(--mo-ease), color .3s var(--mo-ease), border-color .3s var(--mo-ease); }
+.btn .ic{ transition:transform .2s var(--mo-ease); }
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--ink); }
+  .btn:hover .ic{ transform:translateX(2px); }
+}
+.btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
+/* ガイドのトップ写真: 非常にゆっくりしたズーム */
+.guide-hero{ overflow:hidden; }
+.guide-hero img{ animation:moZoom 14s ease-in-out infinite alternate; }
+@keyframes moZoom{ from{ transform:scale(1); } to{ transform:scale(1.07); } }
+/* 地図検索: 選択の色変化をなめらかに */
+.region-row{ transition:transform .08s, background-color .3s var(--mo-ease), border-color .3s var(--mo-ease), box-shadow .3s var(--mo-ease); }
+.japan-map .region path{ transition:filter .3s var(--mo-ease); }
+.co-chip{ transition:background-color .25s var(--mo-ease), color .25s var(--mo-ease), border-color .25s var(--mo-ease); }
+/* 切り替え時の小さなフェード（吹き出しの一覧・おすすめパネル） */
+@keyframes moFade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+.co-row{ animation:moFade .35s var(--mo-ease) both; }
+.co-row:nth-child(2){ animation-delay:.04s; } .co-row:nth-child(3){ animation-delay:.08s; }
+.co-row:nth-child(4){ animation-delay:.12s; } .co-row:nth-child(5){ animation-delay:.16s; }
+.rp-grid > *{ animation:moFade .4s var(--mo-ease) both; }
+.rp-grid > *:nth-child(2){ animation-delay:.05s; } .rp-grid > *:nth-child(3){ animation-delay:.1s; }
+.rp-grid > *:nth-child(4){ animation-delay:.15s; }
+/* 動きを減らす設定では止める */
+@media (prefers-reduced-motion: reduce){
+  .guide-hero img{ animation:none; }
+  .co-row, .rp-grid > *{ animation:none; }
+  html.mo .rv{ transition:none; }
+  .btn, .btn .ic{ transition:none; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5810,6 +5851,39 @@
       if(nowMobile !== wasMobileMap){ wasMobileMap = nowMobile; renderGuide(); }
     }, 200);
   });
+})();
+</script>
+
+<script>
+/* ===== スクロール表示 2026-11-30（IntersectionObserver・一度だけ表示） ===== */
+(function(){
+  "use strict";
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("mo");
+  var targets = [];
+  function add(el, d){
+    if(!el || el.classList.contains("rv")) return;
+    el.classList.add("rv");
+    if(d) el.style.transitionDelay = d + "ms";
+    targets.push(el);
+  }
+  document.querySelectorAll(".hero-head > *").forEach(function(el, i){ add(el, i * 130); });
+  document.querySelectorAll(".sec-head, .sec-sub").forEach(function(el){ add(el, 0); });
+  document.querySelectorAll(".rep-grid .ap-card").forEach(function(el, i){ add(el, (i % 3) * 80); });
+  document.querySelectorAll(".carousel, .map-card, .reco-panel").forEach(function(el){ add(el, 0); });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add("in");
+      io.unobserve(el);
+      var d = parseInt(el.style.transitionDelay || "0", 10) || 0;
+      setTimeout(function(){ el.style.transitionDelay = ""; }, d + 750);
+    });
+  }, { threshold:.1, rootMargin:"0px 0px -6% 0px" });
+  targets.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ targets.forEach(function(el){ el.classList.add("in"); el.style.transitionDelay = ""; }); }, 3200);
 })();
 </script>
 </body>
