@@ -734,6 +734,48 @@
   }
   .fav svg{width:20px;height:20px;}
   /* ラーメン店のカード：色つきの枠を重ねず、看板の一杯を主役に、ほかは表のように並べる */
+  /* ===== 特集ページ ===== */
+  .car-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:calc(14px * var(--fs));font-weight:800;color:var(--pink);}
+  .car-more svg{width:16px;height:16px;}
+  .fp{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .fp-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:8px 16px;
+    background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:3px dashed var(--line);}
+  .fp-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font-family:inherit;font-weight:800;font-size:calc(14px * var(--fs));
+    color:var(--ink);background:var(--surface);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--sh);cursor:pointer;}
+  .fp-back svg{width:18px;height:18px;}
+  .fp-bar-title{font-weight:800;font-size:calc(14px * var(--fs));color:var(--ink-soft);}
+  .fp-in{max-width:960px;margin:0 auto;padding:18px 16px 120px;}
+  .fp-hero{display:grid;gap:0;background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;}
+  @media(min-width:760px){.fp-hero{grid-template-columns:1.05fr .95fr;}}
+  .fp-hero-media img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;}
+  .fp-hero-text{padding:20px 20px 22px;}
+  .fp-hero-text h2{font-size:calc(24px * var(--fs));line-height:1.4;margin:10px 0 10px;}
+  .fp-lead{font-size:calc(15px * var(--fs));font-weight:600;color:var(--ink-soft);margin:0 0 12px;line-height:1.75;}
+  .fp-why{margin:20px 0 6px;padding:16px 18px;background:var(--sun-soft);border-left:6px solid var(--sun);}
+  .fp-why h3{margin:0 0 6px;font-size:calc(16px * var(--fs));font-weight:800;}
+  .fp-why p{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-h{display:flex;align-items:center;gap:9px;margin:28px 0 12px;font-size:calc(18px * var(--fs));font-weight:800;}
+  .fp-h::before{content:"";width:12px;height:12px;flex:none;border:2px solid var(--ink);background:var(--pink);}
+  .fp-areas{display:grid;gap:16px;}
+  .fp-area{display:grid;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  @media(min-width:760px){.fp-area{grid-template-columns:300px 1fr;}}
+  .fp-area-media{position:relative;}
+  .fp-area-media img{display:block;width:100%;height:100%;min-height:180px;max-height:260px;object-fit:cover;}
+  @media(min-width:760px){.fp-area-media img{max-height:none;}}
+  .fp-area-n{position:absolute;left:10px;top:10px;width:34px;height:34px;display:grid;place-items:center;background:var(--pink);color:#fff;font-weight:800;font-size:calc(16px * var(--fs));border:2px solid var(--ink);}
+  .fp-area-body{padding:14px 16px 16px;min-width:0;}
+  .fp-area-name{margin:0 0 6px;font-size:calc(19px * var(--fs));font-weight:800;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
+  .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
+  .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-sub{font-weight:500;color:var(--ink-soft);}
+  .fp-go{width:100%;margin-top:10px;}
+  .fp-note{margin:14px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:600;}
+  .fp-others{display:grid;gap:10px;}
+  @media(min-width:760px){.fp-others{grid-template-columns:repeat(2,1fr);}}
+  .fp-other{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--surface);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--sh);padding:8px;}
+  .fp-other img{width:96px;height:64px;object-fit:cover;flex:none;border:1.5px solid var(--ink);}
+  .fp-other span{font-size:calc(14px * var(--fs));font-weight:800;line-height:1.5;min-width:0;}
+  .fp-other small{display:block;font-size:calc(12px * var(--fs));color:var(--pink);font-weight:800;}
   .svc-sub{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink-soft);margin:-4px 0 6px;}
   .svc-dl{margin:4px 0 6px;}
   .svc-dl > div{display:flex;gap:10px;padding:7px 0;border-top:2px dashed var(--line);}
@@ -1013,6 +1055,8 @@
     background:var(--sun-soft);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--sh);
     padding:6px 12px;min-height:40px;
   }
+  /* 地図の左上の空き（北海道の左）に置く。見出しの下に余分な行を作らない */
+  .tour-replay-fig{position:absolute;top:0;left:0;z-index:3;margin:0;}
   .tour-replay:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh);}
   .tour{
     position:absolute;z-index:7;width:270px;max-width:calc(100% - 16px);
@@ -1540,50 +1584,55 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     </div>
     <div class="carousel" id="carousel" aria-roledescription="カルーセル" aria-label="特集記事">
       <div class="car-track" id="carTrack">
-        <a class="car-slide s1" href="#guide" data-car-goto="kinosaki">
+        <a class="car-slide s1" href="#tokushu-yukimi" data-feature="yukimi">
           <span class="car-text">
-            <span class="car-tag">特集 1 ・ 兵庫／特急で<wbr>約2時間40分</span>
-            <h3>松葉ガニと<wbr>外湯めぐり、<wbr>城崎温泉の<wbr>冬</h3>
-            <p>開湯1300年、<wbr>浴衣で<wbr>外湯を<wbr>めぐる<wbr>柳並木の<wbr>温泉街。<wbr>11月6日解禁の<wbr>松葉ガニを<wbr>出す宿10軒と、<wbr>23時半まで<wbr>開く<wbr>牛すじラーメンまで<wbr>まとめました。</p>
-            <span class="car-tags"><span class="tag">松葉ガニ</span><span class="tag">外湯めぐり</span><span class="tag">夜ラーメン</span></span>
+            <span class="car-tag">特集 1 ・ 12月〜2月</span>
+            <h3>雪見の<wbr>温泉街へ。<wbr>雪の<wbr>夜の<wbr>湯めぐりと、<wbr>湯上がりの<wbr>一杯</h3>
+            <p>雪景色の<wbr>温泉街を<wbr>歩いて、<wbr>雪見の<wbr>湯に<wbr>入り、<wbr>湯上がりに<wbr>温かい<wbr>ラーメン。<wbr>冬にこそ<wbr>行きたい<wbr>5つの<wbr>温泉地です。</p>
+            <span class="car-tags"><span class="tag">雪見の湯</span><span class="tag">雪の温泉街</span><span class="tag">湯上がりのラーメン</span></span>
+            <span class="car-more">特集を読む<svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
           </span>
-          <span class="car-media"><img src="/assets/423e2357a789cafe.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニ、のれんのラーメン屋のイラスト" /></span>
+          <span class="car-media"><img src="/assets/15e896d67ea7657a.webp" alt="雪の草津温泉街で湯気が上がる湯畑と、明かりの灯る湯宿街のイラスト" /></span>
         </a>
-        <a class="car-slide s2" href="#guide" data-car-goto="yamashiro">
+        <a class="car-slide s2" href="#tokushu-kani" data-feature="kani">
           <span class="car-text">
-            <span class="car-tag">特集 2 ・ 地元北陸</span>
-            <h3>開湯1300年の<wbr>山代温泉、<wbr>総湯と<wbr>夜ラーメン</h3>
-            <p>総湯・古総湯の<wbr>ある<wbr>温泉通りに、<wbr>24時まで<wbr>開く<wbr>ラーメン亭など<wbr>夜の<wbr>締めが<wbr>3軒。<wbr>宿は<wbr>多めの<wbr>12軒を<wbr>掲載しました。</p>
-            <span class="car-tags"><span class="tag">夜ラーメン</span><span class="tag">温泉街散策</span><span class="tag">開湯1300年</span></span>
+            <span class="car-tag">特集 2 ・ 11月6日の解禁〜3月</span>
+            <h3>冬の<wbr>カニと、<wbr>日本海の<wbr>温泉</h3>
+            <p>松葉ガニ、<wbr>越前がに、<wbr>加能ガニ。<wbr>日本海の<wbr>カニの<wbr>季節に<wbr>泊まりたい、<wbr>4つの<wbr>温泉地です。</p>
+            <span class="car-tags"><span class="tag">松葉ガニ</span><span class="tag">越前がに</span><span class="tag">加能ガニ</span></span>
+            <span class="car-more">特集を読む<svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+          </span>
+          <span class="car-media"><img src="/assets/423e2357a789cafe.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト" /></span>
+        </a>
+        <a class="car-slide s3" href="#tokushu-hatsumode" data-feature="hatsumode">
+          <span class="car-text">
+            <span class="car-tag">特集 3 ・ 年末年始</span>
+            <h3>初詣で<wbr>行く、<wbr>門前の<wbr>温泉</h3>
+            <p>神社や<wbr>お寺に<wbr>歩いて行ける<wbr>温泉地に<wbr>泊まって、<wbr>朝早くか夜に<wbr>参拝。<wbr>年末年始に<wbr>行きたい<wbr>5つの<wbr>温泉地です。</p>
+            <span class="car-tags"><span class="tag">初詣</span><span class="tag">門前の温泉</span><span class="tag">朝の参拝</span></span>
+            <span class="car-more">特集を読む<svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+          </span>
+          <span class="car-media"><img src="/assets/eaee366befa63c16.webp" alt="夜の道後温泉本館と路面電車、提灯の商店街のイラスト" /></span>
+        </a>
+        <a class="car-slide s4" href="#tokushu-shime" data-feature="shime">
+          <span class="car-text">
+            <span class="car-tag">特集 4 ・ 夜が長い冬に</span>
+            <h3>深夜まで<wbr>開く、<wbr>〆ラーメンの<wbr>街</h3>
+            <p>湯上がりに、<wbr>もう<wbr>一杯。<wbr>明け方や<wbr>深夜まで<wbr>開く<wbr>ラーメン店へ、<wbr>宿から<wbr>歩いて行ける<wbr>5つの<wbr>街と<wbr>温泉地です。</p>
+            <span class="car-tags"><span class="tag">深夜営業</span><span class="tag">〆のラーメン</span><span class="tag">宿から徒歩</span></span>
+            <span class="car-more">特集を読む<svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
           </span>
           <span class="car-media"><img src="/assets/67fb15e8c5c8efd4.webp" alt="山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト" /></span>
         </a>
-        <a class="car-slide s3" href="#guide" data-car-goto="noboribetsu">
+        <a class="car-slide s5" href="#tokushu-danki" data-feature="danki">
           <span class="car-text">
-            <span class="car-tag">特集 3 ・ 北海道／札幌から<wbr>特急＋バス約1時間30分</span>
-            <h3>「温泉の<wbr>デパート」<wbr>登別温泉、<wbr>地獄谷さんぽと<wbr>夜の<wbr>味噌ラーメン</h3>
-            <p>9つの<wbr>泉質が<wbr>湧く<wbr>北海道の<wbr>名湯。<wbr>地獄谷と<wbr>大湯沼の<wbr>散策、<wbr>温泉街の<wbr>宿10軒と、<wbr>深夜まで<wbr>開く<wbr>ラーメン4軒を<wbr>まとめました。</p>
-            <span class="car-tags"><span class="tag">地獄谷</span><span class="tag">温泉の<wbr>デパート</span><span class="tag">夜ラーメン</span></span>
+            <span class="car-tag">特集 5 ・ 12月〜2月</span>
+            <h3>冬でも<wbr>暖かい、<wbr>南の<wbr>温泉へ</h3>
+            <p>雪の<wbr>心配が<wbr>少ない、<wbr>暖かい<wbr>海辺の<wbr>温泉地。<wbr>冬の<wbr>寒さから<wbr>少し<wbr>離れて<wbr>過ごせる<wbr>4か<wbr>所です。</p>
+            <span class="car-tags"><span class="tag">暖かい冬</span><span class="tag">海辺の温泉</span><span class="tag">雪の心配が少ない</span></span>
+            <span class="car-more">特集を読む<svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
           </span>
-          <span class="car-media"><img src="/assets/1647aecc940aeaee.webp" alt="登別温泉の地獄谷と木道、湯けむりの温泉街と鬼像、浴衣の人のイラスト" /></span>
-        </a>
-        <a class="car-slide s4" href="#guide" data-car-goto="kusatsu">
-          <span class="car-text">
-            <span class="car-tag">特集 4</span>
-            <h3>雪見温泉と、<wbr>湯上がりの<wbr>夜ラーメン</h3>
-            <p>湯畑の<wbr>目の前の<wbr>宿と、<wbr>湯上がりに<wbr>歩いて行ける<wbr>青葉・煮川。<wbr>湯も<wbr>みショーの<wbr>時間まで<wbr>組んだ<wbr>冬ガイドです。</p>
-            <span class="car-tags"><span class="tag">雪見温泉</span><span class="tag">夜ラーメン</span><span class="tag">湯もみ</span></span>
-          </span>
-          <span class="car-media"><img src="/assets/15e896d67ea7657a.webp" alt="雪の草津温泉街で湯気が上がる湯畑と、明かりの灯る湯宿街とラーメン屋のイラスト" /></span>
-        </a>
-        <a class="car-slide s5" href="#guide" data-car-goto="dogo">
-          <span class="car-text">
-            <span class="car-tag">特集 5</span>
-            <h3>本館の<wbr>朝風呂と、<wbr>深夜1時の<wbr>道後ラーメン</h3>
-            <p>本館まで<wbr>徒歩1分の<wbr>大和屋本店を<wbr>起点に、<wbr>道後ラーメン発祥の<wbr>いよ狸まで。<wbr>夜の<wbr>商店街も<wbr>歩いて<wbr>完結します。</p>
-            <span class="car-tags"><span class="tag">深夜営業</span><span class="tag">朝風呂</span><span class="tag">夜ラーメン</span></span>
-          </span>
-          <span class="car-media"><img src="/assets/eaee366befa63c16.webp" alt="夜の道後温泉本館と路面電車、提灯の商店街と深夜のラーメン屋のイラスト" /></span>
+          <span class="car-media"><img src="/assets/5067873779e09942.webp" alt="指宿温泉の砂むし風呂と海辺の温泉街のイラスト" /></span>
         </a>
       </div>
       <div class="car-nav">
@@ -1612,9 +1661,10 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       <div class="rp-grid" id="recoGrid"></div>
     </div>
     <div class="map-card">
-      <h3 class="map-title">地図から<wbr>探す<span class="map-title-hint">地方を<wbr>タップすると、<wbr>その<wbr>場で<wbr>温泉地が<wbr>開きます</span><button type="button" class="tour-replay" id="tourReplay">使い方を<wbr>見る</button></h3>
+      <h3 class="map-title">地図から<wbr>探す<span class="map-title-hint">地方を<wbr>タップすると、<wbr>その<wbr>場で<wbr>温泉地が<wbr>開きます</span></h3>
       <div class="map-layout">
       <div class="map-fig">
+      <button type="button" class="tour-replay tour-replay-fig" id="tourReplay">使い方を<wbr>見る</button>
       <svg class="japan-map" viewBox="0 0 340 372" role="group" aria-label="地方別 日本地図">
         <!-- Hokkaido -->
         <g class="region" data-region="hokkaido" tabindex="0" role="button" aria-label="北海道">
@@ -1702,6 +1752,12 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     </div>
   </section>
 
+
+  <!-- 特集ページ：カルーセルや URL の #tokushu-○○ で開く -->
+  <div class="fp" id="featurePage" hidden role="dialog" aria-modal="true" aria-labelledby="fpTitle">
+    <div class="fp-bar"><button type="button" class="fp-back" id="fpClose"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg>トップに戻る</button><span class="fp-bar-title">おすすめ特集</span></div>
+    <div class="fp-in" id="fpBody"></div>
+  </div>
   <!-- SPOT POPUP (area map pin detail, opens in place) -->
   <div class="pref-pop spot-pop" id="spotPop" hidden role="dialog" aria-modal="true" aria-labelledby="spotPopTitle">
     <div class="pref-pop-backdrop" data-spot-close></div>
@@ -4934,8 +4990,88 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
   carousel.addEventListener("focusout", carAuto);
   carousel.addEventListener("click", function(e){
     var s = e.target.closest("[data-car-goto]");
+    var fe = e.target.closest("[data-feature]");
+    if(fe){ e.preventDefault(); openFeature(fe.getAttribute("data-feature")); return; }
     if(s){ e.preventDefault(); selectArea(s.getAttribute("data-car-goto")); scrollToGuidePanel(); }
   });
+  /* ===== 特集ページ（冬の特集5つ）=====
+     中身は FEATURES。宿（評価がいちばん高い宿）と夜の店の営業時間は、表示するときに AREAS から読む */
+  var FEATURES = [{"id": "yukimi", "img": "/assets/15e896d67ea7657a.webp", "imgAlt": "雪の草津温泉街で湯気が上がる湯畑と、明かりの灯る湯宿街のイラスト", "tag": "冬の特集", "period": "12月〜2月", "title": "雪見の​温泉街へ。​雪の​夜の​湯めぐりと、​湯上がりの​一杯", "lead": "雪景色の​温泉街を​歩いて、​雪見の​湯に​入り、​湯上がりに​温かい​ラーメン。​冬にこそ​行きたい​5つの​温泉地です。", "why": "12月から​2月は、​多くの​温泉地が​雪景色に​なる​季節です。​雪の​温泉街を​歩いて​湯めぐりが​できて、​夜に​歩いて行ける​店が​ある​5か​所を​選びました。​冬は​道が​雪に​なるので、​車で​行くなら​冬用タイヤを、​電車と​バスで​行くなら​時間に​余裕を​持ってください。", "tags": ["雪見の湯", "雪の温泉街", "湯上がりのラーメン"], "areas": [{"id": "ginzan", "point": "大正ロマンの​木造の​宿が、​銀山川を​はさんで​並ぶ温泉街です。​雪の​夜は​ガス灯がともり、​雪景色の​温泉街を​歩けます。", "ramen": "湯けむり食堂 しろがね"}, {"id": "kusatsu", "point": "湯畑の​まわりに​宿と​店が​集まり、​雪の​日でも​歩いて​回れます。​熱乃湯の​湯も​みショーも​見られます。", "ramen": "麺屋 煮川"}, {"id": "nozawa", "point": "大湯や​麻釜など、​温泉街に​外湯が​点在します。​すぐ​上が​野沢温泉スキー場で、​雪の​中の​外湯めぐりが​できます。", "ramen": "ラーメン酒場 でえすけ"}, {"id": "zao", "point": "冬は​蔵王ロープウェイで​樹氷を​見に​行けます。​温泉街には​大露天風呂が​あります。", "ramen": "湯けむり屋台つまみ"}, {"id": "noboribetsu", "point": "雪の​地獄谷と、​湯けむりの​温泉街。​深夜まで​開く​ラーメン店が​温泉街に​4軒あります。", "ramen": "ラーメン居酒屋ち葉"}]}, {"id": "kani", "img": "/assets/423e2357a789cafe.webp", "imgAlt": "雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト", "tag": "冬の特集", "period": "11月6日の解禁〜3月", "title": "冬の​カニと、​日本海の​温泉", "lead": "松葉ガニ、​越前がに、​加能ガニ。​日本海の​カニの​季節に​泊まりたい、​4つの​温泉地です。", "why": "日本海の​ズワイガニ​（松葉ガニ・越前がに​・加能ガニ）は、​毎年​11月6日に​漁が​解禁され、​オスは​3月20日まで​獲れます。​カニの​季節に​泊まりたい​日本海側の​温泉地を​4か​所選びました。​カニ料理の​プランは​宿ごとに​違うので、​楽天トラベルの​各宿の​プランで​確かめてください。", "tags": ["松葉ガニ", "越前がに", "加能ガニ"], "areas": [{"id": "kinosaki", "point": "兵庫の​松葉ガニの​季節に、​浴衣で​外湯を​めぐれる​温泉街です。​柳並木の​大谿川沿いに​宿と​店が​集まります。", "ramen": "あきみかん -淳心寛-"}, {"id": "awara", "point": "越前がにで​知られる​福井県の​温泉地です。​湯けむり横丁には​夜遅くまで​開く​店が​並びます。", "ramen": "拉麺 みやび（湯けむり横丁）"}, {"id": "yamashiro", "point": "石川県の​加能ガニの​季節に。​総湯と​古総湯の​ある​温泉通りに、​深夜まで​開く​ラーメン店が​あります。", "ramen": "ラーメン つなぐ"}, {"id": "kaike", "point": "鳥取の​松葉がにの​季節に。​日本海の​目の前の​宿で、​海の​底から​湧く​塩の​湯に​入れます。", "ramen": "ラーメンいちばん"}]}, {"id": "hatsumode", "img": "/assets/eaee366befa63c16.webp", "imgAlt": "夜の道後温泉本館と路面電車、提灯の商店街のイラスト", "tag": "年末年始の特集", "period": "年末年始", "title": "初詣で​行く、​門前の​温泉", "lead": "神社や​お寺に​歩いて行ける​温泉地に​泊まって、​朝早くか夜に​参拝。​年末年始に​行きたい​5つの​温泉地です。", "why": "神社や​お寺の​近くの​温泉地に​泊まると、​混み合う​昼の​時間を​避けて、​朝早く​や夜に​参拝しやすくなります。​歩いて​参拝に​行ける​温泉地を​中心に​選びました。​年末年始は​宿が​早く​埋まり、​料金も​高めに​なるので、​早めの​予約が​おすすめです。", "tags": ["初詣", "門前の温泉", "朝の参拝"], "areas": [{"id": "dogo", "point": "道後温泉本館の​近くに​伊佐爾波神社が​あり、​石段を​上って​参拝できます。​深夜まで​開く​道後ラーメンの​店も​あります。", "ramen": "いよ狸"}, {"id": "yahiko", "point": "越後​一宮・彌彦神社の​門前の​温泉地です。​宿の​多くから​歩いて​参拝に​行けます。", "ramen": "やまだ"}, {"id": "kotohira", "point": "「こん​ぴらさん」の​門前町です。​785段の​石段を​上って、​金刀比羅宮の​御本宮へ​参拝できます。", "ramen": "まあちゃんラーメン"}, {"id": "narashi", "point": "興福寺、​東大寺、​春日大社へ​歩いて行けます。​朝の​静かな​奈良公園を​歩いて​参拝できます。", "ramen": "麺屋 龍 近鉄奈良店"}, {"id": "toba", "point": "伊勢神宮へ​車で​約20〜30分です。​参拝と、​鳥羽湾を​望む​海の​宿を​組み合わせられます。", "ramen": "一番亭 鳥羽店"}]}, {"id": "shime", "img": "/assets/67fb15e8c5c8efd4.webp", "imgAlt": "山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト", "tag": "冬の特集", "period": "夜が長い冬に", "title": "深夜まで​開く、​〆ラーメンの​街", "lead": "湯上がりに、​もう​一杯。​明け方や​深夜まで​開く​ラーメン店へ、​宿から​歩いて行ける​5つの​街と​温泉地です。", "why": "冬は​日が​短く、​夜が​長い​季節です。​湯上がりや​飲んだ​あとに​温まる​締めの​一杯を、​深夜まで​開く​店で​食べられる​場所を​選びました。​どの​店も​宿から​歩いて行けます。​営業時間は​変わる​ことがあるので、​出かける​前に​確かめてください。", "tags": ["深夜営業", "〆のラーメン", "宿から徒歩"], "areas": [{"id": "hakata", "point": "中洲の​屋台と、​明け方まで​開く​豚骨ラーメン。​天然温泉の​大浴場が​ある​ホテルから​歩いて行けます。", "ramen": "博多一双 中洲店"}, {"id": "namba", "point": "道頓堀には​24時間開く​ラーメン店が​あります。​街なかで​天然温泉に​入れる​ホテルから​歩いて行けます。", "ramen": "金龍ラーメン 御堂筋店"}, {"id": "beppu", "point": "駅前の​共同浴場に​入った​あと、​夜だけ​開く​ラーメン店へ。​深夜3時まで​開く​店が​あります。", "ramen": "昭和ラーメン風"}, {"id": "kochishi", "point": "ひろめ市場で​飲んだ​あとは、​須崎名物の​鍋焼きラーメンで​締め。​夜が​遅い​高知らしい​店が​並びます。", "ramen": "谷口食堂"}, {"id": "yamashiro", "point": "総湯の​ある​温泉通りに、​深夜2時まで​開く​ラーメン店が​あります​（金・土・祝前日は​3時まで）。", "ramen": "ラーメン つなぐ"}]}, {"id": "danki", "img": "/assets/5067873779e09942.webp", "imgAlt": "指宿温泉の砂むし風呂と海辺の温泉街のイラスト", "tag": "冬の特集", "period": "12月〜2月", "title": "冬でも​暖かい、​南の​温泉へ", "lead": "雪の​心配が​少ない、​暖かい​海辺の​温泉地。​冬の​寒さから​少し​離れて​過ごせる​4か​所です。", "why": "九州の​南、​紀伊半島の​南、​沖縄、​伊豆の​熱海は、​冬の​気温が​本州の​多くの​地域より​高めです。​雪道の​心配が​少なく、​冬でも​海辺を​歩ける​温泉地を​選びました。", "tags": ["暖かい冬", "海辺の温泉", "雪の心配が少ない"], "areas": [{"id": "ibusuki", "point": "砂むし会館​「砂楽」で、​温泉の​熱で​温まった​砂に​埋まる​砂むし風呂に​入れます。", "ramen": "麺屋二郎 指宿駅前店"}, {"id": "shirahama", "point": "白い​砂の​白良浜と、​海辺の​露天風呂​「崎の​湯」。​冬でも​海を​眺めながら湯に​入れます。", "ramen": "SHIRAHAMA KEY NOODLE だきしめ鯛"}, {"id": "naha", "point": "国際通りの​まわりに​宿が​集まり、​24時間開く​ラーメン店まで​歩いて行けます。", "ramen": "一蘭 那覇国際通り店"}, {"id": "atami", "point": "1月からは​熱海梅園の​梅が​咲き始めます。​駅前の​商店街から​海辺まで​歩いて​回れます。", "ramen": "ラーメン餃子 一番軒"}]}];
+  var fpEl = document.getElementById("featurePage"), fpBody = document.getElementById("fpBody"), fpLastFocus = null;
+  function fpTopInn(a){
+    return a.inns.slice().sort(function(x, y){ return (parseFloat(y.rating) || 0) - (parseFloat(x.rating) || 0); })[0];
+  }
+  function fpAreaCard(fa, n){
+    var a = AREAS.filter(function(x){ return x.id === fa.id; })[0];
+    if(!a) return "";
+    var inn = fpTopInn(a), rm = a.ramens.filter(function(r){ return r.name === fa.ramen; })[0];
+    return '<article class="fp-area">'
+      + '<div class="fp-area-media"><img src="'+a.img+'" alt="" loading="lazy" /><span class="fp-area-n">'+n+'</span></div>'
+      + '<div class="fp-area-body">'
+      + '<h3 class="fp-area-name">'+esc(a.name)+'<span>'+esc(a.pref)+'</span></h3>'
+      + '<p class="fp-area-point">'+esc(fa.point)+'</p>'
+      + '<dl class="svc-dl">'
+      + (inn ? '<div><dt>評価の高い宿</dt><dd>'+esc(inn.name)+'<span class="fp-sub"> ★'+esc(inn.rating)+'（口コミ'+esc(inn.reviews)+'件）・ '+esc(inn.price)+'〜</span></dd></div>' : '')
+      + (rm ? '<div><dt>夜の一杯</dt><dd>'+esc(rm.name)+'<span class="fp-sub"> '+esc(rm.late)+'</span></dd></div>' : '')
+      + '<div><dt>掲載</dt><dd>宿'+a.innCount+'軒 ・ '+foodWord(a)+a.ramenCount+'軒</dd></div>'
+      + '</dl>'
+      + '<button type="button" class="btn btn-pink fp-go" data-fp-area="'+a.id+'">'+esc(a.name)+'のガイドを開く</button>'
+      + '</div></article>';
+  }
+  function renderFeature(f){
+    var others = FEATURES.filter(function(x){ return x.id !== f.id; });
+    fpBody.innerHTML = '<header class="fp-hero">'
+      + '<div class="fp-hero-media"><img src="'+f.img+'" alt="'+esc(f.imgAlt)+'" /></div>'
+      + '<div class="fp-hero-text"><span class="car-tag">'+esc(f.tag)+' ・ '+esc(f.period)+'</span>'
+      + '<h2 id="fpTitle">'+esc(f.title)+'</h2><p class="fp-lead">'+esc(f.lead)+'</p>'
+      + '<div class="car-tags">'+f.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+'</div></div>'
+      + '</header>'
+      + '<section class="fp-why"><h3>今の季節に行く理由</h3><p>'+esc(f.why)+'</p></section>'
+      + '<h3 class="fp-h">この特集の温泉地（'+f.areas.length+'か所）</h3>'
+      + '<div class="fp-areas">'+f.areas.map(function(fa, i){ return fpAreaCard(fa, i + 1); }).join("")+'</div>'
+      + '<p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>'
+      + '<h3 class="fp-h">ほかの特集</h3>'
+      + '<div class="fp-others">'+others.map(function(o){
+          return '<a class="fp-other" href="#tokushu-'+o.id+'" data-feature="'+o.id+'"><img src="'+o.img+'" alt="" loading="lazy" /><span><small>'+esc(o.period)+'</small>'+esc(o.title)+'</span></a>';
+        }).join("")+'</div>';
+  }
+  function openFeature(id, fromHash){
+    var f = FEATURES.filter(function(x){ return x.id === id; })[0];
+    if(!f) return;
+    if(fpEl.hidden) fpLastFocus = document.activeElement;
+    renderFeature(f);
+    fpEl.hidden = false;
+    fpEl.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    if(!fromHash){ try{ history.pushState(null, "", "#tokushu-" + id); }catch(e){} }
+    var c = document.getElementById("fpClose"); if(c) c.focus({preventScroll:true});
+  }
+  function closeFeature(toHash){
+    if(fpEl.hidden) return;
+    fpEl.hidden = true;
+    document.body.style.overflow = "";
+    if(/^#tokushu-/.test(location.hash)){ try{ history.replaceState(null, "", toHash || "#features"); }catch(e){} }
+    if(fpLastFocus && fpLastFocus.focus) fpLastFocus.focus({preventScroll:true});
+  }
+  document.getElementById("fpClose").addEventListener("click", function(){
+    closeFeature();
+    var fs = document.getElementById("features"); if(fs) fs.scrollIntoView({block:"start"});
+  });
+  fpEl.addEventListener("click", function(e){
+    var o = e.target.closest("[data-feature]");
+    if(o){ e.preventDefault(); openFeature(o.getAttribute("data-feature")); return; }
+    var g = e.target.closest("[data-fp-area]");
+    if(g){ var id = g.getAttribute("data-fp-area"); closeFeature("#" + id); selectArea(id); scrollToGuidePanel(); }
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !fpEl.hidden) closeFeature(); });
+  function featureFromHash(){
+    var m = /^#tokushu-([a-z]+)$/.exec(location.hash || "");
+    if(m) openFeature(m[1], true); else closeFeature();
+  }
+  window.addEventListener("hashchange", featureFromHash);
+  window.addEventListener("popstate", featureFromHash);
+  featureFromHash();
+
   carShow(0); carAuto();
 
   /* --- quick area links under the hero: jump straight into that area's guide --- */
