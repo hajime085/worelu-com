@@ -287,5 +287,35 @@
   "checked": "2026-12-01",
   "fixed": 0,
   "unsure": 12
+ },
+ "mito": {
+  "checked": "2026-12-01",
+  "fixed": 2,
+  "unsure": 10
+ },
+ "utsunomiya": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 6
+ },
+ "omiya": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 5
+ },
+ "katsuura": {
+  "checked": "2026-12-01",
+  "fixed": 1,
+  "unsure": 8
+ },
+ "asakusa": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 11
+ },
+ "kofu": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 6
  }
 }
