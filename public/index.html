@@ -4870,7 +4870,7 @@
       + '<span class="watch-note">'+icon("i-search")+' '+i.note+'<br />'+esc(i.state)+'</span>'
       + nearRamenLine(a, i)
       + '<div class="card-foot"><button class="btn btn-pink" type="button" data-inn-detail="'+idx+'">詳細・周辺情報を見る</button>'
-      + (i.rt ? '<a class="rt-link" href="'+i.rt+'" target="_blank" rel="sponsored noopener"><span class="pr-pill">PR</span>楽天トラベルで空室を見る</a>' : '<a class="rt-link" href="#guide" data-demo-link>楽天トラベルで直接見る</a>')
+      + (i.rt ? '<a class="rt-link" href="'+i.rt+'" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a>' : '<a class="rt-link" href="#guide" data-demo-link>楽天トラベルで直接見る</a>')
       + '</div></article>';
   }
 
@@ -5025,7 +5025,7 @@
       + '<p class="d-text">'+esc(inn.text)+'</p>'
       + '<div class="price-row"><span class="price">'+esc(inn.price)+'<small> 〜／1名（2名1室・目安）</small></span></div>'
       + '<span class="watch-note">'+icon("i-search")+' '+inn.note+'<br />'+esc(inn.state)+'</span>'
-      + (inn.rt ? '<p class="pr-line"><span class="pr-pill">PR</span>楽天トラベルの予約ページへ移動します</p>' + '<a class="btn btn-rakuten" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">空室・宿泊プランを確認する</a>' : '')
+      + (inn.rt ? '<p class="pr-line">楽天トラベルの予約ページへ移動します</p>' + '<a class="btn btn-rakuten" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">空室・宿泊プランを確認する</a>' : '')
       + '<h4 class="d-sec c-sun">この宿から歩いて行ける'+foodWord(a)+'（近い順）</h4>'
       + '<ul class="d-list">'+ramenList+'</ul>'
       + '<h4 class="d-sec c-sky">周辺の見どころ（近い順）</h4>'
