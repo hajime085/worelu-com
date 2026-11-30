@@ -102,6 +102,18 @@
   }
   .brand .chick svg{width:26px;height:26px;}
   .brand small{display:block;font-size:10px;color:var(--pink);font-weight:800;letter-spacing:.08em;line-height:1.2;}
+  /* サイトの顔なので、ロゴは各見出し（代表エリアなど）より一回り大きく */
+  .brand{gap:10px;font-size:23px;line-height:1.2;}
+  .brand .chick{width:50px;height:50px;}
+  .brand .chick svg{width:34px;height:34px;}
+  .brand small{font-size:10.5px;margin-top:2px;}
+  @media(min-width:760px){
+    .brand{gap:12px;font-size:25px;}
+    .brand .chick{width:58px;height:58px;box-shadow:0 3px 0 var(--ink);}
+    .brand .chick svg{width:40px;height:40px;}
+    .brand small{font-size:12px;}
+    html{scroll-padding-top:92px;}
+  }
   .navlinks{display:none;gap:4px;}
   .navlinks a{
     text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:0;min-height:44px;display:inline-flex;align-items:center;
@@ -1261,13 +1273,8 @@
 <!-- SVG sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-chick" viewBox="0 0 48 48">
-      <circle cx="24" cy="27" r="14" fill="#FFD93B" stroke="#43302A" stroke-width="2.5"/>
-      <circle cx="19" cy="25" r="2.2" fill="#43302A"/><circle cx="29" cy="25" r="2.2" fill="#43302A"/>
-      <path d="M21 30 L27 30 L24 34 Z" fill="#FF7A4D" stroke="#43302A" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M24 13 C23 9 20 8 18 9 M24 13 C25 9 28 8 30 9" fill="none" stroke="#43302A" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M18 42 L18 45 M30 42 L30 45" stroke="#43302A" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
+    <!-- サイトの印：ちょうちん（夜の一杯）に、温泉の湯気とどんぶり -->
+    <symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 1V4" stroke="#43302A" stroke-width="2" stroke-linecap="round"/><rect x="17" y="4" width="14" height="5" fill="#43302A"/><path d="M17 9H31C38 13 40 19 40 25C40 31 38 37 31 41H17C10 37 8 31 8 25C8 19 10 13 17 9Z" fill="#FF5C8A" stroke="#43302A" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 17H37.5M8.5 25H39.5M10.5 33H37.5" stroke="#43302A" stroke-width="1.2" stroke-opacity=".35"/><path d="M20 15c-1.5 2.5 1.5 4 0 6.5M24 14c-1.5 2.5 1.5 4 0 6.5M28 15c-1.5 2.5 1.5 4 0 6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M16.5 25H31.5C31.5 29 28.5 31.5 24 31.5C19.5 31.5 16.5 29 16.5 25Z" fill="#fff"/><rect x="17" y="41" width="14" height="5" fill="#43302A"/></symbol>
     <symbol id="i-onsen" viewBox="0 0 48 48">
       <path d="M14 10 C12 14 16 16 14 20 M24 8 C22 12 26 14 24 18 M34 10 C32 14 36 16 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
       <path d="M8 28 C14 24 20 32 26 28 C32 24 36 30 40 28 L40 38 C40 41 38 42 35 42 L13 42 C10 42 8 41 8 38 Z" fill="currentColor" opacity=".28"/>
@@ -1349,7 +1356,7 @@
 <header class="topnav">
   <div class="topnav-in">
     <a class="brand" href="#top">
-      <span class="chick" aria-hidden="true"><svg><use href="#i-chick"/></svg></span>
+      <span class="chick" aria-hidden="true"><svg><use href="#i-logo"/></svg></span>
       <span>今夜の<wbr>宿と<wbr>一杯<small>YADO × RAMEN GUIDE</small></span>
     </a>
     <nav class="navlinks" aria-label="サイト内メニュー">
