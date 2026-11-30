@@ -1181,6 +1181,17 @@
   .ph-next{right:10px;}
   .ph-cap{padding:8px 14px 10px;font-size:12px;font-weight:700;color:var(--ink-soft);}
   @media(prefers-reduced-motion:reduce){.rphoto img{transition:none;}}
+  /* ===== ルート表示の見直し（2026-11-30 その2） ===== */
+  .h3-note{font-size:14px;font-weight:800;color:var(--ink-soft);white-space:nowrap;}
+  .rt-line{stroke:var(--pink);stroke-width:4;stroke-dasharray:8 7;stroke-linecap:round;opacity:.4;
+    filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);}
+  .rt-line.d2{stroke:#2F86C8;}
+  .rt-line.now{opacity:1;stroke-width:5.5;animation:rtAnts 1s linear infinite;}
+  .rt-leg{opacity:.75;}
+  .rt-leg.now{opacity:1;}
+  .rt-leg.d2 rect{stroke:#2F86C8;}
+  .rt-leg.d2.now rect{fill:#2F86C8;stroke:var(--ink);}
+  @media(prefers-reduced-motion:reduce){.rt-line.now{animation:none;}}
 </style>
 </head>
 <body>
@@ -4065,6 +4076,7 @@
         if(items[m].kind === "ramen" && hits.some(function(h){ return items[h].kind === "ramen"; })) return;
         hits.push(m);
       });
+      if(hits.length > 1 && /または|冬は|春から秋は|夏は|雨の日は|時間があれば|もしくは/.test(text)) hits = hits.slice(0, 1);
       var checkin = /チェックイン/.test(text);
       var atInn = /宿(で|の|に|へ)/.test(text) && !hits.length;
       if(innIdx >= 0 && (checkin || atInn)){
@@ -4084,16 +4096,17 @@
     if(parent) parent.appendChild(n);
     return n;
   }
+  function isRide(ph, en){ return ph.d > 2500 || (ph.d > 1200 && RIDE.test(en.text)); }
   function moveLabel(ph, en){
     var km = ph.d / 1000;
-    if(RIDE.test(en.text) || ph.d > 2500){
+    if(isRide(ph, en)){
       return "乗り物で移動（直線で約" + (km < 10 ? km.toFixed(1) : Math.round(km)) + "km）";
     }
     return "徒歩 約" + Math.max(1, Math.round(ph.d / 80)) + "分（直線距離からの目安）";
   }
 
   function shortLabel(ph, en){
-    if(RIDE.test(en.text) || ph.d > 2500){
+    if(isRide(ph, en)){
       var km = ph.d / 1000;
       return "乗り物で約" + (km < 10 ? km.toFixed(1) : Math.round(km)) + "km";
     }
@@ -4105,19 +4118,19 @@
     stopRoute();
     var items = X.items, innIdx = routeInnIndex(items);
     var entries = buildRouteEntries(X.a, items, innIdx);
-    var phases = [], prev = null, t = REDUCE ? 0 : 700, stops = [];
+    var phases = [], prev = null, t = REDUCE ? 0 : 1200, stops = [];
     entries.forEach(function(en, k){
       var it = en.idx >= 0 ? items[en.idx] : null;
       if(it && prev && prev !== it){
         var d = rtDist(prev, it);
         if(d > 12){
-          var dur = REDUCE ? 0 : Math.max(900, Math.min(2600, 700 + d * 1.4));
-          phases.push({ type:"walk", from:prev, to:it, d:d, en:k, t0:t, dur:dur });
+          var dur = REDUCE ? 0 : Math.max(2000, Math.min(5000, 1400 + d * 2.6));
+          phases.push({ type:"walk", from:prev, to:it, d:d, en:k, t0:t, dur:dur, day2:/^翌/.test(en.t) });
           t += dur;
         }
       }
       if(it && (!stops.length || stops[stops.length - 1].it !== it)) stops.push({ it:it, t0:t, n:stops.length + 1 });
-      var stay = REDUCE ? 2600 : 1900;
+      var stay = REDUCE ? 3000 : 2600;
       phases.push({ type:"stay", en:k, t0:t, dur:stay, it:it || prev });
       t += stay;
       if(it) prev = it;
@@ -4129,7 +4142,10 @@
     ov.style.height = X.el.offsetHeight + "px";
     while(ov.firstChild) ov.removeChild(ov.firstChild);
     var gPlan = svgEl("polyline", { "class":"rt-plan" }, ov);
-    var gDone = svgEl("polyline", { "class":"rt-done" }, ov);
+    var gLines = svgEl("g", { "class":"rt-lines" }, ov);
+    phases.forEach(function(ph){
+      if(ph.type === "walk") ph.line = svgEl("line", { "class":"rt-line" + (ph.day2 ? " d2" : "") }, gLines);
+    });
     var gStops = svgEl("g", { "class":"rt-stops" }, ov);
     stops.forEach(function(s){
       s.g = svgEl("g", { "class":"rt-stop" }, gStops);
@@ -4140,12 +4156,13 @@
     var gLegs = svgEl("g", { "class":"rt-legs" }, ov);
     phases.forEach(function(ph){
       if(ph.type !== "walk") return;
-      ph.g = svgEl("g", { "class":"rt-leg" }, gLegs);
+      ph.g = svgEl("g", { "class":"rt-leg" + (ph.day2 ? " d2" : "") }, gLegs);
       var r = svgEl("rect", { y:-11, height:22 }, ph.g);
       var tx = svgEl("text", { y:4.5, "text-anchor":"middle" }, ph.g);
       tx.textContent = shortLabel(ph, entries[ph.en]);
       var w = 14 + tx.textContent.length * 12.5;
       r.setAttribute("x", -w / 2); r.setAttribute("width", w);
+      ph.lw = w;
     });
     /* 歩く人：足と腕を交互に振る。止まっているあいだは気をつけの姿勢 */
     var walker = svgEl("g", { "class":"rt-walker" }, ov);
@@ -4164,10 +4181,15 @@
     if(chip) chip.setAttribute("aria-pressed", "true");
 
     RT = { phases:phases, stops:stops, entries:entries, total:t, T:0, last:0, paused:false, loop:0,
-           ov:ov, panel:panel, plan:gPlan, done:gDone, walker:walker, items:items, innIdx:innIdx, curEn:-2, camEn:-1, ended:false };
+           ov:ov, panel:panel, plan:gPlan, walker:walker, items:items, innIdx:innIdx, curEn:-2, ended:false,
+           cam:null, freeUntil:-1 };
     renderPanelShell();
-    /* 最初は、ルート全体（遠すぎるときは前半）が入るように寄せる */
-    fitTo(stops.slice(0, 4).map(function(s){ return s.it; }), REDUCE ? 0 : 700);
+    /* カメラ：下の説明の箱にかからないよう、地図の見える範囲を上に寄せる */
+    var hh = X.el.offsetHeight;
+    RT.pad = { top:40, bottom:Math.min(190, Math.round(hh * 0.38)), left:30, right:30 };
+    /* 自分で地図を動かしたら、しばらくカメラの追いかけを止める */
+    RT.onUser = function(e){ if(RT && e && e.originalEvent) RT.freeUntil = RT.T + 5000; };
+    X.map.on("dragstart", RT.onUser); X.map.on("zoomstart", RT.onUser); X.map.on("rotatestart", RT.onUser);
     RT.last = performance.now();
     RT.loop = requestAnimationFrame(tickRoute);
   }
@@ -4182,11 +4204,56 @@
     var q = mapX.map.project([p.lng, p.lat]), w = mapX.el.offsetWidth, h = mapX.el.offsetHeight;
     return q.x > 30 && q.x < w - 30 && q.y > 30 && q.y < h - Math.min(170, h * 0.36);
   }
+  function camTarget(R, T){
+    /* その時の目標：歩いている区間なら「人の位置・区間が収まる寄り」、とどまっていればその場所にアップ */
+    var map = mapX.map, cur = null, walking = null, pos = null;
+    for(var k = 0; k < R.phases.length; k++){
+      var ph = R.phases[k];
+      if(T < ph.t0) break;
+      cur = ph;
+    }
+    if(!cur){ cur = R.phases[0]; T = cur.t0; }
+    if(cur.type === "walk"){
+      var f = cur.dur ? Math.min(1, (T - cur.t0) / cur.dur) : 1;
+      pos = lerp(cur.from, cur.to, ease(f));
+      if(!cur.zoom){
+        /* 区間の両端が、説明の箱を除いた見える範囲に収まる寄り具合（今の寄りから計算） */
+        var pa = map.project([cur.from.lng, cur.from.lat]), pb = map.project([cur.to.lng, cur.to.lat]);
+        var aw = Math.max(80, mapX.el.offsetWidth - 120), ah = Math.max(80, mapX.el.offsetHeight - R.pad.top - R.pad.bottom - 60);
+        var k = Math.min(aw / Math.max(1, Math.abs(pa.x - pb.x)), ah / Math.max(1, Math.abs(pa.y - pb.y)));
+        var z = map.getZoom() + Math.log(k) / Math.LN2;
+        cur.zoom = isFinite(z) ? Math.max(5, Math.min(17.4, z)) : 16;
+      }
+      return { lng:pos.lng, lat:pos.lat, zoom:cur.zoom };
+    }
+    var it = cur.it;
+    if(!it) return null;
+    return { lng:it.lng, lat:it.lat, zoom:17.8 };
+  }
+  function moveCam(R, dt){
+    if(R.T < R.freeUntil || R.ended) return;
+    var tg = camTarget(R, Math.min(R.T, R.total));
+    if(!tg) return;
+    var map = mapX.map;
+    if(!R.cam){
+      var c0 = map.getCenter();
+      R.cam = { lng:c0.lng, lat:c0.lat, zoom:map.getZoom() };
+    }
+    /* なめらかに近づける（約0.4秒で目標の6割ほど） */
+    var a = REDUCE ? 1 : 1 - Math.exp(-dt / 420);
+    R.cam.lng += (tg.lng - R.cam.lng) * a;
+    R.cam.lat += (tg.lat - R.cam.lat) * a;
+    R.cam.zoom += (tg.zoom - R.cam.zoom) * a;
+    map.jumpTo({ center:[R.cam.lng, R.cam.lat], zoom:R.cam.zoom, padding:R.pad });
+  }
   function tickRoute(now){
     if(!RT) return;
     if(!mapX || !document.body.contains(RT.ov)){ stopRoute(); return; }
+    var dt = Math.min(100, now - RT.last);
     if(!RT.paused) RT.T += now - RT.last;
     RT.last = now;
+    if(RT.T >= RT.freeUntil && RT.freeUntil >= 0){ RT.freeUntil = -1; RT.cam = null; }
+    moveCam(RT, dt);
     drawRoute();
     if(RT.T >= RT.total){ RT.loop = 0; RT.ended = true; RT.paused = true; renderPanel(null); return; }
     RT.loop = requestAnimationFrame(tickRoute);
@@ -4214,17 +4281,36 @@
       }
       if(walking) break;
     }
-    R.done.setAttribute("points", pts.map(px).join(" "));
     R.stops.forEach(function(s){ s.g.setAttribute("transform", "translate(" + px(s.it).replace(",", " ") + ")"); s.g.classList.toggle("on", T >= s.t0); });
-    R.phases.forEach(function(ph){
-      if(!ph.g) return;
+    /* いちばん新しい区間（歩いている区間、なければ最後に歩いた区間）を「今」として濃く */
+    var latest = null;
+    R.phases.forEach(function(ph){ if(ph.type === "walk" && T >= ph.t0) latest = ph; });
+    var placed = [];
+    var walks = R.phases.filter(function(ph){ return ph.type === "walk"; });
+    walks.forEach(function(ph){
       var on = T >= ph.t0;
-      ph.g.style.display = on ? "" : "none";
-      if(on){
-        var a = map.project([ph.from.lng, ph.from.lat]), b = map.project([ph.to.lng, ph.to.lat]);
-        ph.g.setAttribute("transform", "translate(" + Math.round((a.x + b.x) / 2) + " " + Math.round((a.y + b.y) / 2) + ")");
-        ph.g.classList.toggle("now", ph === walking);
-      }
+      ph.line.style.display = on ? "" : "none";
+      if(!on) return;
+      var a = map.project([ph.from.lng, ph.from.lat]);
+      var f = ph.dur ? Math.min(1, (T - ph.t0) / ph.dur) : 1;
+      var b = map.project(f < 1 ? (function(q){ return [q.lng, q.lat]; })(lerp(ph.from, ph.to, ease(f))) : [ph.to.lng, ph.to.lat]);
+      ph.line.setAttribute("x1", a.x); ph.line.setAttribute("y1", a.y);
+      ph.line.setAttribute("x2", b.x); ph.line.setAttribute("y2", b.y);
+      ph.line.classList.toggle("now", ph === latest);
+    });
+    /* 区間の札：今の区間を先に置き、ほかは新しい順に、重なるものは出さない */
+    var order = walks.filter(function(ph){ return T >= ph.t0; }).reverse();
+    walks.forEach(function(ph){ ph.g.style.display = "none"; });
+    order.forEach(function(ph){
+      var a = map.project([ph.from.lng, ph.from.lat]), b = map.project([ph.to.lng, ph.to.lat]);
+      var cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, w = ph.lw || 70;
+      var box = { l:cx - w / 2 - 3, r:cx + w / 2 + 3, t:cy - 14, b:cy + 14 };
+      var hit = placed.some(function(o){ return !(box.r < o.l || box.l > o.r || box.b < o.t || box.t > o.b); });
+      if(hit && ph !== latest) return;
+      placed.push(box);
+      ph.g.style.display = "";
+      ph.g.setAttribute("transform", "translate(" + Math.round(cx) + " " + Math.round(cy) + ")");
+      ph.g.classList.toggle("now", ph === latest);
     });
     if(pts.length){
       R.walker.style.display = "";
@@ -4235,11 +4321,6 @@
         if(Math.abs(fb.x - fa.x) > 2) R.walker.classList.toggle("left", fb.x < fa.x);
       }
     } else R.walker.style.display = "none";
-    /* 次の行き先が画面の外なら、地図をそちらへ寄せる */
-    if(walking && R.camEn !== walking.en && !(inView(walking.from) && inView(walking.to))){
-      R.camEn = walking.en;
-      fitTo([walking.from, walking.to], REDUCE ? 0 : 800);
-    }
     var en = cur ? cur.en : -1;
     if(en !== R.curEn || !!walking !== !!R.walking){ R.curEn = en; R.walking = walking; renderPanel(cur); }
   }
@@ -4288,6 +4369,12 @@
   function stopRoute(){
     if(!RT) return;
     if(RT.loop) cancelAnimationFrame(RT.loop);
+    if(mapX && mapX.map){
+      try{
+        mapX.map.off("dragstart", RT.onUser); mapX.map.off("zoomstart", RT.onUser); mapX.map.off("rotatestart", RT.onUser);
+        mapX.map.setPadding({ top:0, bottom:0, left:0, right:0 });
+      }catch(e){}
+    }
     while(RT.ov.firstChild) RT.ov.removeChild(RT.ov.firstChild);
     RT.panel.hidden = true;
     RT.panel.innerHTML = "";
@@ -4342,7 +4429,6 @@
       if(mapX){ mapX.spider = null; declutter(); }
     }
   });
-
   var WX_AREAS = {"kusatsu":["100000","100020","群馬県 北部","100020","42091","みなかみ",524,"42091","みなかみ",524,1156],"hakone":["140000","140020","神奈川県 西部","140000","46166","小田原",14,"46106","横浜",39,104],"dogo":["380000","380010","愛媛県 中予","380000","73166","松山",32,"73166","松山",32,44],"yamashiro":["170000","170010","石川県 加賀","170000","56227","金沢",6,"56227","金沢",6,27],"wakura":["170000","170020","石川県 能登","170000","56052","輪島",5,"56227","金沢",6,2],"yuzawa":["150000","150020","新潟県 中越","150000","54841","湯沢",340,"54232","新潟",4,366],"nozawa":["200000","200010","長野県 北部","200010","48156","長野",418,"48156","長野",418,568],"ikaho":["100000","100010","群馬県 南部","100010","42251","前橋",112,"42251","前橋",112,755],"kinosaki":["280000","280020","兵庫県 北部","280020","63051","豊岡",3,"63051","豊岡",3,3],"gero":["210000","210020","岐阜県 飛騨地方","210020","52146","高山",560,"52146","高山",560,362],"beppu":["440000","440010","大分県 中部","440000","83216","大分",5,"83216","大分",5,4],"yufuin":["440000","440010","大分県 中部","440000","83216","大分",5,"83216","大分",5,457],"kurokawa":["430000","430020","熊本県 阿蘇地方","430000","86111","阿蘇乙姫",487,"86141","熊本",38,688],"noboribetsu":["015000","015010","胆振・日高地方 胆振地方","015000","21323","室蘭",40,"21323","室蘭",40,191],"naruko":["040000","040010","宮城県 東部","040010","34216","古川",28,"34392","仙台",39,163],"ginzan":["060000","060010","山形県 村山","060000","35162","新庄",105,"35426","山形",153,234],"tamatsukuri":["320000","320010","島根県 東部","320000","68132","松江",17,"68132","松江",17,23],"naha":["471000","471010","沖縄本島地方 本島中南部","471000","91197","那覇",28,"91197","那覇",28,3],"arima":["280000","280010","兵庫県 南部","280010","63518","神戸",5,"63518","神戸",5,393],"atami":["220000","220020","静岡県 伊豆","220000","50281","網代",67,"50331","静岡",14,39],"kinugawa":["090000","090020","栃木県 北部","090000","41141","大田原",188,"41277","宇都宮",119,381],"ibusuki":["460100","460010","鹿児島県（奄美地方除く） 薩摩地方","460100","88442","鹿屋",63,"88317","鹿児島",4,6],"shirahama":["300000","300020","和歌山県 南部","300000","65356","潮岬",68,"65042","和歌山",14,15],"awara":["180000","180010","福井県 嶺北","180000","57066","福井",9,"57066","福井",9,3],"zao":["060000","060010","山形県 村山","060000","35426","山形",153,"35426","山形",153,868],"hakuba":["200000","200010","長野県 北部","200010","48156","長野",418,"48156","長野",418,740]};
 
   /* ===== 温泉地の天気予報（2026-11-30） =====
@@ -4612,7 +4698,7 @@
       + '<section class="wx" id="wxBox" aria-label="天気予報"></section>';
 
     var mapHtml =
-      '<h3 class="sub c-sky"><span><span class="keep">エリアマップ</span><span class="keep">（見どころ・宿・'+foodWord(a)+'）</span></span></h3>'
+      '<h3 class="sub c-sky">エリアマップ<span class="h3-note">見どころ・宿・'+foodWord(a)+'</span></h3>'
       + (a.realMap ? '<div class="map-filter" role="group" aria-label="地図に出すピンの種類"><span class="mf-label">表示</span>'
           + [["inn","宿","var(--pink)"],["ramen",foodWord(a),"var(--sun)"],["spot","見どころ","var(--sky)"]].map(function(f){
               return '<button type="button" class="chip mf-chip" data-mapfilter="'+f[0]+'" aria-pressed="'+(state.mapFilter[f[0]]!==false)+'"><span class="mf-dot" style="background:'+f[2]+'"></span>'+esc(f[1])+'</button>';
