@@ -7151,7 +7151,12 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
         .map(function(pf){ return pf === "北海道" ? pf : pf.replace(/[県府都]$/, ""); });
       var el = row.querySelector(".r-areas");
       /* 北海道のように県名が地方の名前と同じになるときは、温泉地の名前を出す */
-      if(el) el.textContent = (prefs.length === 1 && prefs[0] === "北海道") ? sorted(list).map(function(a){ return a.name; }).join("・") : prefs.join("・");
+      if(el){
+        if(prefs.length === 1 && prefs[0] === "北海道"){
+          var nm = sorted(list).map(function(a){ return a.name; });
+          el.textContent = nm.slice(0, 3).join("・") + (nm.length > 3 ? "ほか" : "");
+        } else el.textContent = prefs.join("・");
+      }
       var st = row.querySelector(".r-status");
       if(st) st.textContent = list.length + "か所";
     });
