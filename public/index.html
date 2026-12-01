@@ -8,6 +8,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="apple-mobile-web-app-title" content="今夜の宿と一杯" />
+<meta name="theme-color" content="#FFF6EA" />
 <title>今夜の宿と一杯｜宿と、歩いて行けるラーメン。温泉×ラーメン特化ガイド</title>
 <link rel="canonical" href="https://worelu.com/" />
 <meta name="description" content="温泉地ごとに、泊まりたい宿と湯上がりに歩いて行けるラーメン店を紹介する特化ガイド。草津温泉・箱根湯本・道後温泉・山代温泉・和倉温泉・越後湯沢・野沢温泉・伊香保温泉・城崎温泉・由布院温泉・黒川温泉・銀山温泉の宿、周辺ラーメン、見どころ、モデルコースを掲載しています。" />
@@ -408,6 +411,27 @@
   .near-line{display:flex;align-items:flex-start;gap:7px;font-size:calc(14px * var(--fs));font-weight:700;background:var(--sun-soft);border:2px solid var(--sun);border-radius:0;padding:8px 12px;margin:0 0 10px;line-height:1.6;}
   .near-line svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--coral);}
   .near-line.near-inn{background:var(--pink-soft);border-color:var(--pink);}
+  /* ホーム画面に追加の案内 */
+  .a2hs{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:70;background:var(--surface);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:14px 14px 12px;animation:a2hsIn .35s ease-out;}
+  @keyframes a2hsIn{from{transform:translateY(24px);opacity:0;}to{transform:none;opacity:1;}}
+  @media (prefers-reduced-motion: reduce){.a2hs{animation:none;}}
+  .a2hs-x{position:absolute;top:6px;right:6px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--ink-soft);cursor:pointer;}
+  .a2hs-x svg{width:20px;height:20px;}
+  .a2hs-head{display:flex;gap:12px;align-items:center;padding-right:34px;}
+  .a2hs-head img{flex:none;border:2px solid var(--ink);border-radius:12px;}
+  .a2hs-title{margin:0;font-size:calc(16px * var(--fs));font-weight:800;line-height:1.4;}
+  .a2hs-sub{margin:2px 0 0;font-size:calc(13px * var(--fs));color:var(--ink-soft);font-weight:700;}
+  .a2hs-steps{list-style:none;margin:12px 0 0;padding:10px 12px;background:var(--sun-soft);display:grid;gap:7px;}
+  .a2hs-steps li{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:calc(14px * var(--fs));font-weight:700;line-height:1.5;}
+  .a2hs-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;margin-right:4px;background:var(--pink);color:#fff;font-size:calc(12px * var(--fs));font-weight:800;}
+  .a2hs-ic{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 2px;border:2px solid var(--ink);background:var(--surface);color:#1A73E8;}
+  .a2hs-ic svg{width:18px;height:18px;}
+  .a2hs-note{margin:8px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
+  .a2hs-foot{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+  .a2hs-foot .btn{width:100%;justify-content:center;}
+  .a2hs-later{background:none;border:0;padding:8px;font:inherit;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);text-decoration:underline;cursor:pointer;}
+  .a2hs[hidden],.a2hs [hidden]{display:none !important;}
+  @media(min-width:760px){.a2hs{display:none;}}
   /* 今使えるクーポン */
   .cpn-panel{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px 14px;}
   @media(min-width:760px){.cpn-panel{padding:22px 24px;}}
@@ -1534,6 +1558,9 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- サイトの印：ちょうちん（夜の一杯）に、温泉の湯気とどんぶり -->
+    <symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dots-v" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-add-home" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4V7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 6.5v11" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1.6 1.8"/><path d="M12.5 12h5M12.5 9.5h4M12.5 14.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.2L5 21H1.8l7.5-8.6L1.5 3h6.6l4.5 5.7L17.8 3Zm-1.1 16.2h1.8L7.3 4.7H5.4l11.3 14.5Z" fill="currentColor"/></symbol>
@@ -2020,6 +2047,30 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     </div>
   </footer>
 </main>
+
+<div class="a2hs" id="a2hs" role="dialog" aria-labelledby="a2hsTitle" hidden>
+  <button type="button" class="a2hs-x" id="a2hsClose" aria-label="とじる（もう表示しません）"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="a2hs-head">
+    <img src="/icon-192.png" alt="" width="48" height="48" />
+    <div><p class="a2hs-title" id="a2hsTitle">ホーム画面に<wbr>追加しておくと<wbr>便利です</p>
+    <p class="a2hs-sub">アプリのように、<wbr>ワンタップで<wbr>すぐ開けます。</p></div>
+  </div>
+  <ol class="a2hs-steps" id="a2hsIos" hidden>
+    <li><span class="a2hs-n">1</span>画面の下の<span class="a2hs-ic"><svg aria-hidden="true"><use href="#i-ios-share"/></svg></span>（共有）をタップ</li>
+    <li><span class="a2hs-n">2</span>「ホーム画面に追加」を選ぶ<span class="a2hs-ic"><svg aria-hidden="true"><use href="#i-add-home"/></svg></span></li>
+    <li><span class="a2hs-n">3</span>右上の「追加」をタップ</li>
+  </ol>
+  <ol class="a2hs-steps" id="a2hsAndroid" hidden>
+    <li><span class="a2hs-n">1</span>右上の<span class="a2hs-ic"><svg aria-hidden="true"><use href="#i-dots-v"/></svg></span>（メニュー）をタップ</li>
+    <li><span class="a2hs-n">2</span>「ホーム画面に追加」を選ぶ</li>
+    <li><span class="a2hs-n">3</span>「追加」をタップ</li>
+  </ol>
+  <p class="a2hs-note" id="a2hsNote" hidden>Safari 以外のアプリで見ているときは、共有ボタンの場所が違うことがあります。</p>
+  <div class="a2hs-foot">
+    <button type="button" class="btn btn-pink" id="a2hsInstall" hidden>ホーム画面に追加する</button>
+    <button type="button" class="a2hs-later" id="a2hsLater">とじる（もう表示しません）</button>
+  </div>
+</div>
 
 <nav class="bottomnav" aria-label="モバイルメニュー">
   <a href="#top"><svg aria-hidden="true"><use href="#i-house"/></svg>ホーム</a>
@@ -6178,6 +6229,49 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
              : "https://social-plugins.line.me/lineit/share?url=" + q(url);
       window.open(go, "_blank", "noopener");
     });
+  })();
+
+  /* ===== ホーム画面に追加の案内（2026-12-01） =====
+     スマホだけ。ホーム画面から開いているときは出さない。一度とじたら二度と出さない（端末に覚える）。
+     見始めて20秒たつか、画面1.5枚ぶんスクロールしたら出す。使い方の案内が出ている間は待つ。 */
+  (function(){
+    var KEY = "konya-a2hs-closed", box = document.getElementById("a2hs");
+    if(!box) return;
+    var closed = false;
+    try{ closed = localStorage.getItem(KEY) === "1"; }catch(e){}
+    var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    var mobile = window.matchMedia && matchMedia("(max-width: 759px)").matches;
+    if(closed || standalone || !mobile) return;
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var safari = ios && !/CriOS|FxiOS|EdgiOS|Line\/|Instagram|FBAN|FBAV/.test(ua);
+    document.getElementById(ios ? "a2hsIos" : "a2hsAndroid").hidden = false;
+    if(ios && !safari) document.getElementById("a2hsNote").hidden = false;
+    var deferred = null, inst = document.getElementById("a2hsInstall");
+    window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; inst.hidden = false; });
+    inst.addEventListener("click", function(){
+      if(!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred = null; close(); });
+    });
+    function close(){
+      box.hidden = true;
+      try{ localStorage.setItem(KEY, "1"); }catch(e){}
+    }
+    document.getElementById("a2hsClose").addEventListener("click", close);
+    document.getElementById("a2hsLater").addEventListener("click", close);
+    window.addEventListener("appinstalled", close);
+    var shown = false;
+    function show(){
+      if(shown) return;
+      var tourBox = document.getElementById("mapTour");
+      if(tourBox && !tourBox.hidden){ setTimeout(show, 4000); return; }   /* 使い方の案内のあとにする */
+      shown = true; box.hidden = false;
+    }
+    setTimeout(show, 20000);
+    window.addEventListener("scroll", function onS(){
+      if(scrollY > innerHeight * 1.5){ window.removeEventListener("scroll", onS); setTimeout(show, 600); }
+    }, {passive:true});
   })();
 
   /* --- feature carousel --- */

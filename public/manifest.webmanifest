@@ -1,0 +1,16 @@
+{
+  "name": "今夜の宿と一杯",
+  "short_name": "宿と一杯",
+  "description": "温泉地ごとに、泊まりたい宿と湯上がりに歩いて行けるラーメン店を紹介するガイド",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF6EA",
+  "theme_color": "#FFF6EA",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
