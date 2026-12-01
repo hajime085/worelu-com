@@ -185,6 +185,12 @@
   .btn-mint{background:var(--mint);color:#fff;}
   .btn-rakuten{background:#BF0000;color:#fff;}
   .hero-note{margin:14px 0 0;font-size:calc(12px * var(--fs));line-height:1.5;color:var(--ink-soft);font-weight:600;}
+  /* PR表記を控えめに（2026-12-01）: 細く・少し薄く。ただしステマ規制で
+     「はっきり分かる表示」が要るので、背景との差（コントラスト比4.5:1）は割らない */
+  .hero-note{font-weight:500;color:#876F66;}
+  .hero-note .pr-short{display:none;}
+  .hero-note .pr-pill{font-size:calc(11px * var(--fs));font-weight:700;padding:0 5px;border-width:1px;margin-right:5px;}
+  @media (prefers-color-scheme: dark){ .hero-note{color:#A99085;} }
 
   /* ---------- representative areas (under hero) ---------- */
   .rep-areas{padding-top:20px;}
@@ -201,6 +207,9 @@
     .hero-lead{font-size:calc(15px * var(--fs));line-height:1.55;margin-bottom:12px;}
     .hero .btn{min-height:44px;padding:10px 18px;}
     .hero-note{margin-top:10px;}
+    /* PR表記は1行に収まる短い言い方に（2026-12-01） */
+    .hero-note .pr-long{display:none;}
+    .hero-note .pr-short{display:inline;}
     .rep-areas{padding-top:14px;}
   }
 
@@ -1675,7 +1684,7 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
         <a class="btn" href="#features"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>おすすめ<wbr>特集を<wbr>見る</a>
       </div>
       <p class="hero-night"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>21時を<wbr>過ぎました。<wbr>ちょうちんに<wbr>灯りが<wbr>ともっています。<wbr><a href="#chikai" id="heroNightGo">今夜まだ<wbr>開いている<wbr>近い<wbr>一杯を<wbr>見る</a></span></p>
-      <p class="hero-note"><span class="pr-pill">PR</span>当サイトは<wbr>広告<wbr>（楽天トラベルの<wbr>アフィリエイトリンク）を<wbr>含みます。</p>
+      <p class="hero-note"><span class="pr-pill">PR</span><span class="pr-long">当サイトは<wbr>広告<wbr>（楽天トラベルの<wbr>アフィリエイトリンク）を<wbr>含みます。</span><span class="pr-short">楽天トラベルのアフィリエイト広告を含みます</span></p>
     </div>
   </div>
 
