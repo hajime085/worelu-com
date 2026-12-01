@@ -1139,7 +1139,7 @@
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
   .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
-  .co-below .co-list{max-height:min(300px, 42vh);}
+  .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
     background:var(--bg);border:2px solid var(--line);border-radius:0;padding:6px 10px 6px 6px;min-height:56px;
@@ -7246,12 +7246,13 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     var fr = mapFig.getBoundingClientRect();
     var over = cr.bottom - (window.innerHeight - 72);
     if(over <= 0) return;
-    var can = Math.max(0, fr.top - 76);
+    /* 一覧を長く見せる（2026-12-01）: 地図が上に隠れてもよいので、
+       マスの上端が見出しの下に来るところまでスクロールする */
+    var can = Math.max(0, cr.top - 100);
     var by = Math.min(over, can);
-    /* scrolling alone cannot lift it clear of the bottom nav: shorten the
-       list instead (it scrolls inside) so map and list stay on one screen */
+    /* それでも下のナビに隠れる小さい画面だけ、一覧を縮めて中でスクロールさせる */
     if(over > by){
-      coList.style.maxHeight = Math.max(120, coList.offsetHeight - (over - by)) + "px";
+      coList.style.maxHeight = Math.max(240, coList.offsetHeight - (over - by)) + "px";
       placeCallout(false);
     }
     if(by > 0) window.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
