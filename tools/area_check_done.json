@@ -342,5 +342,35 @@
   "checked": "2026-12-01",
   "fixed": 0,
   "unsure": 9
+ },
+ "takayama": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 12
+ },
+ "kawaramachi": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 10
+ },
+ "wakayama": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 6
+ },
+ "kobe": {
+  "checked": "2026-12-01",
+  "fixed": 1,
+  "unsure": 11
+ },
+ "onomichi": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 5
+ },
+ "tottori": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 9
  }
 }
