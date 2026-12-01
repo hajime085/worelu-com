@@ -317,5 +317,30 @@
   "checked": "2026-12-01",
   "fixed": 0,
   "unsure": 6
+ },
+ "sapporo": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 11
+ },
+ "otaru": {
+  "checked": "2026-12-01",
+  "fixed": 1,
+  "unsure": 10
+ },
+ "asahikawa": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 9
+ },
+ "hakodate": {
+  "checked": "2026-12-01",
+  "fixed": 4,
+  "unsure": 1
+ },
+ "kushiro": {
+  "checked": "2026-12-01",
+  "fixed": 0,
+  "unsure": 9
  }
 }

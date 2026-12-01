@@ -5512,6 +5512,238 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
         {name:"天国飯店", signature:"ラーメン・エビ炒飯", walk:"甲府駅から徒歩約7分", late:"17:00〜翌0:00​（土曜は​翌2:00まで​・日曜休）", addr:"武田2-8-2", text:"甲府駅の​北口側に​ある​中華の​居酒屋です。​〆の​ラーメンや​炒飯も​あります。", night:true, x:253, y:130, lat:35.6713692, lng:138.5705299},
         {name:"東京油組総本店 甲府駅前組", signature:"油そば​（880円）・辛味噌油そば​（980円）", walk:"甲府駅から徒歩約3分", late:"11:00〜23:30​（麺が​なくなり次第終了）", addr:"丸の内1-7-3", text:"甲府駅前の​油そばの​店です。​並盛りから​W盛りまで​同じ​値段で​選べます。", night:true, x:204, y:286, lat:35.6657083, lng:138.5683518}
       ]
+    },
+    {
+      id:"sapporo", name:"札幌すすきの", pref:"北海道", region:"hokkaido", img:"/assets/area-sapporo.webp",
+      imgAlt:"すすきののネオンとラーメン横丁、湯気の立つ札幌味噌ラーメンのイラスト（仮の画像）",
+      desc:"札幌すすきので、​天然​温泉や​大浴場の​ある​ホテル8軒と、​ラーメン横丁の​まわりで​深夜や​明け方まで​開く​札幌味噌の​店など​5軒を​掲載しました。",
+      tags:["天然温泉のホテルが集まる", "明け方まで開く札幌味噌", "元祖さっぽろラーメン横丁"],
+      innCount:8, ramenCount:5, realMap:true, mapCenterName:"すすきの（ラーメン横丁）", staticMap:"/assets/area-sapporo.webp",
+      center:{label:"すすきの（ラーメン横丁）", x:220, y:240},
+      mapVB:"0 0 440 480", r5:133, r10:267,
+      mapCaption:"実座標で​作図​（約3m／px）。​円は​道のり換算の​徒歩5分・10分圏の​目安",
+      mapNote:"ピンは​実際の​緯度経度を​もとに、​すすきの​（ラーメン横丁）を​原点・北を​上・約3m／pxの​同じ​縮尺で​置いています。​破線の​円は​道のり換算の​目安で、​半径は​直線で​約400m​（徒歩5分圏）と​約800m​（徒歩10分圏）です。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/>',
+      about:"札幌いちばんの​繁華街・すすきのです。​天然温泉の​大浴場が​ある​スーパーホテルや、​ドーミーインなど、​温泉や​大浴場の​ある​ホテルが​歩ける​範囲に​集まります。​すすきのは​札幌ラーメンの​本場で、​味噌ラーメン発祥の​地と​しても​知られる​「元祖さっぽろ​ラーメン横丁」の​まわりには、​深夜や​明け方まで​開く​店が​並びます。",
+      facts:[
+        {cls:"fact-spring", label:"お風呂", val:"スーパーホテル札幌・すすきの​・プレミアホテルCABIN札幌は​天然温泉​（ほかの​ホテルは​大浴場・露天風呂）"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。​2月は​さっぽろ​雪まつり"},
+        {cls:"fact-access", label:"アクセス", val:"地下鉄南北線すすきの​駅・​東豊線豊水す​すきの​駅から​徒歩1〜7分​（掲載した​宿）"}
+      ],
+      spots:[
+        {name:"元祖さっぽろラーメン横丁", meta:"ラーメン店が​並ぶ横丁 ・ すすきの", addr:"中央区南5条西3丁目", text:"1971年に​今の​場所で​生まれ​変わった、​ラーメン店が​並ぶ横丁です。​味噌ラーメン発祥の​地と​しても​知られます。", x:220, y:240, lat:43.0546334, lng:141.3543328},
+        {name:"狸小路", meta:"アーケードの​商店街 ・ すすきのから​徒歩約5分", addr:"中央区", text:"すすきのの​北に​東西にの​びる、​アーケードの​商店街です。", x:176, y:143, lat:43.0572584, lng:141.3526980},
+        {name:"さっぽろテレビ塔", meta:"大通公園の​東の​端 ・ すすきのから​徒歩約10分", addr:"中央区大通西1丁目", text:"大通公園の​東の​端に​立つテレビ塔です。", x:277, y:10, lat:43.0611129, lng:141.3564484}
+      ],
+      course:[
+        {t:"15:00", w:"すすきのの宿にチェックインして温泉へ"},
+        {t:"17:00", w:"<b>狸小路</b>を歩く"},
+        {t:"19:00", w:"すすきので夕食"},
+        {t:"21:30", w:"<b>元祖さっぽろラーメン横丁</b>で味噌ラーメン"},
+        {t:"翌 1:00", w:"さらに遅くなったら<b>札幌らーめん輝風</b>（朝5時まで）"},
+        {t:"翌 10:00", w:"<b>さっぽろテレビ塔</b>と大通公園へ"}
+      ],
+      inns:[
+        {name:"天然温泉 空沼の湯 スーパーホテル札幌・すすきの", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F70730%2F70730.html", badges:[], price:"¥4,740", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉 ・ 豊水す​すきの​駅から​徒歩約1分", addr:"南6条西2丁目8-1", rating:"4.15", reviews:"3,478", text:"天然温泉​「空沼の​湯」が​ある​ホテルです。​地下鉄の​豊水す​すきの​駅の​出口から​歩いて​すぐです。", theme:[], x:262, y:265, lat:43.0539493, lng:141.3558728},
+        {name:"すすきのグランベルホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F182562%2F182562.html", badges:[], price:"¥5,680", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天空​露天風呂 ・ すすきの​駅から​徒歩3分", addr:"南5条西2丁目6-2", rating:"4.13", reviews:"455", text:"天空​露天風呂と​ジムが​ある、​デザイナーズホテルです。​道産の​食材を​使う​バルも​あります。", theme:[], x:275, y:218, lat:43.0552329, lng:141.3563698},
+        {name:"ホテルルートイン札幌中央", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F108142%2F108142.html", badges:[], price:"¥6,250", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"大浴場 ・ すすきの​駅から​徒歩3分", addr:"南5条西5-13-1　ＡＳＩＬＳＡＰＰＯＲＯ　5Ｆ", rating:"4.22", reviews:"2,221", text:"大浴場と​レストランが​ある、​全386室の​ホテルです。", theme:[], x:136, y:250, lat:43.0543707, lng:141.3512419},
+        {name:"ヴィアインプライム札幌大通〈鈴蘭の湯〉", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187115%2F187115.html", badges:[], price:"¥5,670", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"最上階の​大浴場 ・ 全館禁​煙", addr:"南3条西2丁目10番1号", rating:"4.36", reviews:"436", text:"最上階に​大浴場が​ある、​全館禁​煙の​ホテルです。​地下鉄の​豊水す​すきの​駅から​歩いて​2分です。", theme:[], x:261, y:135, lat:43.0574962, lng:141.3558561},
+        {name:"ベッセルホテルカンパーナすすきの", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F172398%2F172398.html", badges:[], price:"¥6,825", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"サウナ付きの​大浴場 ・ すすきの​駅から​徒歩約4分", addr:"南五条西6-16-1", rating:"4.54", reviews:"834", text:"サウナ付きの​大浴場が​ある​ホテルです。​すすきの​駅から​歩いて​4分です。", theme:[], x:80, y:254, lat:43.0542508, lng:141.3491597},
+        {name:"狸の湯 ドーミーイン札幌ANNEX", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31454%2F31454.html", badges:[], price:"¥9,027", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"狸小路6丁目 ・ 夜​鳴きそば", addr:"南3条西6丁目10-6", rating:"4.43", reviews:"4,190", text:"狸小路6丁目に​ある​ホテルで、​夜鳴きそばの​サービスが​あります。​大通と​すすきの​へ​歩いて​5分です。", theme:[], x:75, y:168, lat:43.0565954, lng:141.3489837},
+        {name:"石狩の湯 ドーミーインPREMIUM札幌", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F14019%2F14019.html", badges:[], price:"¥8,280", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"狸小路6丁目 ・ 夜​鳴きそば", addr:"南2条西6丁目4-1", rating:"4.30", reviews:"4,467", text:"狸小路6丁目に​ある、​夜鳴きそばの​サービスが​ある​ホテルです。​大通と​すすきの​へ​歩いて​5分です。", theme:[], x:70, y:148, lat:43.0571425, lng:141.3487864},
+        {name:"天然温泉プレミアホテル-CABIN-札幌", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F50747%2F50747.html", badges:[], price:"¥3,672", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉の​露天風呂と​セルフロウリュ", addr:"南5条西7丁目5-2", rating:"4.16", reviews:"3,209", text:"露天風呂も​ある​天然温泉と、​セルフロウリュの​サウナ、​朝食ブッフェが​人気の​ホテルです。​すすきの​駅から​歩いて​7分です。", theme:[], x:40, y:294, lat:43.0531763, lng:141.3476979}
+      ],
+      ramens:[
+        {name:"けやき すすきの本店", signature:"味噌ラーメン​（870円・味噌の​専門店）", walk:"すすきの​（ラーメン横丁）から​徒歩約1分", late:"10:30〜16:00・17:00〜翌2:00​（土日祝は​通し）", addr:"南六条西3睦ビル 1F", text:"味噌ラーメンの​専門店で、​塩と​醤油は​ありません。​口コミでは、​野菜たっぷりの​王道の​札幌味噌ラーメンが​多く​挙がります。", night:true, x:224, y:267, lat:43.0538982, lng:141.3544832},
+        {name:"みそ吟 札幌本店", signature:"味噌ラーメン 彩​（1,150円）・味噌バターラーメン", walk:"すすきの​（ラーメン横丁）から​徒歩約1分", late:"11:00〜翌1:00​（金土祝前日は​翌2:00まで​・日祝は​0:00まで）", addr:"南五条西3-8元祖さっぽろラーメン横丁内", text:"元祖さっぽろ​ラーメン横丁に​ある​味噌ラーメンの​店です。​口コミでは​味噌バターコーンや​「みそ吟ホワイト」が​挙がります。", night:true, x:226, y:240, lat:43.0546305, lng:141.3545439},
+        {name:"ひぐま 横丁本店", signature:"味噌バターコーンラーメン", walk:"すすきの​（ラーメン横丁）から​徒歩約1分", late:"11:00〜15:00・18:00〜翌0:00​（金土は​翌1:00まで）", addr:"南5条西3丁目ラ-メン横丁", text:"ラーメン横丁に​ある、​口コミで​昭和47年創業と​紹介される​店です。​濃厚な​味噌バターコーンや​辛味噌が​挙がります。", night:true, x:218, y:238, lat:43.0546814, lng:141.3542762},
+        {name:"倍煎舎（ばいせんしゃ）", signature:"コク旨味噌らーめん​（1,100円）", walk:"すすきの​（ラーメン横丁）から​徒歩約1分", late:"8:00〜翌3:00​（L.O. 2:30）", addr:"南5条西3-6N・グランデビル1F　元祖さっぽろラーメン横丁", text:"ラーメン横丁の​近くで、​朝8時から​夜中3時まで​開く​店です。​魚介の​味噌や、​蟹と​ホタテを​のせた​一杯が​あります。", night:true, x:223, y:234, lat:43.0548017, lng:141.3544348},
+        {name:"札幌らーめん輝風 すすきの店", signature:"元祖味噌らーめん​（1,190円）・札幌こく​味噌らーめん", walk:"すすきの​（ラーメン横丁）から​徒歩約1分", late:"11:00〜翌5:00​（金土祝前日は​翌6:00まで）", addr:"南5条西3-1大松ビル 1F", text:"昼から​明け方​5時まで​通しで​開く、​すすきのの​味噌ラーメンの​店です。​飲んだ​あとの​〆に​使われます。", night:true, x:230, y:248, lat:43.0544099, lng:141.3547189}
+      ]
+    },
+    {
+      id:"otaru", name:"小樽", pref:"北海道", region:"hokkaido", img:"/assets/area-otaru.webp",
+      imgAlt:"ガス灯の並ぶ小樽運河と石造りの倉庫、湯気の立つ塩ラーメンのイラスト（仮の画像）",
+      desc:"小樽駅と​小樽運河の​あたりで、​天然​温泉や​展望露天風呂の​ある​ホテル7軒と、​花園で​明け方まで​開く​店など​5軒を​掲載しました。",
+      tags:["運河の前の天然温泉", "花園で明け方まで開く店", "ガス灯の小樽運河"],
+      innCount:7, ramenCount:5, realMap:true, mapCenterName:"小樽駅", staticMap:"/assets/area-otaru.webp",
+      center:{label:"小樽駅", x:220, y:240},
+      mapVB:"0 0 440 480", r5:133, r10:267,
+      mapCaption:"実座標で​作図​（約3m／px）。​円は​道のり換算の​徒歩5分・10分圏の​目安",
+      mapNote:"ピンは​実際の​緯度経度を​もとに、​小樽駅を​原点・北を​上・約3m／pxの​同じ​縮尺で​置いています。​破線の​円は​道のり換算の​目安で、​半径は​直線で​約400m​（徒歩5分圏）と​約800m​（徒歩10分圏）です。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/>',
+      about:"小樽駅から​小樽運河に​かけてです。​駅から​歩いて​1分の​天然温泉の​ドーミーインPREMIUM小樽や、​運河の​前の​天然温泉の​宿・ホテルが​並びます。​小樽運河は​1923年に​完成し、​ガス灯の​並ぶ​散策路が​あります。​飲み屋街の​花園には、​深夜や​明け方まで​開く​〆の​ラーメンの​店が​あります。",
+      facts:[
+        {cls:"fact-spring", label:"お風呂", val:"ドーミーインPREMIUM小樽・​運河の​宿 ふる​川・ホテルソニア小樽は​天然温泉​（ほかの​ホテルは​大浴場・展望露天風呂）"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。冬は雪の運河"},
+        {cls:"fact-access", label:"アクセス", val:"札幌駅から​JR快速で​約32〜35分、​小樽駅から​徒歩1〜15分​（掲載した​宿）"}
+      ],
+      spots:[
+        {name:"小樽運河", meta:"ガス灯の​並ぶ​運河 ・ 小樽駅から​徒歩約10分", addr:"港町・色内", text:"1923年に​完成した​運河で、​石造りの​倉庫と​ガス灯の​並ぶ​散策路が​あります。​夕暮れに​ガス灯がともります。", x:393, y:64, lat:43.1977730, lng:141.0030447},
+        {name:"三角市場", meta:"駅の​すぐ​そばの​市場 ・ 小樽駅から​徒歩1分", addr:"稲穂", text:"小樽駅の​すぐ​そばに​ある​市場です。", x:211, y:192, lat:43.1985420, lng:140.9938691}
+      ],
+      course:[
+        {t:"13:00", w:"小樽駅に着いて<b>三角市場</b>をのぞく"},
+        {t:"14:00", w:"駅前の<b>むくげ</b>で小樽のあんかけ焼きそば"},
+        {t:"15:30", w:"宿にチェックインして温泉へ"},
+        {t:"17:00", w:"夕暮れの<b>小樽運河</b>でガス灯を見る"},
+        {t:"19:00", w:"<b>雅樂</b>で塩らーめん（22:00まで）"},
+        {t:"23:00", w:"花園で飲んだら<b>楽々亭</b>（朝5時まで）"}
+      ],
+      inns:[
+        {name:"天然温泉 灯の湯 ドーミーインPREMIUM小樽", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F76876%2F76876.html", badges:[], price:"¥5,750", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"小樽駅から​徒歩1分 ・ 天然温泉の​大浴場", addr:"稲穂3丁目9-1", rating:"4.38", reviews:"4,170", text:"小樽駅から​歩いて​1分の、​大正ロマンの​雰囲気の​ホテルです。​天然温泉の​大浴場が​あり、​朝食の​おいしさで​知られます。​運河まで​歩いて​8分です。", theme:[], x:232, y:205, lat:43.1982027, lng:140.9946551},
+        {name:"運河の宿 おたる ふる川", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F1734%2F1734.html", badges:[], price:"¥10,500", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"小樽運河の​前 ・ 天然温泉", addr:"色内1-2-15", rating:"4.81", reviews:"1,162", text:"明治時代の​商家を​再現した、​小樽運河の​前の​天然温泉の​宿です。", theme:[], x:430, y:196, lat:43.1984335, lng:141.0019767},
+        {name:"ホテルソニア小樽", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F5170%2F5170.html", badges:[], price:"¥3,700", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"小樽運河の​目の前 ・ 天然温泉", addr:"色内1-4-20", rating:"4.21", reviews:"2,308", text:"小樽運河の​目の前に​ある​天然温泉の​ホテルです。​小樽駅から​歩いて​8分です。", theme:[], x:415, y:169, lat:43.1991834, lng:141.0013878},
+        {name:"小樽グランベルホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196182%2F196182.html", badges:[], price:"¥4,425", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"最上階の​展望露天風呂と​サウナ ・ 運河まで​徒歩1分", addr:"堺町1-1", rating:"4.38", reviews:"382", text:"小樽運河の​目の前の​ホテルで、​最上階に​展望露天風呂と​サウナ、​バーが​あります。", theme:[], x:430, y:255, lat:43.1968519, lng:141.0036093},
+        {name:"グリッズプレミアムホテル小樽", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183954%2F183954.html", badges:[], price:"¥3,330", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"露天風呂付きの​展望大浴場 ・ 運河まで​徒歩4分", addr:"稲穂1丁目3-13", rating:"4.33", reviews:"923", text:"露天風呂付きの​展望大浴場が​ある​ホテルです。​3〜4人で​泊まれる​客室も​あります。", theme:[], x:348, y:294, lat:43.1957772, lng:140.9989284},
+        {name:"ホテル・トリフィート小樽運河", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F166148%2F166148.html", badges:[], price:"¥3,200", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"運河まで​徒歩3分 ・ 地元グルメの​朝食", addr:"色内1-5-7", rating:"4.07", reviews:"802", text:"小樽らしい​客室と、​地元の​B級グルメまで​そろう​朝食ビュッフェが​人気の​ホテルです。", theme:[], x:396, y:188, lat:43.1986451, lng:141.0006894},
+        {name:"オーセントホテル小樽", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F825%2F825.html", badges:[], price:"¥5,900", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"小樽駅から​徒歩5分 ・ 海と​街を​望む", addr:"稲穂2-15-1", rating:"4.37", reviews:"2,192", text:"海と​街を​望む​ホテルで、​地元の​食材を​使った​料理が​好評です。​雨や​雪の​日は​屋根付きの​都通り商店街を​歩いて行けます。", theme:[], x:315, y:292, lat:43.1958225, lng:140.9977133}
+      ],
+      ramens:[
+        {name:"小樽らーめん 雅樂（UTA）", signature:"塩らーめん・濃厚味噌ラーメン", walk:"小樽駅から徒歩約6分", late:"11:00〜14:30・18:00〜22:00​（木曜休・​不定休あり）", addr:"稲穂1-4-15おたる屋台村レンガ横丁", text:"小樽駅前の​「おたる​屋台村 レンガ横丁」に​ある、​5席の​小さな​ラーメン店です。​塩らーめんと​チャーハンが​挙がります。", night:true, x:325, y:304, lat:43.1955130, lng:140.9980784},
+        {name:"麺 晄進", signature:"雫塩らーめん・昆布水つけ麺", walk:"小樽駅から徒歩約3分", late:"11:30〜15:00・17:00〜21:00​（火曜休）", addr:"稲穂3-7-12", text:"小樽駅の​近くに​移ってきた​ラーメン店です。​塩らーめんと​昆布水つけ麺が​挙がります。", night:false, x:261, y:178, lat:43.1989175, lng:140.9957062},
+        {name:"らーめん むくげ 長崎屋小樽店", signature:"皮脂ラーメン・​小樽あんかけ焼きそば", walk:"小樽駅から徒歩約2分", late:"11:00〜21:00​（日曜は​20:30まで）", addr:"稲穂2-20-1長崎屋小樽店1F", text:"小樽駅前の​長崎屋の​1階に​ある​店です。​名物の​「皮脂ラーメン」と、​小樽の​ご当地グルメの​あんかけ焼きそばが​挙がります。", night:false, x:257, y:245, lat:43.1971011, lng:140.9955664},
+        {name:"龍王", signature:"ラーメン・​あんかけ焼きそば", walk:"小樽駅から徒歩約9分", late:"11:00〜翌1:00​（月曜休）", addr:"花園1丁目8-21", text:"飲み屋街の​花園に​ある、​夜中1時まで​開く​ラーメンと​中華の​店です。", night:true, x:348, y:396, lat:43.1930104, lng:140.9989343},
+        {name:"楽々亭", signature:"豚骨塩ラーメン・豚骨味噌ラーメン", walk:"小樽駅から徒歩約11分", late:"21:00〜翌5:00​（日曜休）", addr:"花園1-9-5", text:"花園で​夜9時から​明け方​5時まで​開く、​〆の​ラーメンと​焼き鳥の​店です。​大きな​おにぎりも​挙がります。", night:true, x:371, y:419, lat:43.1923910, lng:140.9997939}
+      ]
+    },
+    {
+      id:"asahikawa", name:"旭川駅前", pref:"北海道", region:"hokkaido", img:"/assets/area-asahikawa.webp",
+      imgAlt:"旭川駅前の買物公園と雪の夜、湯気の立つ旭川醤油ラーメンのイラスト（仮の画像）",
+      desc:"旭川駅の​まわりで、​天然​温泉や​大浴場の​ある​ホテル7軒と、​旭川醤油ラーメンの​老舗や​深夜まで​開く​店4軒を​掲載しました。",
+      tags:["駅前の天然温泉", "旭川醤油ラーメン", "日本初の歩行者専用道路"],
+      innCount:7, ramenCount:4, realMap:true, mapCenterName:"旭川駅", staticMap:"/assets/area-asahikawa.webp",
+      center:{label:"旭川駅", x:220, y:240},
+      mapVB:"0 0 440 480", r5:100, r10:200,
+      mapCaption:"実座標で​作図​（約4m／px）。​円は​道のり換算の​徒歩5分・10分圏の​目安",
+      mapNote:"ピンは​実際の​緯度経度を​もとに、​旭川駅を​原点・北を​上・約4m／pxの​同じ​縮尺で​置いています。​破線の​円は​道のり換算の​目安で、​半径は​直線で​約400m​（徒歩5分圏）と​約800m​（徒歩10分圏）です。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/>',
+      about:"旭川駅から、​平和通買物公園と​その​先の​繁華街に​かけてです。​駅前には​天然温泉の​ホテルが​多く、​駅直結の​JRイン旭川には​宿泊者専用の​大浴場が​あります。​旭川は​醤油ラーメンの​町と​して​知られ、​駅から​歩いて行ける​老舗の​ほか、​夜は​明け方まで​開く​〆の​ラーメンの​店も​あります。",
+      facts:[
+        {cls:"fact-spring", label:"お風呂", val:"ドーミーイン旭川・ルートインGrand旭川駅前・プレミアホテルCABIN旭川・スーパーホテル旭川・WBFグランデ旭川は​天然温泉​（ほかの​ホテルは​大浴場）"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年"},
+        {cls:"fact-access", label:"アクセス", val:"JR旭川駅から​徒歩1〜10分​（掲載した​宿）"}
+      ],
+      spots:[
+        {name:"平和通買物公園", meta:"日本初の​恒久的な​歩行者専用道路 ・ 駅の​目の前", addr:"平和通", text:"旭川駅から​北へ​約1km続く​通りで、​1972年に​日本初の​恒久的な​歩行者専用道路と​して​整えられました。", x:282, y:71, lat:43.7688793, lng:142.3610332},
+        {name:"旭山動物園", meta:"駅前から​バス ・ 旭川駅から​約10km", addr:"東旭川町", text:"旭川駅前から​旭山動物園行きの​バスが​出ています。", x:430, y:77, lat:43.7686424, lng:142.4792729}
+      ],
+      course:[
+        {t:"12:00", w:"旭川駅から<b>平和通買物公園</b>を歩いて<b>梅光軒</b>の醤油ラーメン"},
+        {t:"13:30", w:"駅前からバスで<b>旭山動物園</b>へ"},
+        {t:"17:00", w:"宿にチェックインして天然温泉へ"},
+        {t:"19:00", w:"さんろく街で夕食"},
+        {t:"22:00", w:"〆は<b>一蔵</b>（2:00まで）"},
+        {t:"翌 1:00", w:"まだ飲むなら<b>山南敬助</b>（朝4時まで）"}
+      ],
+      inns:[
+        {name:"天然温泉 神威の湯 ドーミーイン旭川", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F104566%2F104566.html", badges:[], price:"¥5,865", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉の​露天風呂付き大浴場 ・ 繁華街の​近く", addr:"5条通6丁目964-1", rating:"4.30", reviews:"3,081", text:"天然温泉の​露天風呂付き大浴場が​ある、​繁華街に​近い​ホテルです。​旭川駅から​歩いて​10分です。", theme:[], x:243, y:16, lat:43.7708700, lng:142.3590567},
+        {name:"天人峡天然温泉「旅人の湯」ホテルルートインGrand旭川駅前", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F151372%2F151372.html", badges:[], price:"¥4,800", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"旭川駅から​徒歩約2分 ・ 天然温泉と​サウナ", addr:"宮下通8-1962-1", rating:"4.28", reviews:"1,644", text:"旭川駅から​歩いて​2分の、​天然温泉の​大浴場と​サウナが​ある​全342室の​ホテルです。", theme:[], x:253, y:190, lat:43.7645738, lng:142.3595711},
+        {name:"天然温泉プレミアホテル-CABIN-旭川", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F50750%2F50750.html", badges:[], price:"¥3,276", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"旭川駅から​徒歩3分 ・ 天然温泉と​サウナ", addr:"1条通7丁目", rating:"4.19", reviews:"5,498", text:"天然温泉と​サウナが​人気の​ホテルで、​展望レストランで​朝食ブッフェが​食べられます。", theme:[], x:214, y:160, lat:43.7656539, lng:142.3576266},
+        {name:"JRイン旭川", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F147739%2F147739.html", badges:[], price:"¥6,100", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"旭川駅直結 ・ 宿泊者専用の​大浴場", addr:"宮下通7丁目2番5号", rating:"4.46", reviews:"2,021", text:"JR旭川駅と​イオンモールに​直結した​ホテルで、​宿泊者専用の​大浴場が​あります。​旭山動物園行きの​バス停が​目の前です。", theme:[], x:212, y:223, lat:43.7633741, lng:142.3575312},
+        {name:"ワイズホテル 旭川駅前", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F166948%2F166948.html", badges:[], price:"¥4,300", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"旭川駅の​隣 ・ 最上階の​大浴場と​サウナ", addr:"宮下通9-2-17", rating:"4.33", reviews:"1,522", text:"全室禁​煙の​ホテルで、​最上階に​大浴場と​サウナが​あります。​旭川駅の​隣です。", theme:[], x:262, y:237, lat:43.7628735, lng:142.3600271},
+        {name:"ホテルWBFグランデ旭川", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F148897%2F148897.html", badges:[], price:"¥4,950", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉​「みな​ぴりかの​湯」 ・ 東口から​徒歩2分", addr:"宮下通10丁目3-3", rating:"4.31", reviews:"1,629", text:"天然温泉​「みな​ぴりかの​湯」と​朝食ビュッフェが​人気の​ホテルです。​2026年12月5日から​「the b 旭川」に​なります。", theme:[], x:302, y:245, lat:43.7625825, lng:142.3619868},
+        {name:"スーパーホテル旭川", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F128580%2F128580.html", badges:[], price:"¥3,120", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉と​無料の​朝食 ・ 旭川駅から​徒歩7分", addr:"宮下通11-767-3", rating:"4.27", reviews:"1,778", text:"天然​温泉が​あり、​朝食が​無料の​ホテルです。", theme:[], x:351, y:235, lat:43.7629350, lng:142.3644206}
+      ],
+      ramens:[
+        {name:"梅光軒 旭川本店", signature:"旭川醤油ラーメン​（1,050円）", walk:"旭川駅から徒歩約6分", late:"11:00〜15:30・17:00〜21:00​（L.O. 20:30）", addr:"2条通8ピアザビル B1F", text:"買物公園沿いに​ある、​旭川ラーメンを​代表する​老舗です。​あっさりした​醤油ラーメンと、​太い​メンマが​挙がります。", night:false, x:256, y:146, lat:43.7661662, lng:142.3597130},
+        {name:"蜂屋 五条創業店", signature:"醤油ラーメン​（750円・​一番​人気）", walk:"旭川駅から徒歩約13分", late:"10:00〜19:00​（木曜休）", addr:"五条通7丁目右6", text:"焦が​しラードの、​真っ黒な​スープの​醤油ラーメンで​知られる​店です。​好き嫌いが​分かれる​クセの​強い​一杯です。", night:false, x:276, y:40, lat:43.7699725, lng:142.3607250},
+        {name:"一蔵 旭川本店", signature:"一蔵らーめん​（正油・塩・みそ 900円）", walk:"旭川駅から徒歩約9分", late:"18:00〜翌2:00​（金土は​翌4:00まで​・不定休）", addr:"三条通7山田ビル 1F", text:"繁華街のさんろく​街で​深夜まで​開く​店です。​ラーメンの​ほか、​あんかけ焼きそばや​チャーハンも​〆に​頼まれます。", night:true, x:242, y:95, lat:43.7680116, lng:142.3590396},
+        {name:"らーめん山南敬助", signature:"生姜の​効いた​醤油ラーメン", walk:"旭川駅から徒歩約11分", late:"20:00〜翌4:00​（日曜休）", addr:"4条通6右3号ヨシタケビル3号館 1F", text:"さんろく​街で​夜8時から​朝4時まで​開く、​〆の​ラーメンの​店です。​生姜の​効いた​濃いめの​醤油ラーメンが​挙がります。", night:true, x:221, y:62, lat:43.7691882, lng:142.3579892}
+      ]
+    },
+    {
+      id:"hakodate", name:"函館駅前・ベイエリア", pref:"北海道", region:"hokkaido", img:"/assets/area-hakodate.webp",
+      imgAlt:"函館山の夜景とベイエリアの赤レンガ倉庫、湯気の立つ澄んだ塩ラーメンのイラスト（仮の画像）",
+      desc:"函館駅と​ベイエリアで、​温泉や​大浴場の​ある​ホテル8軒と、​函館塩ラーメンの​名店や​夜中まで​開く​店5軒を​掲載しました。",
+      tags:["展望の温泉大浴場", "函館塩ラーメンの名店", "函館朝市と函館山の夜景"],
+      innCount:8, ramenCount:5, realMap:true, mapCenterName:"函館駅", staticMap:"/assets/area-hakodate.webp",
+      center:{label:"函館駅", x:220, y:240},
+      mapVB:"0 0 440 480", r5:133, r10:267,
+      mapCaption:"実座標で​作図​（約3m／px）。​円は​道のり換算の​徒歩5分・10分圏の​目安",
+      mapNote:"ピンは​実際の​緯度経度を​もとに、​函館駅を​原点・北を​上・約3m／pxの​同じ​縮尺で​置いています。​破線の​円は​道のり換算の​目安で、​半径は​直線で​約400m​（徒歩5分圏）と​約800m​（徒歩10分圏）です。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/>',
+      about:"函館駅の​まわりと、​函館朝市・ベイエリアです。​駅の​隣の​JRイン函館や、​最上階に​露天風呂付きの​温泉大浴場が​ある​東急ステイ函館朝市、​最上階の​展望温泉で​知られる​ラビスタ函館ベイなど、​温泉や​大浴場の​ある​ホテルが​集まります。​函館は​澄んだ​スープの​塩ラーメンの​町で、​駅の​まわりに​名店が​並び、​夜中3時まで​開く​店も​あります。​函館朝市は​駅の​すぐ​そばです。",
+      facts:[
+        {cls:"fact-spring", label:"お風呂", val:"ラビスタ函館ベイ・​東急ステイ函館朝市・ルートイングランティア函館駅前・スーパーホテル函館・函館国際ホテルは​温泉​（ほかの​ホテルは​大浴場）"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年。​夜は​函館山からの​夜景"},
+        {cls:"fact-access", label:"アクセス", val:"JR函館駅から​徒歩1〜15分​（掲載した​宿）​／函館空​港から​バスで​約20〜30分"}
+      ],
+      spots:[
+        {name:"函館朝市", meta:"駅の​すぐ​そばの​市場 ・ 朝5時ごろから", addr:"若松町", text:"函館駅の​すぐ​そばの​市場です。​朝5時ごろから​昼すぎまで​開きます​（時期と​店に​よって​違います）。", x:177, y:297, lat:41.7722393, lng:140.7248170},
+        {name:"金森赤レンガ倉庫", meta:"ベイエリアの​赤レンガ倉庫 ・ 函館駅から​徒歩約15分", addr:"末広町", text:"ベイエリアに​並ぶ赤レンガの​倉庫です。", x:10, y:470, lat:41.7661843, lng:140.7164492},
+        {name:"函館山ロープウェイ", meta:"夜景の​函館山へ​ ・ 市電​「十字街」から​徒歩約10分", addr:"元町", text:"函館山の​山頂へ​上がる​ロープウェイです。​運行の​時間は​季節と​天気で​変わります。", x:10, y:470, lat:41.7600780, lng:140.7095454}
+      ],
+      course:[
+        {t:"11:00", w:"昼だけの<b>滋養軒</b>で塩ラーメン（行列あり）"},
+        {t:"13:00", w:"<b>金森赤レンガ倉庫</b>のベイエリアを歩く"},
+        {t:"15:00", w:"宿にチェックインして展望の温泉へ"},
+        {t:"18:00", w:"<b>函館山ロープウェイ</b>で夜景へ（運行時間は季節で変わります）"},
+        {t:"21:00", w:"駅前の<b>しなの</b>で塩らーめん（22:30まで）"},
+        {t:"翌 7:00", w:"<b>函館朝市</b>で朝ごはん"}
+      ],
+      inns:[
+        {name:"JRイン函館", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F177807%2F177807.html", badges:[], price:"¥5,900", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"函館駅の​隣 ・ 最上階の​大浴場", addr:"若松町12番14号", rating:"4.51", reviews:"1,875", text:"JR函館駅の​隣の​ホテルです。​最上階に​電車の​見える​大浴場と​函館山が​見える​ラウンジが​あり、​朝食は​回転寿司の​食べ放題の​ビュッフェです。​函館朝市が​目の前です。", theme:[], x:201, y:241, lat:41.7739450, lng:140.7248540},
+        {name:"東急ステイ函館朝市 灯の湯", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F179583%2F179583.html", badges:[], price:"¥5,920", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"最上階の​露天風呂付き温泉大浴場 ・ 函館駅から​徒歩約4分", addr:"大手町22-1-1", rating:"4.46", reviews:"910", text:"函館朝市の​すぐ​そばの​ホテルで、​最上階に​露天風呂付きの​温泉大浴場が​あります。", theme:[], x:146, y:301, lat:41.7721429, lng:140.7237165},
+        {name:"函館天然温泉ルートイングランティア函館駅前", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F39297%2F39297.html", badges:[], price:"¥5,400", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"函館駅から​徒歩2分 ・ 天然温泉", addr:"若松町21-3", rating:"4.13", reviews:"2,764", text:"函館駅から​歩いて​2分の、​天然温泉の​大浴場が​ある​全286室の​ホテルです。", theme:[], x:270, y:230, lat:41.7740816, lng:140.7281768},
+        {name:"ラ・ジェント・ステイ函館駅前", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F177009%2F177009.html", badges:[], price:"¥5,700", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"函館駅から​徒歩1分 ・ 大浴場と​サウナ", addr:"若松町12-8", rating:"4.41", reviews:"2,013", text:"函館駅から​歩いて​1分の、​大浴場と​サウナが​ある​全261室の​ホテルです。", theme:[], x:242, y:217, lat:41.7745170, lng:140.7278440},
+        {name:"天然温泉 漁火の湯 スーパーホテル函館", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F69326%2F69326.html", badges:[], price:"¥3,120", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉 ・ 函館駅から​徒歩7分", addr:"松風町1-10", rating:"4.23", reviews:"2,020", text:"小さな​天然温泉​「漁火の​湯」が​ある​ホテルです。​朝食には​函館名物の​イカの​塩辛も​出ます。", theme:[], x:409, y:369, lat:41.7702921, lng:140.7332181},
+        {name:"函館国際ホテル", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F1341%2F1341.html", badges:[], price:"¥5,958", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉の​展望大浴場 ・ 函館駅から​徒歩約8分", addr:"大手町5-10", rating:"4.31", reviews:"4,186", text:"3つの​レストランが​ある​全435室の​シティホテルで、​本館の​最上階に​函館港を​望む​天然温泉の​展望大浴場が​あります。", theme:[], x:104, y:400, lat:41.7694558, lng:140.7221830},
+        {name:"ラビスタ函館ベイ", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F69295%2F69295.html", badges:[], price:"¥9,303", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"最上階の​展望温泉 ・ ベイエリア", addr:"豊川町12-6", rating:"4.45", reviews:"5,705", text:"最上階の​展望温泉と、​和洋の​朝食バイキングで​知られる​ベイエリアの​ホテルです。​函館駅から​歩いて​15分です。", theme:[], x:10, y:470, lat:41.7676443, lng:140.7190296},
+        {name:"ラビスタ函館ベイANNEX", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184396%2F184396.html", badges:[], price:"¥16,330", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"全室31平米以上​ ・ 天然温泉", addr:"大手町5-23", rating:"4.70", reviews:"396", text:"全室31平米以上の​ゆったりした​客室と、​天然​温泉が​ある​ホテルです。", theme:[], x:92, y:438, lat:41.7684164, lng:140.7217363}
+      ],
+      ramens:[
+        {name:"滋養軒（じようけん）", signature:"塩ラーメン（650円）", walk:"函館駅から徒歩約6分", late:"11:00〜13:30​（火・水・木曜休・スープが​なくなり次第終了）", addr:"松風町7-12", text:"函館塩ラーメンの​原点とも​いわれる、​行列の​できる​名店です。​透き通った​スープの​塩ラーメンが​挙がります。​昼だけの​営業です。", night:false, x:344, y:266, lat:41.7730829, lng:140.7308576},
+        {name:"はこだて塩らーめん しなの", signature:"は​こだて​塩らーめん​（850円）", walk:"函館駅から徒歩約3分", late:"11:30〜14:00・17:00〜22:30​（日曜休）", addr:"若松町20-10", text:"函館駅の​目の前に​ある、​塩ラーメンの​人気店です。​行列が​できる​ことがあります。​醤油や​味噌も​あります。", night:true, x:285, y:252, lat:41.7734792, lng:140.7287289},
+        {name:"鳳蘭（ほうらん）", signature:"塩ラーメン​（550円）・ワンタンメン", walk:"函館駅から徒歩約7分", late:"11:00〜21:30​（火曜休）", addr:"松風町5-13", text:"口コミで​昭和25年創業と​紹介される、​函館ラーメンの​町中華です。​塩ラーメンと​カレーが​挙がります。", night:true, x:344, y:325, lat:41.7714938, lng:140.7308672},
+        {name:"ラーメン 津つ井軒", signature:"函館塩ラーメン", walk:"函館駅から徒歩約3分", late:"12:00〜15:00・18:30〜22:00​（木曜休）", addr:"若松町7-11", text:"函館朝市の​エリアに​ある、​やさしい​塩ラーメンの​店です。​夜の​〆にも​使われます。", night:true, x:238, y:300, lat:41.7721765, lng:140.7270449},
+        {name:"ラーメン専科 笑てん", signature:"塩ラーメン・カレーメン", walk:"函館駅から徒歩約8分", late:"18:00〜翌3:00​（日曜休）", addr:"松風町4-1", text:"夜6時から​夜中3時まで​開く、​函館では​数少ない​深夜の​ラーメン店です。​澄んだ​塩ラーメンと​カレーメンが​挙がります。", night:true, x:354, y:358, lat:41.7705880, lng:140.7312356}
+      ]
+    },
+    {
+      id:"kushiro", name:"釧路", pref:"北海道", region:"hokkaido", img:"/assets/area-kushiro.webp",
+      imgAlt:"幣舞橋と釧路川の夕暮れ、湯気の立つあっさりした釧路ラーメンのイラスト（仮の画像）",
+      desc:"釧路駅から​繁華街に​かけて、​天然温泉の​ホテルなど​5軒と、​釧路ラーメンの​老舗や​夜中まで​開く​店5軒を​掲載しました。",
+      tags:["太平洋が見える天然温泉", "あっさりした釧路ラーメン", "和商市場の勝手丼"],
+      innCount:5, ramenCount:5, realMap:true, mapCenterName:"釧路駅", staticMap:"/assets/area-kushiro.webp",
+      center:{label:"釧路駅", x:220, y:240},
+      mapVB:"0 0 440 480", r5:80, r10:160,
+      mapCaption:"実座標で​作図​（約5m／px）。​円は​道のり換算の​徒歩5分・10分圏の​目安",
+      mapNote:"ピンは​実際の​緯度経度を​もとに、​釧路駅を​原点・北を​上・約5m／pxの​同じ​縮尺で​置いています。​破線の​円は​道のり換算の​目安で、​半径は​直線で​約400m​（徒歩5分圏）と​約800m​（徒歩10分圏）です。",
+      scenery:'<rect x="0" y="0" width="440" height="480" fill="#F2F7FB"/>',
+      about:"釧路駅から、​繁華街の​栄町・末広町と​幣舞橋の​あたりです。​駅前の​天然温泉の​スーパーホテル2軒や、​最上階に​太平洋が​見える​天然温泉大浴場が​ある​ドーミーインPREMIUM釧路などが​あります。​釧路は​あっさりした​醤油や​塩の​釧路ラーメンの​町で、​老舗の​ほか、​繁華街には​夜中3時まで​開く​店も​あります。",
+      facts:[
+        {cls:"fact-spring", label:"お風呂", val:"ドーミーインPREMIUM釧路・スーパーホテル2軒・グローバルビュー釧路は​天然温泉​（ほかの​ホテルは​大浴場）"},
+        {cls:"fact-season", label:"ベストシーズン", val:"通年"},
+        {cls:"fact-access", label:"アクセス", val:"JR釧路駅から​徒歩1〜14分​（掲載した​宿）​／釧路空​港から​連絡バスで​約45分"}
+      ],
+      spots:[
+        {name:"和商市場", meta:"勝手丼の​市場 ・ 釧路駅から​徒歩約5分", addr:"黒金町", text:"1954年に​できた、​釧路で​いちばん古い​市場です。​ご飯を​買って、​好きな​魚介をのせて​もらう​「勝手丼」が​名物です。​日曜は​休み​（臨時営業あり）。", x:185, y:265, lat:42.9893294, lng:144.3798794},
+        {name:"幣舞橋", meta:"釧路川に​かかる​橋 ・ 釧路駅から​徒歩約15分", addr:"北大通", text:"釧路川の​河口近くに​かかる​橋です。", x:271, y:424, lat:42.9821436, lng:144.3851811},
+        {name:"釧路フィッシャーマンズワーフMOO", meta:"幣舞橋の​たもと​ ・ 釧路駅から​徒歩約15分", addr:"錦町", text:"幣舞橋の​たもとに​ある​商業施設です。", x:245, y:431, lat:42.9818212, lng:144.3835760}
+      ],
+      course:[
+        {t:"11:30", w:"<b>和商市場</b>で勝手丼（日曜休）"},
+        {t:"13:30", w:"<b>銀水</b>か<b>夏堀</b>で釧路ラーメン（昼）"},
+        {t:"15:30", w:"宿にチェックインして天然温泉へ"},
+        {t:"17:00", w:"<b>幣舞橋</b>とMOOのあたりを歩く"},
+        {t:"19:00", w:"栄町で夕食"},
+        {t:"22:00", w:"〆は<b>寳龍 きけ川</b>（夜中3時まで）"}
+      ],
+      inns:[
+        {name:"天然温泉 白鳥の湯 スーパーホテル釧路駅前", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F70737%2F70737.html", badges:[], price:"¥3,330", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"釧路駅の​真横 ・ 天然温泉", addr:"末広町14-1-2", rating:"4.13", reviews:"1,908", text:"釧路駅の​真横に​ある​天然温泉の​ホテルです。​空港の​連絡バスの​乗り場が​目の前です。", theme:[], x:258, y:258, lat:42.9896313, lng:144.3843408},
+        {name:"ホテルルートイン釧路駅前", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F67485%2F67485.html", badges:[], price:"¥5,650", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"釧路駅から​徒歩約2分 ・ 大浴場", addr:"北大通13-2-10", rating:"4.03", reviews:"1,206", text:"釧路駅から​歩いて​2分の、​大浴場が​ある​全220室の​ホテルです。", theme:[], x:224, y:265, lat:42.9893118, lng:144.3822910},
+        {name:"天然温泉 丹頂の湯 スーパーホテル釧路・黒金", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F51770%2F51770.html", badges:[], price:"¥3,060", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"釧路駅から​徒歩5分 ・ 天然温泉", addr:"黒金町11-1-1", rating:"4.11", reviews:"2,434", text:"天然温泉と​健康朝食が​人気の​ホテルです。​市役所や​繁華街へも​近い​場所です。", theme:[], x:220, y:309, lat:42.9873204, lng:144.3820383},
+        {name:"天然温泉 幣舞の湯 ドーミーインPREMIUM釧路", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F56846%2F56846.html", badges:[], price:"¥5,750", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"太平洋が​見える​天然温泉大浴場 ・ 釧路駅から​徒歩10分", addr:"北大通2-1", rating:"4.41", reviews:"4,990", text:"最上階に、​太平洋を​一望できる​男女別の​天然温泉大浴場が​ある​ホテルです。​MOOの​バスターミナルから​歩いて​1分です。", theme:[], x:276, y:421, lat:42.9822794, lng:144.3854606},
+        {name:"ホテルグローバルビュー釧路 天然温泉 天空の湯", rt:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F50771%2F50771.html", badges:[], price:"¥4,400", note:"料金は​最安プランの​目安​（2026年11月確認）", state:"天然温泉の​大浴場と​屋上露天風呂 ・ 繁華街", addr:"末広町2", rating:"4.26", reviews:"4,128", text:"釧路の​繁華街に​ある、​天然温泉の​大浴場と​屋上露天風呂が​自慢の​ホテルです。", theme:[], x:306, y:416, lat:42.9824933, lng:144.3873326}
+      ],
+      ramens:[
+        {name:"銀水（ぎんすい）", signature:"醤油ラーメン・ワンタン", walk:"釧路駅から徒歩約8分", late:"11:00〜19:00​（火・日・祝は​16:00まで​・水曜休）", addr:"浪花町12-1", text:"口コミで​釧路ラーメン最古の​店とも​紹介される​老舗です。​あっさりした​醤油ラーメンが​挙がります。", night:false, x:141, y:306, lat:42.9874748, lng:144.3771748},
+        {name:"ラーメン屋 夏堀", signature:"醤油ラーメン​（700円）・塩ラーメン", walk:"釧路駅から徒歩約10分", late:"11:00〜15:00​（土日は​17:00〜20:00も​・水曜休）", addr:"春日町4-3", text:"地元の​人が​多く​通う、​正統派の​釧路ラーメンの​人気店です。", night:false, x:144, y:133, lat:42.9953106, lng:144.3773590},
+        {name:"ラーメン 寳龍 きけ川", signature:"味噌ラーメン​（1,000円）", walk:"釧路駅から徒歩約14分", late:"19:00〜翌3:00​（日祝休）", addr:"栄町3-1", text:"繁華街の​栄町で​夜7時から​夜中3時まで​開く​店です。​味噌ラーメンと、​〆の​客でに​ぎわう​様子が​挙がります。", night:true, x:315, y:387, lat:42.9838005, lng:144.3878614},
+        {name:"ラーメン大将", signature:"背脂の​醤油とんこつ・塩ラーメン", walk:"釧路駅から徒歩約13分", late:"18:00〜翌2:00​（金土は​翌3:00まで​・日曜休）", addr:"栄町4丁目1", text:"栄町で​夜中まで​開く​店で、​見た目は​こってり、​食べると​あっさりの​背脂の​ラーメンが​挙がります。", night:true, x:314, y:381, lat:42.9840921, lng:144.3878146},
+        {name:"子熊ラーメン 本店", signature:"塩ラーメン​（700円）・チャーシューメン", walk:"釧路駅から徒歩約13分", late:"12:00〜14:30・19:00〜翌0:00​（不定休）", addr:"寿3-1-19", text:"夜0時まで​開く、​やさしい​味の​店です。​塩ラーメンと​カレーライスが​挙がります。", night:true, x:54, y:208, lat:42.9918970, lng:144.3718627}
+      ]
     }
   ];
 
@@ -5609,6 +5841,41 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       {cat:"インナー", name:"極厚裏起毛インナー（ドゥモア）", price:"1,499円（送料無料）", rate:"4.5", reviews:"858", shop:"DO-MORE（ドゥモア）", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbargain-style%2F31117a%2F&link_type=text", reason:"極厚の​裏起毛インナーで、​1枚重ねるだけで​朝晩の​冷え込みに​備えられる"},
       {cat:"保湿", name:"ニベアクリーム 青缶 大缶169g（花王）", price:"770円（＋送料770円）", rate:"4.59", reviews:"221", shop:"楽天24", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fa001256000746%2F&link_type=text", reason:"冬の​乾燥と、​湯上がりの​肌の​乾燥対策に。​大缶なので​家族旅行でも​使える"},
       {cat:"速乾タオル", name:"速乾タオル 超吸水 スポーツタオル 40×80cm", price:"780円", rate:"4.32", reviews:"309", shop:"Neory楽天市場店", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fneoryshop%2F10000003%2F&link_type=text", reason:"コンパクトで​乾きやすく、​日帰り湯や​足湯、​湯めぐりの​持ち​歩きに​向く​速乾タオル"}
+    ],
+    sapporo: [
+      {cat:"滑り止め", name:"スノースパイク 靴用滑り止め（THINK RICH）", price:"498円〜（送料無料）", rate:"4.17", reviews:"115", shop:"THINK RICH STORE", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fq02880%2F&link_type=text", reason:"片足10ピンの​着脱式で、​登別の​凍った​坂道でも​いつもの​靴に​付けるだけで​転倒対策に​なる"},
+      {cat:"カイロ", name:"貼るカイロ ぽかぽか家族（アイリスオーヤマ）240枚・480枚", price:"4,980円〜（送料無料）", rate:"4.76", reviews:"526", shop:"ゆにでのこづち", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funidy%2F1894684%2F&link_type=text", reason:"約12時間持続の​貼る​タイプで、​氷点下の​屋外歩きでも​腰や​背中から​冷えを​防げる"},
+      {cat:"防寒手袋", name:"防寒テムレス No.282（ショーワグローブ）", price:"1,550円（送料無料）", rate:"4.65", reviews:"196", shop:"KG商会", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkgsyoukai%2Fsho-1%2F&link_type=text", reason:"透湿防水と​裏起毛で、​雪を​触っても​濡れず​冷たくない​防寒手袋"},
+      {cat:"アクセサリー", name:"ジュエリーポーチ H011（ベロア巾着・AJIRO）", price:"1,650円（送料無料）", rate:"4.73", reviews:"1977", shop:"AJIRO ACCESSORY", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fajiro%2Fot0014%2F&link_type=text", reason:"硫黄泉では​銀の​アクセサリーが​黒く​変色する​ことがある。​入浴の​前に​外して、​小さな​巾着ポーチに​まとめて​おける"},
+      {cat:"防水スプレー", name:"アメダス 防水・撥水スプレー 420ml（コロンブス）", price:"1,868円", rate:"4.55", reviews:"2669", shop:"快適ホームライフ", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fk-home%2F9758991-dec%2F&link_type=text", reason:"出発前に​靴や​バッグに​かけて​おくと、​雪や​雨の​温泉街を​歩いても​濡れにくい。​大容量で​家族の​靴にも​使える"}
+    ],
+    otaru: [
+      {cat:"滑り止め", name:"スノースパイク 靴用滑り止め（THINK RICH）", price:"498円〜（送料無料）", rate:"4.17", reviews:"115", shop:"THINK RICH STORE", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fq02880%2F&link_type=text", reason:"片足10ピンの​着脱式で、​登別の​凍った​坂道でも​いつもの​靴に​付けるだけで​転倒対策に​なる"},
+      {cat:"カイロ", name:"貼るカイロ ぽかぽか家族（アイリスオーヤマ）240枚・480枚", price:"4,980円〜（送料無料）", rate:"4.76", reviews:"526", shop:"ゆにでのこづち", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funidy%2F1894684%2F&link_type=text", reason:"約12時間持続の​貼る​タイプで、​氷点下の​屋外歩きでも​腰や​背中から​冷えを​防げる"},
+      {cat:"防寒手袋", name:"防寒テムレス No.282（ショーワグローブ）", price:"1,550円（送料無料）", rate:"4.65", reviews:"196", shop:"KG商会", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkgsyoukai%2Fsho-1%2F&link_type=text", reason:"透湿防水と​裏起毛で、​雪を​触っても​濡れず​冷たくない​防寒手袋"},
+      {cat:"アクセサリー", name:"ジュエリーポーチ H011（ベロア巾着・AJIRO）", price:"1,650円（送料無料）", rate:"4.73", reviews:"1977", shop:"AJIRO ACCESSORY", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fajiro%2Fot0014%2F&link_type=text", reason:"硫黄泉では​銀の​アクセサリーが​黒く​変色する​ことがある。​入浴の​前に​外して、​小さな​巾着ポーチに​まとめて​おける"},
+      {cat:"防水スプレー", name:"アメダス 防水・撥水スプレー 420ml（コロンブス）", price:"1,868円", rate:"4.55", reviews:"2669", shop:"快適ホームライフ", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fk-home%2F9758991-dec%2F&link_type=text", reason:"出発前に​靴や​バッグに​かけて​おくと、​雪や​雨の​温泉街を​歩いても​濡れにくい。​大容量で​家族の​靴にも​使える"}
+    ],
+    asahikawa: [
+      {cat:"滑り止め", name:"スノースパイク 靴用滑り止め（THINK RICH）", price:"498円〜（送料無料）", rate:"4.17", reviews:"115", shop:"THINK RICH STORE", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fq02880%2F&link_type=text", reason:"片足10ピンの​着脱式で、​登別の​凍った​坂道でも​いつもの​靴に​付けるだけで​転倒対策に​なる"},
+      {cat:"カイロ", name:"貼るカイロ ぽかぽか家族（アイリスオーヤマ）240枚・480枚", price:"4,980円〜（送料無料）", rate:"4.76", reviews:"526", shop:"ゆにでのこづち", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funidy%2F1894684%2F&link_type=text", reason:"約12時間持続の​貼る​タイプで、​氷点下の​屋外歩きでも​腰や​背中から​冷えを​防げる"},
+      {cat:"防寒手袋", name:"防寒テムレス No.282（ショーワグローブ）", price:"1,550円（送料無料）", rate:"4.65", reviews:"196", shop:"KG商会", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkgsyoukai%2Fsho-1%2F&link_type=text", reason:"透湿防水と​裏起毛で、​雪を​触っても​濡れず​冷たくない​防寒手袋"},
+      {cat:"アクセサリー", name:"ジュエリーポーチ H011（ベロア巾着・AJIRO）", price:"1,650円（送料無料）", rate:"4.73", reviews:"1977", shop:"AJIRO ACCESSORY", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fajiro%2Fot0014%2F&link_type=text", reason:"硫黄泉では​銀の​アクセサリーが​黒く​変色する​ことがある。​入浴の​前に​外して、​小さな​巾着ポーチに​まとめて​おける"},
+      {cat:"防水スプレー", name:"アメダス 防水・撥水スプレー 420ml（コロンブス）", price:"1,868円", rate:"4.55", reviews:"2669", shop:"快適ホームライフ", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fk-home%2F9758991-dec%2F&link_type=text", reason:"出発前に​靴や​バッグに​かけて​おくと、​雪や​雨の​温泉街を​歩いても​濡れにくい。​大容量で​家族の​靴にも​使える"}
+    ],
+    hakodate: [
+      {cat:"滑り止め", name:"スノースパイク 靴用滑り止め（THINK RICH）", price:"498円〜（送料無料）", rate:"4.17", reviews:"115", shop:"THINK RICH STORE", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fq02880%2F&link_type=text", reason:"片足10ピンの​着脱式で、​登別の​凍った​坂道でも​いつもの​靴に​付けるだけで​転倒対策に​なる"},
+      {cat:"カイロ", name:"貼るカイロ ぽかぽか家族（アイリスオーヤマ）240枚・480枚", price:"4,980円〜（送料無料）", rate:"4.76", reviews:"526", shop:"ゆにでのこづち", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funidy%2F1894684%2F&link_type=text", reason:"約12時間持続の​貼る​タイプで、​氷点下の​屋外歩きでも​腰や​背中から​冷えを​防げる"},
+      {cat:"防寒手袋", name:"防寒テムレス No.282（ショーワグローブ）", price:"1,550円（送料無料）", rate:"4.65", reviews:"196", shop:"KG商会", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkgsyoukai%2Fsho-1%2F&link_type=text", reason:"透湿防水と​裏起毛で、​雪を​触っても​濡れず​冷たくない​防寒手袋"},
+      {cat:"アクセサリー", name:"ジュエリーポーチ H011（ベロア巾着・AJIRO）", price:"1,650円（送料無料）", rate:"4.73", reviews:"1977", shop:"AJIRO ACCESSORY", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fajiro%2Fot0014%2F&link_type=text", reason:"硫黄泉では​銀の​アクセサリーが​黒く​変色する​ことがある。​入浴の​前に​外して、​小さな​巾着ポーチに​まとめて​おける"},
+      {cat:"防水スプレー", name:"アメダス 防水・撥水スプレー 420ml（コロンブス）", price:"1,868円", rate:"4.55", reviews:"2669", shop:"快適ホームライフ", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fk-home%2F9758991-dec%2F&link_type=text", reason:"出発前に​靴や​バッグに​かけて​おくと、​雪や​雨の​温泉街を​歩いても​濡れにくい。​大容量で​家族の​靴にも​使える"}
+    ],
+    kushiro: [
+      {cat:"滑り止め", name:"スノースパイク 靴用滑り止め（THINK RICH）", price:"498円〜（送料無料）", rate:"4.17", reviews:"115", shop:"THINK RICH STORE", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fq02880%2F&link_type=text", reason:"片足10ピンの​着脱式で、​登別の​凍った​坂道でも​いつもの​靴に​付けるだけで​転倒対策に​なる"},
+      {cat:"カイロ", name:"貼るカイロ ぽかぽか家族（アイリスオーヤマ）240枚・480枚", price:"4,980円〜（送料無料）", rate:"4.76", reviews:"526", shop:"ゆにでのこづち", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funidy%2F1894684%2F&link_type=text", reason:"約12時間持続の​貼る​タイプで、​氷点下の​屋外歩きでも​腰や​背中から​冷えを​防げる"},
+      {cat:"防寒手袋", name:"防寒テムレス No.282（ショーワグローブ）", price:"1,550円（送料無料）", rate:"4.65", reviews:"196", shop:"KG商会", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkgsyoukai%2Fsho-1%2F&link_type=text", reason:"透湿防水と​裏起毛で、​雪を​触っても​濡れず​冷たくない​防寒手袋"},
+      {cat:"アクセサリー", name:"ジュエリーポーチ H011（ベロア巾着・AJIRO）", price:"1,650円（送料無料）", rate:"4.73", reviews:"1977", shop:"AJIRO ACCESSORY", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fajiro%2Fot0014%2F&link_type=text", reason:"硫黄泉では​銀の​アクセサリーが​黒く​変色する​ことがある。​入浴の​前に​外して、​小さな​巾着ポーチに​まとめて​おける"},
+      {cat:"防水スプレー", name:"アメダス 防水・撥水スプレー 420ml（コロンブス）", price:"1,868円", rate:"4.55", reviews:"2669", shop:"快適ホームライフ", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fk-home%2F9758991-dec%2F&link_type=text", reason:"出発前に​靴や​バッグに​かけて​おくと、​雪や​雨の​温泉街を​歩いても​濡れにくい。​大容量で​家族の​靴にも​使える"}
     ],
     noboribetsu: [
       {cat:"滑り止め", name:"スノースパイク 靴用滑り止め（THINK RICH）", price:"498円〜（送料無料）", rate:"4.17", reviews:"115", shop:"THINK RICH STORE", url:"https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fq02880%2F&link_type=text", reason:"片足10ピンの​着脱式で、​登別の​凍った​坂道でも​いつもの​靴に​付けるだけで​転倒対策に​なる"},
@@ -6859,7 +7126,7 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
   /* picker grouping: the 10-region split (北海道/東北/関東/中部/北陸/近畿/中国/四国/九州/沖縄).
      The Japan map above keeps its own region keys; this list only drives the picker. */
   var PICKER_GROUPS = [
-    { label:"北海道", ids:["noboribetsu"] },
+    { label:"北海道", ids:["noboribetsu","sapporo","otaru","asahikawa","hakodate","kushiro"] },
     { label:"東北", ids:["asamushi","hachinohe","tsunagi","oga","akitaeki","naruko","sendai","ginzan","zao","akayu","iizaka"] },
     { label:"関東", ids:["kinugawa","utsunomiya","isohara","mito","kusatsu","ikaho","chichibu","omiya","kamata","asakusa","kamogawa","katsuura","hakone","yugawara"] },
     { label:"中部", ids:["nozawa","hakuba","isawa","kofu","gero","atami","nagoya","toba"] },
@@ -7652,7 +7919,7 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
       if(mapX){ mapX.spider = null; declutter(); }
     }
   });
-  var WX_AREAS = {"kusatsu":["100000","100020","群馬県 北部","100020","42091","みなかみ",524,"42091","みなかみ",524,1156],"hakone":["140000","140020","神奈川県 西部","140000","46166","小田原",14,"46106","横浜",39,104],"dogo":["380000","380010","愛媛県 中予","380000","73166","松山",32,"73166","松山",32,44],"yamashiro":["170000","170010","石川県 加賀","170000","56227","金沢",6,"56227","金沢",6,27],"wakura":["170000","170020","石川県 能登","170000","56052","輪島",5,"56227","金沢",6,2],"yuzawa":["150000","150020","新潟県 中越","150000","54841","湯沢",340,"54232","新潟",4,366],"nozawa":["200000","200010","長野県 北部","200010","48156","長野",418,"48156","長野",418,568],"ikaho":["100000","100010","群馬県 南部","100010","42251","前橋",112,"42251","前橋",112,755],"kinosaki":["280000","280020","兵庫県 北部","280020","63051","豊岡",3,"63051","豊岡",3,3],"gero":["210000","210020","岐阜県 飛騨地方","210020","52146","高山",560,"52146","高山",560,362],"beppu":["440000","440010","大分県 中部","440000","83216","大分",5,"83216","大分",5,4],"yufuin":["440000","440010","大分県 中部","440000","83216","大分",5,"83216","大分",5,457],"kurokawa":["430000","430020","熊本県 阿蘇地方","430000","86111","阿蘇乙姫",487,"86141","熊本",38,688],"noboribetsu":["015000","015010","胆振・日高地方 胆振地方","015000","21323","室蘭",40,"21323","室蘭",40,191],"naruko":["040000","040010","宮城県 東部","040010","34216","古川",28,"34392","仙台",39,163],"ginzan":["060000","060010","山形県 村山","060000","35162","新庄",105,"35426","山形",153,234],"tamatsukuri":["320000","320010","島根県 東部","320000","68132","松江",17,"68132","松江",17,23],"naha":["471000","471010","沖縄本島地方 本島中南部","471000","91197","那覇",28,"91197","那覇",28,3],"arima":["280000","280010","兵庫県 南部","280010","63518","神戸",5,"63518","神戸",5,393],"atami":["220000","220020","静岡県 伊豆","220000","50281","網代",67,"50331","静岡",14,39],"kinugawa":["090000","090020","栃木県 北部","090000","41141","大田原",188,"41277","宇都宮",119,381],"ibusuki":["460100","460010","鹿児島県（奄美地方除く） 薩摩地方","460100","88442","鹿屋",63,"88317","鹿児島",4,6],"shirahama":["300000","300020","和歌山県 南部","300000","65356","潮岬",68,"65042","和歌山",14,15],"awara":["180000","180010","福井県 嶺北","180000","57066","福井",9,"57066","福井",9,3],"zao":["060000","060010","山形県 村山","060000","35426","山形",153,"35426","山形",153,868],"hakuba":["200000","200010","長野県 北部","200010","48156","長野",418,"48156","長野",418,740],"asamushi":["020000","020010","青森県 津軽","020010","31312","青森",3,"31312","青森",3,2],"tsunagi":["030000","030010","岩手県 内陸","030010","33431","盛岡",155,"33431","盛岡",155,198],"oga":["050000","050010","秋田県 沿岸","050000","32402","秋田",6,"32402","秋田",6,38],"iizaka":["070000","070010","福島県 中通り","070100","36127","福島",67,"36127","福島",67,98],"isohara":["080000","080010","茨城県 北部","080000","40201","水戸",29,"40201","水戸",29,5],"chichibu":["110000","110030","埼玉県 秩父地方","110000","43156","秩父",232,"43056","熊谷",30,232],"kamogawa":["120000","120030","千葉県 南部","120000","45401","館山",6,"45148","銚子",20,7],"kamata":["130000","130010","東京都 東京地方","130010","44132","東京",25,"44132","東京",25,2],"isawa":["190000","190010","山梨県 中・西部","190000","49142","甲府",273,"49142","甲府",273,269],"unazuki":["160000","160010","富山県 東部","160000","55102","富山",9,"55102","富山",9,222],"niigatashi":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,0],"tsukioka":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,13],"yahiko":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,45],"senami":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,11],"akakura":["150000","150030","新潟県 上越","150000","54651","高田",13,"54232","新潟",4,758],"nagoya":["230000","230010","愛知県 西部","230000","51106","名古屋",51,"51106","名古屋",51,14],"toba":["240000","240020","三重県 南部","240000","53133","津",3,"53133","津",3,3],"ogoto":["250000","250010","滋賀県 南部","250010","60216","大津",86,"60216","大津",86,87],"kyotoeki":["260000","260010","京都府 南部","260010","61286","京都",41,"61286","京都",41,28],"narashi":["290000","290010","奈良県 北部","290000","64036","奈良",102,"64036","奈良",102,83],"tokushimashi":["360000","360010","徳島県 北部","360000","71106","徳島",2,"71106","徳島",2,2],"kotohira":["370000","370000","香川県","370000","72086","高松",9,"72086","高松",9,67],"kochishi":["390000","390010","高知県 中部","390000","74182","高知",1,"74182","高知",1,1],"namba":["270000","270000","大阪府","270000","62078","大阪",23,"62078","大阪",23,5],"kaike":["310000","310020","鳥取県 中・西部","310000","69076","米子",7,"69122","鳥取",7,3],"okayamaeki":["330000","330010","岡山県 南部","330010","66408","岡山",5,"66408","岡山",5,2],"hiroshima":["340000","340010","広島県 南部","340010","67437","広島",4,"67437","広島",4,2],"yuda":["350000","350020","山口県 中部","350000","81286","山口",18,"81428","下関",3,17],"hakata":["400000","400010","福岡県 福岡地方","400000","82182","福岡",3,"82182","福岡",3,5],"ureshino":["410000","410010","佐賀県 南部","410000","85116","伊万里",25,"85142","佐賀",6,63],"nagasaki":["420000","420010","長崎県 南部","420100","84496","長崎",27,"84496","長崎",27,2],"miyazaki":["450000","450010","宮崎県 南部平野部","450000","87376","宮崎",9,"87376","宮崎",9,5],"hachinohe":["020000","020030","青森県 三八上北","020010","31602","八戸",27,"31602","八戸",27,17],"akitaeki":["050000","050010","秋田県 沿岸","050000","32402","秋田",6,"32402","秋田",6,9],"akayu":["060000","060020","山形県 置賜","060000","35552","米沢",245,"35426","山形",153,216],"yugawara":["140000","140020","神奈川県 西部","140000","46166","小田原",14,"46106","横浜",39,17],"sendai":["040000","040010","宮城県 東部","040010","34392","仙台",39,"34392","仙台",39,40],"mito":["080000","080010","茨城県 北部","080000","40201","水戸",29,"40201","水戸",29,8],"utsunomiya":["090000","090010","栃木県 南部","090000","41277","宇都宮",119,"41277","宇都宮",119,113],"omiya":["110000","110010","埼玉県 南部","110000","43241","さいたま",8,"43056","熊谷",30,14],"katsuura":["120000","120030","千葉県 南部","120000","45401","館山",6,"45148","銚子",20,6],"asakusa":["130000","130010","東京都 東京地方","130010","44132","東京",25,"44132","東京",25,3],"kofu":["190000","190010","山梨県 中・西部","190000","49142","甲府",273,"49142","甲府",273,288]};
+  var WX_AREAS = {"kusatsu":["100000","100020","群馬県 北部","100020","42091","みなかみ",524,"42091","みなかみ",524,1156],"hakone":["140000","140020","神奈川県 西部","140000","46166","小田原",14,"46106","横浜",39,104],"dogo":["380000","380010","愛媛県 中予","380000","73166","松山",32,"73166","松山",32,44],"yamashiro":["170000","170010","石川県 加賀","170000","56227","金沢",6,"56227","金沢",6,27],"wakura":["170000","170020","石川県 能登","170000","56052","輪島",5,"56227","金沢",6,2],"yuzawa":["150000","150020","新潟県 中越","150000","54841","湯沢",340,"54232","新潟",4,366],"nozawa":["200000","200010","長野県 北部","200010","48156","長野",418,"48156","長野",418,568],"ikaho":["100000","100010","群馬県 南部","100010","42251","前橋",112,"42251","前橋",112,755],"kinosaki":["280000","280020","兵庫県 北部","280020","63051","豊岡",3,"63051","豊岡",3,3],"gero":["210000","210020","岐阜県 飛騨地方","210020","52146","高山",560,"52146","高山",560,362],"beppu":["440000","440010","大分県 中部","440000","83216","大分",5,"83216","大分",5,4],"yufuin":["440000","440010","大分県 中部","440000","83216","大分",5,"83216","大分",5,457],"kurokawa":["430000","430020","熊本県 阿蘇地方","430000","86111","阿蘇乙姫",487,"86141","熊本",38,688],"noboribetsu":["015000","015010","胆振・日高地方 胆振地方","015000","21323","室蘭",40,"21323","室蘭",40,191],"naruko":["040000","040010","宮城県 東部","040010","34216","古川",28,"34392","仙台",39,163],"ginzan":["060000","060010","山形県 村山","060000","35162","新庄",105,"35426","山形",153,234],"tamatsukuri":["320000","320010","島根県 東部","320000","68132","松江",17,"68132","松江",17,23],"naha":["471000","471010","沖縄本島地方 本島中南部","471000","91197","那覇",28,"91197","那覇",28,3],"arima":["280000","280010","兵庫県 南部","280010","63518","神戸",5,"63518","神戸",5,393],"atami":["220000","220020","静岡県 伊豆","220000","50281","網代",67,"50331","静岡",14,39],"kinugawa":["090000","090020","栃木県 北部","090000","41141","大田原",188,"41277","宇都宮",119,381],"ibusuki":["460100","460010","鹿児島県（奄美地方除く） 薩摩地方","460100","88442","鹿屋",63,"88317","鹿児島",4,6],"shirahama":["300000","300020","和歌山県 南部","300000","65356","潮岬",68,"65042","和歌山",14,15],"awara":["180000","180010","福井県 嶺北","180000","57066","福井",9,"57066","福井",9,3],"zao":["060000","060010","山形県 村山","060000","35426","山形",153,"35426","山形",153,868],"hakuba":["200000","200010","長野県 北部","200010","48156","長野",418,"48156","長野",418,740],"asamushi":["020000","020010","青森県 津軽","020010","31312","青森",3,"31312","青森",3,2],"tsunagi":["030000","030010","岩手県 内陸","030010","33431","盛岡",155,"33431","盛岡",155,198],"oga":["050000","050010","秋田県 沿岸","050000","32402","秋田",6,"32402","秋田",6,38],"iizaka":["070000","070010","福島県 中通り","070100","36127","福島",67,"36127","福島",67,98],"isohara":["080000","080010","茨城県 北部","080000","40201","水戸",29,"40201","水戸",29,5],"chichibu":["110000","110030","埼玉県 秩父地方","110000","43156","秩父",232,"43056","熊谷",30,232],"kamogawa":["120000","120030","千葉県 南部","120000","45401","館山",6,"45148","銚子",20,7],"kamata":["130000","130010","東京都 東京地方","130010","44132","東京",25,"44132","東京",25,2],"isawa":["190000","190010","山梨県 中・西部","190000","49142","甲府",273,"49142","甲府",273,269],"unazuki":["160000","160010","富山県 東部","160000","55102","富山",9,"55102","富山",9,222],"niigatashi":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,0],"tsukioka":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,13],"yahiko":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,45],"senami":["150000","150010","新潟県 下越","150000","54232","新潟",4,"54232","新潟",4,11],"akakura":["150000","150030","新潟県 上越","150000","54651","高田",13,"54232","新潟",4,758],"nagoya":["230000","230010","愛知県 西部","230000","51106","名古屋",51,"51106","名古屋",51,14],"toba":["240000","240020","三重県 南部","240000","53133","津",3,"53133","津",3,3],"ogoto":["250000","250010","滋賀県 南部","250010","60216","大津",86,"60216","大津",86,87],"kyotoeki":["260000","260010","京都府 南部","260010","61286","京都",41,"61286","京都",41,28],"narashi":["290000","290010","奈良県 北部","290000","64036","奈良",102,"64036","奈良",102,83],"tokushimashi":["360000","360010","徳島県 北部","360000","71106","徳島",2,"71106","徳島",2,2],"kotohira":["370000","370000","香川県","370000","72086","高松",9,"72086","高松",9,67],"kochishi":["390000","390010","高知県 中部","390000","74182","高知",1,"74182","高知",1,1],"namba":["270000","270000","大阪府","270000","62078","大阪",23,"62078","大阪",23,5],"kaike":["310000","310020","鳥取県 中・西部","310000","69076","米子",7,"69122","鳥取",7,3],"okayamaeki":["330000","330010","岡山県 南部","330010","66408","岡山",5,"66408","岡山",5,2],"hiroshima":["340000","340010","広島県 南部","340010","67437","広島",4,"67437","広島",4,2],"yuda":["350000","350020","山口県 中部","350000","81286","山口",18,"81428","下関",3,17],"hakata":["400000","400010","福岡県 福岡地方","400000","82182","福岡",3,"82182","福岡",3,5],"ureshino":["410000","410010","佐賀県 南部","410000","85116","伊万里",25,"85142","佐賀",6,63],"nagasaki":["420000","420010","長崎県 南部","420100","84496","長崎",27,"84496","長崎",27,2],"miyazaki":["450000","450010","宮崎県 南部平野部","450000","87376","宮崎",9,"87376","宮崎",9,5],"hachinohe":["020000","020030","青森県 三八上北","020010","31602","八戸",27,"31602","八戸",27,17],"akitaeki":["050000","050010","秋田県 沿岸","050000","32402","秋田",6,"32402","秋田",6,9],"akayu":["060000","060020","山形県 置賜","060000","35552","米沢",245,"35426","山形",153,216],"yugawara":["140000","140020","神奈川県 西部","140000","46166","小田原",14,"46106","横浜",39,17],"sendai":["040000","040010","宮城県 東部","040010","34392","仙台",39,"34392","仙台",39,40],"mito":["080000","080010","茨城県 北部","080000","40201","水戸",29,"40201","水戸",29,8],"utsunomiya":["090000","090010","栃木県 南部","090000","41277","宇都宮",119,"41277","宇都宮",119,113],"omiya":["110000","110010","埼玉県 南部","110000","43241","さいたま",8,"43056","熊谷",30,14],"katsuura":["120000","120030","千葉県 南部","120000","45401","館山",6,"45148","銚子",20,6],"asakusa":["130000","130010","東京都 東京地方","130010","44132","東京",25,"44132","東京",25,3],"kofu":["190000","190010","山梨県 中・西部","190000","49142","甲府",273,"49142","甲府",273,288],"sapporo":["016000","016010","石狩・空知・後志地方 石狩地方","016000","14163","札幌",17,"14163","札幌",17,24],"otaru":["016000","016030","石狩・空知・後志地方","016000","14163","札幌",17,"14163","札幌",17,9],"asahikawa":["012000","012010","上川・留萌地方 上川地方","012000","12442","旭川",120,"12442","旭川",120,111],"hakodate":["017000","017010","渡島・檜山地方 渡島地方","017000","23232","函館",35,"23232","函館",35,1],"kushiro":["014100","014020","釧路・根室地方 釧路地方","014000","19432","釧路",5,"19432","釧路",5,1]};
 
   /* ===== 温泉地の天気予報（2026-11-30） =====
      気象庁の予報（www.jma.go.jp/bosai の公開データ）を、ページを開いたときに読みに行く。
