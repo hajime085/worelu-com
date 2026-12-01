@@ -316,7 +316,7 @@
   .region-row .r-main{display:flex;flex-direction:column;line-height:1.35;min-width:0;}
   .region-row .r-name{font-weight:800;font-size:calc(15px * var(--fs));}
   .region-row .r-areas{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
-  .region-row .r-status{margin-left:auto;flex:none;font-size:calc(12px * var(--fs));font-weight:800;padding:4px 9px;border-radius:0;border:1.5px solid var(--ink-soft);color:var(--ink-soft);}
+  .region-row .r-status{margin-left:auto;flex:none;font-size:calc(13px * var(--fs));font-weight:800;padding:4px 10px;border-radius:0;border:1.5px solid var(--ink-soft);color:var(--ink-soft);white-space:nowrap;}
   .region-row.live{border-color:var(--mint);background:var(--mint-soft);}
   .region-row.live .r-status{border-color:var(--mint);color:var(--mint);background:var(--surface);}
   .region-row.sel{border-color:var(--ink);background:var(--sun-soft);box-shadow:0 3px 0 var(--ink);}
@@ -6714,9 +6714,15 @@ html.mo .rv:not(.in){ opacity:0; transform:translateY(14px); }
     function sorted(list){ return list.slice().sort(function(a, b){ return order.indexOf(a.id) - order.indexOf(b.id); }); }
         document.querySelectorAll(".region-row[data-region-go]").forEach(function(row){
       var r = row.getAttribute("data-region-go");
-      var names = sorted(regionAreas(r)).map(function(a){ return a.name; });
+      /* 名前を全部並べると長いので、温泉地がある県の名前（「県」などは省く）と、数だけを出す */
+      var list = regionAreas(r);
+      var prefs = (REGION_PREFS[r] || []).filter(function(pf){ return list.some(function(a){ return a.pref === pf; }); })
+        .map(function(pf){ return pf === "北海道" ? pf : pf.replace(/[県府都]$/, ""); });
       var el = row.querySelector(".r-areas");
-      if(el) el.textContent = names.join(" ・ ");
+      /* 北海道のように県名が地方の名前と同じになるときは、温泉地の名前を出す */
+      if(el) el.textContent = (prefs.length === 1 && prefs[0] === "北海道") ? sorted(list).map(function(a){ return a.name; }).join("・") : prefs.join("・");
+      var st = row.querySelector(".r-status");
+      if(st) st.textContent = list.length + "か所";
     });
     /* 日本地図の数字の丸（どの地方も、名前のすぐ右に置く） */
     var pinBox = document.getElementById("mapPins");
