@@ -1300,6 +1300,7 @@
   .rt-step{font-size:calc(12px * var(--fs));font-weight:800;color:var(--ink-soft);}
   .rt-text{margin:6px 0 0;font-size:calc(15px * var(--fs));font-weight:700;line-height:1.5;}
   .rt-move{margin:2px 0 0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);min-height:1.5em;}
+  .rt-note{margin:4px 0 0;font-size:calc(11px * var(--fs));color:var(--ink-soft);}
   .rt-ctrl{display:flex;gap:8px;margin-top:8px;}
   .rt-btn{
     font-family:inherit;font-size:calc(14px * var(--fs));font-weight:800;padding:6px 12px;min-height:36px;cursor:pointer;
@@ -9973,6 +9974,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     RT.panel.innerHTML =
       '<div class="rt-head"><span class="rt-time" id="rtTime"></span><span class="rt-step" id="rtStep"></span></div>'
       + '<p class="rt-text" id="rtText"></p><p class="rt-move" id="rtMove"></p>'
+      + '<p class="rt-note">線はまわる順番のイメージです（実際の道順ではありません）</p>'
       + '<div class="rt-ctrl">'
       + '<button type="button" class="rt-btn" data-rt="pause" id="rtPause">一時停止</button>'
       + '<button type="button" class="rt-btn" data-rt="restart">最初から</button>'
