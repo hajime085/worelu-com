@@ -11010,7 +11010,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       im.remove();
       return;
     }
-    var t = e.target.closest("[data-theme]");
+    var t = e.target.closest("button[data-theme]");
     if(t){ state.theme = t.getAttribute("data-theme"); renderGuide(); return; }
     var dt = e.target.closest("[data-inn-detail]");
     if(dt){ openInnDetail(parseInt(dt.getAttribute("data-inn-detail"), 10), dt); return; }
