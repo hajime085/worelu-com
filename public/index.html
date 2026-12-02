@@ -1610,7 +1610,7 @@ html[data-theme="dark"] .japan-map .region .sub{fill:#7A5F55}
 html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 </style>
 
-</head>
+<style>.note-fold{margin:0 0 10px}.note-fold summary{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);cursor:pointer;padding:2px 0}</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="wx-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="6.2" fill="currentColor" fill-opacity=".25"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.9 2.9M22.7 22.7l2.9 2.9M6.4 25.6l2.9-2.9M22.7 9.3l2.9-2.9"/></g></symbol>
@@ -10444,7 +10444,12 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 
     var innsHtml =
       '<h3 class="sub c-pink">泊まる宿</h3>'
-      + '<p class="map-hint" style="margin:0 0 10px">口コミ評価と件数は楽天トラベル（2026年11月確認）の値です。黒い「Threadsで紹介」バッジは、ひよこ（@hiyoko_web）のThreads投稿で取り上げた掲載につく印です。各カードの「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は掲載地点の座標から計算した直線距離をもとに、時間は徒歩80m／分（遠い場合は車）の換算による目安です。「湯冷めメーター」は、気象庁の明日朝の最低気温の予報と徒歩時間から出した遊びの目安です。</p>'
+      + '<details class="note-fold"><summary>注記・出典について</summary>'
+      + '<p class="map-hint" style="margin:6px 0 0">評価・口コミは楽天トラベル（2026年11月確認）の値です'
+      + '<br />各カードの「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は座標から計算した直線距離で、時間は徒歩80m／分（遠い店は車）の換算による目安です'
+      + '<br />「湯冷めメーター」は明日朝の最低気温と徒歩時間から出した遊びの目安です'
+      + (a.inns.some(function(i){ return i.threads; }) ? '<br />黒い「Threadsで紹介」バッジは、ひよこのThreads投稿で取り上げた宿の印です' : '')
+      + '</p></details>'
       + (themeChips.indexOf('data-theme="all"') >= 0 && themeChips.split('data-theme=').length > 2 ? '<div class="filter-row" role="group" aria-label="テーマで絞り込み">'+themeChips+'</div>' : '')
       + (inns.length
           ? '<div class="cards inn-list'+(state.innsOpen || inns.length <= INN_FIRST + 1 ? ' open' : '')+'">'+inns.map(function(i){ return innCard(a,i,a.inns.indexOf(i)); }).join("")+'</div>'
