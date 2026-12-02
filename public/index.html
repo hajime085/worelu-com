@@ -1513,6 +1513,21 @@
     .fact,.fact-spring,.fact-season,.fact-access{grid-template-columns:1fr;gap:6px;align-content:start;padding:14px 16px 16px 20px;}
     .fact + .fact{border-top:0;border-left:2px dashed var(--line);}
   }
+  /* ===== 宿名キーワード検索（「温泉地から探す」の頭の細いバー、2026-12-02） ===== */
+  .kw-box{ position:relative; width:calc(100% - 48px); max-width:480px; margin:14px auto 20px; }
+  .kw-input-wrap{ display:flex; align-items:center; gap:8px; background:var(--surface); border:2.5px solid var(--ink); border-radius:14px; padding:2px 8px 2px 14px; box-shadow:3px 3px 0 var(--line); }
+  .kw-input-wrap:focus-within{ border-color:var(--pink); }
+  .kw-input-wrap svg{ width:22px; height:22px; color:var(--muted); flex:none; }
+  .kw-input{ flex:1; border:0; background:transparent; color:var(--ink); font:inherit; font-size:calc(16px * var(--fs)); padding:6px 0; outline:none; min-width:0; }
+  .kw-input::placeholder{ color:var(--muted); }
+  .kw-results{ position:absolute; left:0; right:0; top:calc(100% + 6px); background:var(--surface); border:2px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; z-index:80; }
+  .kw-results[hidden]{ display:none; }
+  .kw-item{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); padding:12px 14px; cursor:pointer; font:inherit; color:var(--ink); }
+  .kw-item:last-child{ border-bottom:0; }
+  .kw-item:hover, .kw-item:active{ background:var(--surface-2); }
+  .kw-inn{ font-weight:700; font-size:calc(15px * var(--fs)); }
+  .kw-meta{ color:var(--muted); font-size:calc(12.5px * var(--fs)); white-space:nowrap; }
+  .kw-none{ margin:0; padding:12px 14px; color:var(--muted); font-size:calc(14px * var(--fs)); }
 </style>
 
 <style id="motion-20261130">
@@ -1845,6 +1860,14 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       <h2>温泉地から<wbr>探す</h2>
     </div>
     <p class="sec-sub">次の<wbr>温泉旅行先を、<wbr>日本地図や<wbr>地域一覧から<wbr>探せます。<wbr>気に<wbr>なる<wbr>地方から、<wbr>泊まりたい<wbr>温泉地を<wbr>見つけてください。</p>
+    <div class="kw-box">
+      <div class="kw-input-wrap">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="kw-input" id="kwInput" type="search" placeholder="宿名で探す（例：あさや）" autocomplete="off" />
+      </div>
+      <div class="kw-results" id="kwResults" hidden></div>
+    </div>
+
     <!-- RECOMMENDED SHORTCUT: the season's 5 featured areas, independent of
          the map / region selection. Rendered by JS from AREAS. -->
     <div class="reco-panel">
@@ -7075,6 +7098,83 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
   window.addEventListener("hashchange", featureFromHash);
   window.addEventListener("popstate", featureFromHash);
   featureFromHash();
+
+  /* --- 宿名キーワード検索 --- */
+  (function(){
+    var input = document.getElementById("kwInput");
+    var box = document.getElementById("kwResults");
+    if(!input || !box) return;
+    function closePanel(){ box.hidden = true; }
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
+    var HW = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝｧｨｩｪｫｬｭｮｯ";
+    var FW = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンァィゥェォャュョッ";
+    function norm(s){
+      s = (s || "").split("").map(function(c){
+        var i = HW.indexOf(c);
+        return i >= 0 ? FW[i] : c;
+      }).join("");
+      s = s.replace(/[ァ-ヶ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); });
+      s = s.replace(/[\s　・:：,、。.!！?？\-ー]/g, "");
+      return s.toLowerCase();
+    }
+    var INDEX = null;
+    function build(){
+      INDEX = [];
+      AREAS.forEach(function(a){
+        (a.inns || []).forEach(function(inn, idx){
+          INDEX.push({ name: inn.name, nname: norm(inn.name), area: a, idx: idx, price: inn.price || "", rating: inn.rating || "" });
+        });
+      });
+    }
+    function render(){
+      var q = input.value;
+      var nq = norm(q);
+      if(!nq){ box.hidden = true; box.innerHTML = ""; return; }
+      if(!INDEX) build();
+      var hits = [];
+      for(var i = 0; i < INDEX.length && hits.length < 8; i++){
+        if(INDEX[i].nname.indexOf(nq) >= 0) hits.push(INDEX[i]);
+      }
+      var ahits = AREAS.filter(function(a){ return norm(a.name).indexOf(nq) >= 0; }).slice(0, 3);
+      if(!hits.length && !ahits.length){
+        box.innerHTML = '<p class="kw-none">「' + esc(q) + '」に合う宿が見つかりませんでした。下の地図からも探せます。</p>';
+        box.hidden = false;
+        return;
+      }
+      var html = "";
+      ahits.forEach(function(a){
+        html += '<button type="button" class="kw-item kw-area" data-kw-area="' + a.id + '"><span class="kw-inn">' + esc(a.name) + '（' + esc(a.pref) + '）</span><span class="kw-meta">エリアを見る</span></button>';
+      });
+      hits.forEach(function(it, n){
+        html += '<button type="button" class="kw-item" data-kw-hit="' + n + '"><span class="kw-inn">' + esc(it.name) + '</span><span class="kw-meta">' + esc(it.area.name) + ' ・ ' + esc(it.price) + '〜 ・ ★' + esc(it.rating) + '</span></button>';
+      });
+      box.innerHTML = html;
+      box._hits = hits;
+      box.hidden = false;
+    }
+    input.addEventListener("input", render);
+    input.addEventListener("focus", render);
+    document.addEventListener("click", function(e){
+      if(!box.hidden && !e.target.closest(".kw-box")) closePanel();
+    });
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("[data-kw-hit], [data-kw-area]");
+      if(!b) return;
+      closePanel();
+      if(b.hasAttribute("data-kw-area")){
+        selectArea(b.getAttribute("data-kw-area"));
+        scrollToGuidePanel();
+        return;
+      }
+      var it = (box._hits || [])[parseInt(b.getAttribute("data-kw-hit"), 10)];
+      if(!it) return;
+      selectArea(it.area.id);
+      state.innsOpen = true;
+      renderGuide();
+      openInnDetail(it.idx, null);
+    });
+  })();
+
 
   carShow(0); carAuto();
 
