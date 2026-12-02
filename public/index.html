@@ -1610,7 +1610,19 @@ html[data-theme="dark"] .japan-map .region .sub{fill:#7A5F55}
 html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 </style>
 
-<style>.note-fold{margin:0 0 10px}.note-fold summary{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);cursor:pointer;padding:2px 0}</style></head>
+<style>.note-fold{margin:0 0 10px}.note-fold summary{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);cursor:pointer;padding:2px 0}</style><style>
+/* folder tabs (preview v2) */
+.gtab{background:var(--ink);color:var(--bg);border-radius:10px 0 0 10px;}
+.gtab.on{background:var(--surface);color:var(--ink);margin-right:-2.5px;position:relative;z-index:1;}
+.gtab-rail{gap:3px;}
+@media(max-width:640px){
+  .gtab-rail{flex-wrap:nowrap;gap:3px;padding:0 8px;align-items:flex-end;position:relative;z-index:1;margin-bottom:-2.5px;overflow-x:auto;scrollbar-width:none;}
+  .gtab-rail::-webkit-scrollbar{display:none;}
+  .gtab{flex:0 0 auto;min-width:0;min-height:34px;padding:7px 11px 6px;font-size:calc(12.5px * var(--fs));letter-spacing:.02em;line-height:1.2;border:2.5px solid var(--ink);border-bottom:none;border-radius:9px 9px 0 0;white-space:nowrap;}
+  .gtab.on{margin-right:0;padding-top:10px;}
+  .gtab-panels{background:var(--surface);border:2.5px solid var(--ink);border-radius:0 0 4px 4px;box-shadow:4px 4px 0 var(--line);padding:16px 14px 18px;}
+}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="wx-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="6.2" fill="currentColor" fill-opacity=".25"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.9 2.9M22.7 22.7l2.9 2.9M6.4 25.6l2.9-2.9M22.7 9.3l2.9-2.9"/></g></symbol>
@@ -11338,5 +11350,13 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 <!-- /hiyoko chat -->
 
 <script>document.getElementById('themeToggle').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;try{localStorage.setItem('wr-theme',n);}catch(e){}});</script>
-</body>
+<script>
+document.addEventListener('click', function(e){
+  var t = e.target.closest && e.target.closest('.gtab');
+  if(!t) return;
+  var rail = t.parentElement;
+  if(!rail || rail.scrollWidth <= rail.clientWidth) return;
+  t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+});
+</script></body>
 </html>
