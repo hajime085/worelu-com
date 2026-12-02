@@ -10449,7 +10449,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       + (inns.length
           ? '<div class="cards inn-list'+(state.innsOpen || inns.length <= INN_FIRST + 1 ? ' open' : '')+'">'+inns.map(function(i){ return innCard(a,i,a.inns.indexOf(i)); }).join("")+'</div>'
             + (!state.innsOpen && inns.length > INN_FIRST + 1 ? '<button class="inn-more" type="button" data-inn-more>残りの宿を<wbr>すべて見る（あと'+(inns.length - INN_FIRST)+'軒）</button>' : '')
-          : '<p class="empty-msg" style="display:block">このテーマに合う宿は、このエリアではまだ掲載がありません。</p>');
+          : '<p class="empty-msg" style="display:block">このテーマに合う宿は、このエリアではまだ掲載がありません。</p>')
       + '<p class="map-hint" style="margin:12px 0 0">※「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は座標から計算した直線距離で、時間は徒歩80m／分（遠い店は車）の換算による目安です。「湯冷めメーター」は明日朝の最低気温と徒歩時間から出した遊びの目安です。'
       + (a.inns.some(function(i){ return i.threads; }) ? '黒い「Threadsで紹介」バッジは、ひよこのThreads投稿で取り上げた宿の印です。' : '') + '</p>';
 
