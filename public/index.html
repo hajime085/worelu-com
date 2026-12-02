@@ -10542,6 +10542,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
        （ページが長くならないように）。地図は隠れたまま作ると大きさが0になるので、地図のタブを開いたときに作る */
     panel.innerHTML = headHtml
       + guideTabsHtml(a, {inn:innsHtml, food:foodHtml, map:mapHtml, course:courseHtml, spot:spotsHtml(a), wx:wxHtml, access:accessHtml + servicesHtml(a), goods:goodsHtml(a)})
+      + shareBar("この温泉地をシェア", SITE_URL + "s/" + a.id + "/", a.name + "（" + a.pref + "）の宿と、湯上がりに歩いて行けるラーメン｜今夜の宿と一杯")
       + '</div>';
 
     loadWeather(a);
