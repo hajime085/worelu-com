@@ -1616,10 +1616,11 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 .gtab.on{background:var(--surface);color:var(--ink);margin-right:-2.5px;position:relative;z-index:1;}
 .gtab-rail{gap:3px;}
 @media(max-width:640px){
-  .gtab-rail{flex-wrap:nowrap;gap:3px;padding:0 8px;align-items:flex-end;position:relative;z-index:1;margin-bottom:-2.5px;overflow-x:auto;scrollbar-width:none;}
-  .gtab-rail::-webkit-scrollbar{display:none;}
-  .gtab{flex:0 0 auto;min-width:0;min-height:34px;padding:7px 11px 6px;font-size:calc(12.5px * var(--fs));letter-spacing:.02em;line-height:1.2;border:2.5px solid var(--ink);border-bottom:none;border-radius:9px 9px 0 0;white-space:nowrap;}
-  .gtab.on{margin-right:0;padding-top:10px;}
+  .gtab-rail{flex-wrap:wrap;gap:3px;padding:0 6px;align-items:flex-end;position:relative;z-index:1;margin-bottom:-2.5px;}
+  .gtab{flex:1 1 calc(25% - 3px);min-width:0;min-height:36px;padding:8px 2px 7px;font-size:calc(13px * var(--fs));letter-spacing:.02em;line-height:1.2;border:2.5px solid var(--ink);border-bottom:none;border-radius:9px 9px 0 0;white-space:nowrap;}
+  .gtab:nth-child(-n+4){border-bottom:2.5px solid var(--ink);}
+  .gtab:last-child{font-size:calc(10.5px * var(--fs));letter-spacing:0;}
+  .gtab.on{margin-right:0;}
   .gtab-panels{background:var(--surface);border:2.5px solid var(--ink);border-radius:0 0 4px 4px;box-shadow:4px 4px 0 var(--line);padding:16px 14px 18px;}
 }
 </style></head>
@@ -10532,7 +10533,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
   }
 
   /* --- ガイドのタブ（すべての温泉地） --- */
-  var GTABS = [["inn","宿"],["food","ラーメン"],["map","地図"],["course","コース"],["spot","見どころ"],["wx","天気"],["access","行き方"],["goods","おすすめ<wbr>グッズ"]];
+  var GTABS = [["inn","宿"],["food","ラーメン"],["map","地図"],["course","コース"],["spot","見どころ"],["wx","天気"],["access","行き方"],["goods","おすすめグッズ"]];
   function guideTabsHtml(a, html){
     var rail = GTABS.map(function(t){
       var on = state.gtab === t[0];
@@ -11350,13 +11351,5 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 <!-- /hiyoko chat -->
 
 <script>document.getElementById('themeToggle').addEventListener('click',function(){var h=document.documentElement;var n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;try{localStorage.setItem('wr-theme',n);}catch(e){}});</script>
-<script>
-document.addEventListener('click', function(e){
-  var t = e.target.closest && e.target.closest('.gtab');
-  if(!t) return;
-  var rail = t.parentElement;
-  if(!rail || rail.scrollWidth <= rail.clientWidth) return;
-  t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-});
-</script></body>
+</body>
 </html>
