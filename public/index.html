@@ -8442,6 +8442,8 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     return "約" + (m/1000).toFixed(1) + "km";
   }
   function walkMin(m){ return Math.max(1, Math.round(m/80)); }
+  function carMin(m){ return Math.max(3, Math.round(m/1000*1.5)); }
+  function travelTime(m){ return m <= 2000 ? '徒歩換算で約' + walkMin(m) + '分の目安' : '車で約' + carMin(m) + '分の目安'; }
   function nearestPlace(from, list){
     var best = null, bestD = Infinity;
     list.forEach(function(p){
@@ -8464,8 +8466,9 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     if(typeof inn.lat !== "number" || typeof inn.lng !== "number") return "";
     var nr = nearestPlace(inn, a.ramens);
     if(!nr) return "";
-    return '<p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>'+(a.foodName ? '一番近い夜の一杯：' : '一番近いラーメン：')+'<b>'+esc(nr.item.name)+'</b>まで徒歩約'+walkMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・徒歩換算の目安）</span></p>'
-      + '<div class="yz" data-yz-walk="'+walkMin(nr.dist)+'" hidden></div>';
+    var far = nr.dist > 2000;
+    return '<p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>'+(a.foodName ? '一番近い夜の一杯：' : '一番近いラーメン：')+'<b>'+esc(nr.item.name)+'</b>まで'+(far ? '車で約'+carMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・車換算の目安）' : '徒歩約'+walkMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・徒歩換算の目安）')+'</span></p>'
+      + (far ? '' : '<div class="yz" data-yz-walk="'+walkMin(nr.dist)+'" hidden></div>');
   }
   function nearInnRow(a, ramen){
     var ni = nearestPlace(ramen, a.inns);
@@ -10441,7 +10444,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 
     var innsHtml =
       '<h3 class="sub c-pink">泊まる宿</h3>'
-      + '<p class="map-hint" style="margin:0 0 10px">口コミ評価と件数は楽天トラベル（2026年11月確認）の値です。黒い「Threadsで紹介」バッジは、ひよこ（@hiyoko_web）のThreads投稿で取り上げた掲載につく印です。各カードの「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は掲載地点の座標から計算した直線距離をもとに、徒歩時間は80m／分の換算による目安です。「湯冷めメーター」は、気象庁の明日朝の最低気温の予報と徒歩時間から出した遊びの目安です。</p>'
+      + '<p class="map-hint" style="margin:0 0 10px">口コミ評価と件数は楽天トラベル（2026年11月確認）の値です。黒い「Threadsで紹介」バッジは、ひよこ（@hiyoko_web）のThreads投稿で取り上げた掲載につく印です。各カードの「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は掲載地点の座標から計算した直線距離をもとに、時間は徒歩80m／分（遠い場合は車）の換算による目安です。「湯冷めメーター」は、気象庁の明日朝の最低気温の予報と徒歩時間から出した遊びの目安です。</p>'
       + (themeChips.indexOf('data-theme="all"') >= 0 && themeChips.split('data-theme=').length > 2 ? '<div class="filter-row" role="group" aria-label="テーマで絞り込み">'+themeChips+'</div>' : '')
       + (inns.length
           ? '<div class="cards inn-list'+(state.innsOpen || inns.length <= INN_FIRST + 1 ? ' open' : '')+'">'+inns.map(function(i){ return innCard(a,i,a.inns.indexOf(i)); }).join("")+'</div>'
@@ -10831,15 +10834,16 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     lastInnBtn = btn || null;
     var badges = inn.badges.slice();
     if(inn.threads) badges.push(["threads","Threadsで紹介", inn.tpost || ""]);
-    var ramenList = sortedByDist(inn, a.ramens).map(function(r){
+    var ramenSorted = sortedByDist(inn, a.ramens);
+    var ramenList = ramenSorted.map(function(r){
       return '<li><span class="d-main"><span class="d-name">'+esc(r.item.name)+'</span>'
         + '<span class="d-sub">看板の一杯：'+esc(r.item.signature)+' ・ '+esc(r.item.late)+'</span></span>'
-        + '<span class="d-dist">直線距離'+fmtDist(r.dist)+'<br />徒歩換算で約'+walkMin(r.dist)+'分の目安</span></li>';
+        + '<span class="d-dist">直線距離'+fmtDist(r.dist)+'<br />'+travelTime(r.dist)+'</span></li>';
     }).join("");
     var spotList = sortedByDist(inn, a.spots).map(function(s){
       return '<li><span class="d-main"><span class="d-name">'+esc(s.item.name)+'</span>'
         + '<span class="d-sub">'+esc(s.item.meta)+'</span></span>'
-        + '<span class="d-dist">直線距離'+fmtDist(s.dist)+'<br />徒歩換算で約'+walkMin(s.dist)+'分の目安</span></li>';
+        + '<span class="d-dist">直線距離'+fmtDist(s.dist)+'<br />'+travelTime(s.dist)+'</span></li>';
     }).join("");
     innPopTitle.textContent = inn.name;
     innPopBody.innerHTML =
@@ -10850,11 +10854,11 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       + '<div class="price-row"><span class="price">'+esc(inn.price)+'<small> 〜／1名（2名1室・目安）</small></span></div>'
       + '<span class="watch-note">'+icon("i-search")+' '+inn.note+'<br />'+esc(inn.state)+'</span>'
       + (inn.rt ? '<p class="pr-line">楽天トラベルの予約ページへ移動します</p>' + '<a class="btn btn-rakuten" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">空室・宿泊プランを確認する</a>' : '')
-      + '<h4 class="d-sec c-sun">この宿から歩いて行ける'+foodWord(a)+'（近い順）</h4>'
+      + '<h4 class="d-sec c-sun">'+((ramenSorted.length && ramenSorted[0].dist > 2000) ? '周辺の'+foodWord(a)+'（近い順）' : 'この宿から歩いて行ける'+foodWord(a)+'（近い順）')+'</h4>'
       + '<ul class="d-list">'+ramenList+'</ul>'
       + '<h4 class="d-sec c-sky">周辺の見どころ（近い順）</h4>'
       + '<ul class="d-list">'+spotList+'</ul>'
-      + '<p class="map-hint">距離は掲載地点の座標から計算した直線距離です。徒歩時間は80m／分の換算による目安で、実際の道のりとは異なります。</p>';
+      + '<p class="map-hint">距離は掲載地点の座標から計算した直線距離です。徒歩・車の時間は直線距離からの換算による目安で、実際の道のりとは異なります。</p>';
     innPop.hidden = false;
     document.body.style.overflow = "hidden";
     var box = innPop.querySelector(".inn-pop-box");
