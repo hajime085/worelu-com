@@ -1513,20 +1513,22 @@
     .fact,.fact-spring,.fact-season,.fact-access{grid-template-columns:1fr;gap:6px;align-content:start;padding:14px 16px 16px 20px;}
     .fact + .fact{border-top:0;border-left:2px dashed var(--line);}
   }
-  /* ===== 宿名キーワード検索（2026-12-02） ===== */
+  /* ===== 宿名キーワード検索（ヘッダーの虫眼鏡アイコン、2026-12-02） ===== */
+  .kw-panel{ position:absolute; left:0; right:0; top:100%; background:var(--bg); border-bottom:3px dashed var(--line); box-shadow:0 14px 24px -18px rgba(60,30,20,.45); padding:12px 16px 16px; }
+  .kw-panel[hidden]{ display:none; }
   .kw-box{ position:relative; max-width:640px; margin:0 auto; }
   .kw-input-wrap{ display:flex; align-items:center; gap:8px; background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:4px 8px 4px 14px; box-shadow:var(--shadow); }
   .kw-input-wrap:focus-within{ border-color:var(--pink); }
   .kw-input-wrap svg{ width:22px; height:22px; color:var(--muted); flex:none; }
   .kw-input{ flex:1; border:0; background:transparent; color:var(--ink); font:inherit; font-size:calc(16px * var(--fs)); padding:10px 0; outline:none; min-width:0; }
   .kw-input::placeholder{ color:var(--muted); }
-  .kw-results{ position:absolute; left:0; right:0; top:calc(100% + 6px); background:var(--surface); border:2px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; z-index:80; }
+  .kw-results{ margin-top:8px; background:var(--surface); border:2px solid var(--line); border-radius:14px; overflow:hidden; }
+  .kw-results[hidden]{ display:none; }
   .kw-item{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); padding:12px 14px; cursor:pointer; font:inherit; color:var(--ink); }
   .kw-item:last-child{ border-bottom:0; }
   .kw-item:hover, .kw-item:active{ background:var(--surface-2); }
   .kw-inn{ font-weight:700; font-size:calc(15px * var(--fs)); }
   .kw-meta{ color:var(--muted); font-size:calc(12.5px * var(--fs)); white-space:nowrap; }
-  .kw-area .kw-inn{ color:var(--pink-ink, var(--ink)); }
   .kw-none{ margin:0; padding:12px 14px; color:var(--muted); font-size:calc(14px * var(--fs)); }
 </style>
 
@@ -1724,11 +1726,23 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       <a href="#coupon">クーポン</a>
       <a href="#about">この<wbr>サイトに<wbr>ついて</a>
     </nav>
+    <button id="kwToggle" class="theme-toggle" type="button" aria-label="宿名で検索">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/></svg>
+    </button>
     <button id="themeToggle" class="theme-toggle" type="button" aria-label="表示テーマを切り替える">
 <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.6A8.6 8.6 0 1 1 10.4 4a7.2 7.2 0 0 0 9.6 9.6z"/></svg>
 <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
 </button>
     <button type="button" class="fs-btn" id="fsBtn" aria-label="文字の大きさ：標準。押すと大きくなります"><span class="fs-ic" aria-hidden="true">あ<b>あ</b></span><span class="fs-lv" id="fsLv">標準</span></button>
+  </div>
+  <div class="kw-panel" id="kwPanel" hidden>
+    <div class="kw-box">
+      <div class="kw-input-wrap">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="kw-input" id="kwInput" type="search" placeholder="宿の名前を入力（例：あさや）" autocomplete="off" />
+      </div>
+      <div class="kw-results" id="kwResults" hidden></div>
+    </div>
   </div>
 </header>
 
@@ -1852,22 +1866,6 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       </div>
     </div>
   </div>
-
-  <!-- INN NAME SEARCH -->
-  <section class="block wrap" id="kwsearch">
-    <div class="sec-head">
-      <span class="sec-icon" style="background:var(--pink-soft);color:var(--pink)" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
-      <h2>宿名で探す</h2>
-    </div>
-    <p class="sec-sub">泊まりたい宿の名前が決まっているときは、こちら。名前の一部でも探せます。</p>
-    <div class="kw-box">
-      <div class="kw-input-wrap">
-        <svg aria-hidden="true"><use href="#i-search"/></svg>
-        <input class="kw-input" id="kwInput" type="search" placeholder="宿の名前を入力（例：あさや）" autocomplete="off" />
-      </div>
-      <div class="kw-results" id="kwResults" hidden></div>
-    </div>
-  </section>
 
   <!-- JAPAN MAP -->
   <section class="block wrap" id="search">
@@ -7111,7 +7109,15 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
   (function(){
     var input = document.getElementById("kwInput");
     var box = document.getElementById("kwResults");
-    if(!input || !box) return;
+    var panel = document.getElementById("kwPanel");
+    var toggle = document.getElementById("kwToggle");
+    if(!input || !box || !panel || !toggle) return;
+    function closePanel(){ panel.hidden = true; box.hidden = true; }
+    toggle.addEventListener("click", function(){
+      if(panel.hidden){ panel.hidden = false; input.focus(); render(); }
+      else closePanel();
+    });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
     var HW = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝｧｨｩｪｫｬｭｮｯ";
     var FW = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンァィゥェォャュョッ";
     function norm(s){
@@ -7161,12 +7167,12 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     input.addEventListener("input", render);
     input.addEventListener("focus", render);
     document.addEventListener("click", function(e){
-      if(!box.hidden && !e.target.closest(".kw-box")) box.hidden = true;
+      if(!panel.hidden && !e.target.closest(".kw-panel") && !e.target.closest("#kwToggle")) closePanel();
     });
     box.addEventListener("click", function(e){
       var b = e.target.closest("[data-kw-hit], [data-kw-area]");
       if(!b) return;
-      box.hidden = true;
+      closePanel();
       if(b.hasAttribute("data-kw-area")){
         selectArea(b.getAttribute("data-kw-area"));
         scrollToGuidePanel();
