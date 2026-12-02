@@ -10444,15 +10444,14 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
 
     var innsHtml =
       '<h3 class="sub c-pink">泊まる宿</h3>'
-      + '<p class="map-hint" style="margin:0 0 10px">評価・口コミは楽天トラベル（2026年11月確認）の値です'
-      + (a.inns.some(function(i){ return i.threads; }) ? '<br />黒い「Threadsで紹介」バッジは、ひよこのThreads投稿で取り上げた宿の印です' : '')
-      + '<br />各カードの「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は座標から計算した直線距離で、時間は徒歩80m／分（遠い店は車）の換算による目安です'
-      + '<br />「湯冷めメーター」は明日朝の最低気温と徒歩時間から出した遊びの目安です</p>'
+      + '<p class="map-hint" style="margin:0 0 10px">評価・口コミは楽天トラベル（2026年11月確認）の値です</p>'
       + (themeChips.indexOf('data-theme="all"') >= 0 && themeChips.split('data-theme=').length > 2 ? '<div class="filter-row" role="group" aria-label="テーマで絞り込み">'+themeChips+'</div>' : '')
       + (inns.length
           ? '<div class="cards inn-list'+(state.innsOpen || inns.length <= INN_FIRST + 1 ? ' open' : '')+'">'+inns.map(function(i){ return innCard(a,i,a.inns.indexOf(i)); }).join("")+'</div>'
             + (!state.innsOpen && inns.length > INN_FIRST + 1 ? '<button class="inn-more" type="button" data-inn-more>残りの宿を<wbr>すべて見る（あと'+(inns.length - INN_FIRST)+'軒）</button>' : '')
           : '<p class="empty-msg" style="display:block">このテーマに合う宿は、このエリアではまだ掲載がありません。</p>');
+      + '<p class="map-hint" style="margin:12px 0 0">※「'+(a.foodName ? '一番近い夜の一杯' : '一番近いラーメン')+'」は座標から計算した直線距離で、時間は徒歩80m／分（遠い店は車）の換算による目安です。「湯冷めメーター」は明日朝の最低気温と徒歩時間から出した遊びの目安です。'
+      + (a.inns.some(function(i){ return i.threads; }) ? '黒い「Threadsで紹介」バッジは、ひよこのThreads投稿で取り上げた宿の印です。' : '') + '</p>';
 
     var foodHtml =
       '<h3 class="sub c-sun">宿から歩いて行ける'+foodWord(a)+'</h3>'
