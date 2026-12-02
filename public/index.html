@@ -1748,42 +1748,18 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     </div>
   </div>
 
-  <!-- REPRESENTATIVE AREAS: 6 picks under the hero (all 20 areas live in 温泉地から探す) -->
-  <section class="wrap rep-areas" aria-labelledby="repAreasTitle">
-    <div class="sec-head">
-      <span class="sec-icon" style="background:var(--mint-soft);color:var(--mint)" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
-      <h2 id="repAreasTitle">代表エリア</h2>
-    </div>
-    <p class="sec-sub">まずは<wbr>この<wbr>6エリアから。<wbr>タップすると、<wbr>その<wbr>温泉地の<wbr>ガイドが<wbr>開きます。</p>
-    <div class="rep-grid">
-      <a class="ap-card" href="#guide" data-area-link="kusatsu">
-        <img src="/assets/kusatsu-yubata.webp" alt="草津温泉の湯畑と温泉街の写真" loading="lazy" />
-        <span class="ap-info"><span class="ap-name">草津温泉</span><span class="ap-pref">群馬県</span><span class="ap-counts">宿10軒 ・ ラーメン4軒</span></span>
-      </a>
-      <a class="ap-card" href="#guide" data-area-link="arima">
-        <img src="/assets/616d692db461c377.webp" alt="有馬温泉の湯本坂と紅葉の山、金色に濁る湯と炭酸せんべい屋のイラスト" loading="lazy" />
-        <span class="ap-info"><span class="ap-name">有馬温泉</span><span class="ap-pref">兵庫県</span><span class="ap-counts">宿10軒 ・ ラーメン2軒</span></span>
-      </a>
-      <a class="ap-card" href="#guide" data-area-link="atami">
-        <img src="/assets/ad4c2e105c0897bb.webp" alt="熱海温泉のサンビーチと相模湾、丘の上の熱海城、湯けむりの温泉街とのれんのラーメン屋のイラスト" loading="lazy" />
-        <span class="ap-info"><span class="ap-name">熱海温泉</span><span class="ap-pref">静岡県</span><span class="ap-counts">宿10軒 ・ ラーメン3軒</span></span>
-      </a>
-      <a class="ap-card" href="#guide" data-area-link="kinosaki">
-        <img src="/assets/423e2357a789cafe.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト" loading="lazy" />
-        <span class="ap-info"><span class="ap-name">城崎温泉</span><span class="ap-pref">兵庫県</span><span class="ap-counts">宿10軒 ・ ラーメン3軒</span></span>
-      </a>
-      <a class="ap-card" href="#guide" data-area-link="ginzan">
-        <img src="/assets/ginzan-yakei.webp" alt="銀山温泉の温泉街、雪の夜にガス灯と旅館の灯りがともる写真" loading="lazy" />
-        <span class="ap-info"><span class="ap-name">銀山温泉</span><span class="ap-pref">山形県</span><span class="ap-counts">宿7軒 ・ 夜の<wbr>一杯3軒</span></span>
-      </a>
-      <a class="ap-card" href="#guide" data-area-link="beppu">
-        <img src="/assets/d22a625d1aaf40fa.webp" alt="湯けむりの立ちのぼる別府の温泉街と別府タワー、唐破風の竹瓦温泉と別府湾、浴衣の人のイラスト" loading="lazy" />
-        <span class="ap-info"><span class="ap-name">別府温泉</span><span class="ap-pref">大分県</span><span class="ap-counts">宿10軒 ・ ラーメン5軒</span></span>
-      </a>
-    </div>
-    <div class="rep-more">
-      <a class="btn" href="#search"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>すべての<wbr>温泉地を<wbr>見る<svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-    </div>
+  <!-- RECOMMENDED AREAS: the season's 5 picks, moved under the hero (2026-12-02) -->
+  <section class="wrap reco-top" aria-label="今のおすすめ温泉地">
+  <!-- RECOMMENDED SHORTCUT: the season's 5 featured areas, independent of
+           the map / region selection. Rendered by JS from AREAS. -->
+      <div class="reco-panel">
+        <div class="rp-head">
+          <h2 class="rp-title">今の<wbr>おすすめ温泉地</h2>
+          <span class="rp-count" id="recoCount">厳選 5エリア</span>
+        </div>
+        <p class="rp-sub">季節や<wbr>旅の<wbr>目的に<wbr>合わせて、<wbr>今おすすめしたい<wbr>温泉地を<wbr>厳選しました。</p>
+        <div class="rp-grid" id="recoGrid"></div>
+      </div>
   </section>
 
   <!-- FEATURE CAROUSEL -->
@@ -1868,17 +1844,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       <div class="kw-results" id="kwResults" hidden></div>
     </div>
 
-    <!-- RECOMMENDED SHORTCUT: the season's 5 featured areas, independent of
-         the map / region selection. Rendered by JS from AREAS. -->
-    <div class="reco-panel">
-      <div class="rp-head">
-        <h3 class="rp-title">今の<wbr>おすすめ温泉地</h3>
-        <span class="rp-count" id="recoCount">厳選 5エリア</span>
-      </div>
-      <p class="rp-sub">季節や<wbr>旅の<wbr>目的に<wbr>合わせて、<wbr>今おすすめしたい<wbr>温泉地を<wbr>厳選しました。</p>
-      <div class="rp-grid" id="recoGrid"></div>
-    </div>
-    <div class="map-card">
+        <div class="map-card">
       <h3 class="map-title">地図から<wbr>探す<span class="map-title-hint">地方を<wbr>タップすると、<wbr>その<wbr>場で<wbr>温泉地が<wbr>開きます</span></h3>
       <div class="map-layout">
       <div class="map-fig">
