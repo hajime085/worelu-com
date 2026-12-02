@@ -488,7 +488,9 @@
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
-  .share-btns{display:flex;flex-wrap:wrap;gap:8px;}
+  .share-btns{display:flex;flex-wrap:nowrap;gap:8px;}
+  .share-btn{flex:1 1 0;min-width:0;justify-content:center;}
+  .share-btn span{white-space:nowrap;}
   .share-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font:inherit;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);cursor:pointer;}
   .share-btn:active{transform:translateY(2px);box-shadow:none;}
   .share-btn svg{width:18px;height:18px;flex:none;}
@@ -8587,8 +8589,8 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     };
     return '<div class="share" data-share-url="' + photoAttr(url) + '" data-share-text="' + photoAttr(text) + '">'
       + '<p class="share-l">' + esc(label) + '</p><div class="share-btns">'
-      + (navigator.share ? b("native", "i-share", "シェア") : '')
-      + b("x", "i-x", "X") + b("threads", "i-threads", "Threads") + b("line", "i-line", "LINE") + b("copy", "i-link", "リンクをコピー")
+      + (navigator.share ? b("native", "i-share", "シェア") : b("copy", "i-link", "リンクをコピー"))
+      + b("x", "i-x", "X") + b("threads", "i-threads", "Threads") + b("line", "i-line", "LINE")
       + '</div></div>';
   }
   (function(){
