@@ -1514,11 +1514,11 @@
     .fact + .fact{border-top:0;border-left:2px dashed var(--line);}
   }
   /* ===== 宿名キーワード検索（「温泉地から探す」の頭の細いバー、2026-12-02） ===== */
-  .kw-box{ position:relative; max-width:640px; margin:14px auto 4px; }
-  .kw-input-wrap{ display:flex; align-items:center; gap:8px; background:var(--surface); border:2px solid var(--line); border-radius:14px; padding:4px 8px 4px 14px; box-shadow:var(--shadow); }
+  .kw-box{ position:relative; max-width:640px; margin:14px auto 20px; }
+  .kw-input-wrap{ display:flex; align-items:center; gap:8px; background:var(--surface); border:2.5px solid var(--ink); border-radius:14px; padding:2px 8px 2px 14px; box-shadow:3px 3px 0 var(--line); }
   .kw-input-wrap:focus-within{ border-color:var(--pink); }
   .kw-input-wrap svg{ width:22px; height:22px; color:var(--muted); flex:none; }
-  .kw-input{ flex:1; border:0; background:transparent; color:var(--ink); font:inherit; font-size:calc(16px * var(--fs)); padding:10px 0; outline:none; min-width:0; }
+  .kw-input{ flex:1; border:0; background:transparent; color:var(--ink); font:inherit; font-size:calc(16px * var(--fs)); padding:6px 0; outline:none; min-width:0; }
   .kw-input::placeholder{ color:var(--muted); }
   .kw-results{ position:absolute; left:0; right:0; top:calc(100% + 6px); background:var(--surface); border:2px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; z-index:80; }
   .kw-results[hidden]{ display:none; }
