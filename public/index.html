@@ -9743,7 +9743,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     return out;
   }
 
-  var RIDE = /バス|電車|ゆいレール|車で|ロープウェイ|特急|新幹線|タクシー|ゴンドラ|路面電車/;
+  var RIDE = /バス|電車|ゆいレール|車で|ロープウェイ|特急|新幹線|タクシー|ゴンドラ|路面電車|ケーブルカー|送迎/;
   var SVGNS = "http://www.w3.org/2000/svg";
   function svgEl(tag, attrs, parent){
     var n = document.createElementNS(SVGNS, tag);
@@ -9751,7 +9751,13 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     if(parent) parent.appendChild(n);
     return n;
   }
-  function isRide(ph, en){ return ph.d > 2500 || (ph.d > 1200 && RIDE.test(en.text)); }
+  function isRide(ph, en){
+    if(ph.d > 2500) return true;
+    if(!RIDE.test(en.text)) return false;
+    /* 短い区間でも行き先の文に乗り物が明記されていれば乗り物扱い。「時間あれば〜バスで」のような寄り道の言及は本区間の移動手段ではないので除く */
+    if(ph.d <= 1200 && /時間(が)?あれば|余裕があれば/.test(en.text)) return false;
+    return true;
+  }
   function moveLabel(ph, en){
     var km = ph.d / 1000;
     if(isRide(ph, en)){
