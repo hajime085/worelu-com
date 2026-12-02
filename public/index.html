@@ -1284,6 +1284,15 @@
   .rt-walker.walking .rt-leg-a,.rt-walker.walking .rt-arm-b{animation:rtSwing .26s ease-in-out infinite alternate;}
   .rt-walker.walking .rt-leg-b,.rt-walker.walking .rt-arm-a{animation:rtSwing .26s ease-in-out infinite alternate-reverse;}
   .rt-walker:not(.walking) .rt-pulse{animation:rtPulse 1.4s ease-out infinite;}
+  .rt-car{display:none;filter:drop-shadow(0 0 1.2px var(--surface)) drop-shadow(0 0 1.2px var(--surface)) drop-shadow(0 0 1px var(--surface));}
+  .rt-walker.ride .rt-car{display:block;}
+  .rt-walker.ride .rt-man{display:none;}
+  .rt-walker.left .rt-car{transform:scaleX(-1);}
+  .rt-walker.walking .rt-car-bob{animation:rtBob .3s ease-in-out infinite alternate;}
+  .rt-car-body{fill:var(--pink);stroke:var(--ink);stroke-width:2;}
+  .rt-car-win{fill:var(--surface);}
+  .rt-car-wheel{fill:var(--ink);}
+  .rt-car-hub{fill:var(--surface);}
   @keyframes rtSwing{from{transform:rotate(30deg);}to{transform:rotate(-30deg);}}
   @keyframes rtBob{from{transform:translateY(0);}to{transform:translateY(-2px);}}
   @keyframes rtPulse{from{transform:scale(.6);opacity:.5;}to{transform:scale(1.6);opacity:0;}}
@@ -9821,6 +9830,17 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     svgEl("line", { "class":"rt-limb rt-leg-a", x1:0, y1:-13, x2:0, y2:-1 }, bob);
     svgEl("line", { "class":"rt-limb rt-arm-a", x1:0, y1:-24, x2:0, y2:-15 }, bob);
     svgEl("circle", { "class":"rt-head", cx:0, cy:-30.5, r:4.6 }, bob);
+    /* 乗り物の区間は車の絵に切り替える（.ride のときだけ表示） */
+    var car = svgEl("g", { "class":"rt-car" }, walker);
+    var carBob = svgEl("g", { "class":"rt-car-bob" }, car);
+    svgEl("path", { "class":"rt-car-body", d:"M-10,-11 L-7,-17.5 Q-6.6,-18.5 -4,-18.5 L4,-18.5 Q6.6,-18.5 8,-16.5 L10.5,-11 Z" }, carBob);
+    svgEl("path", { "class":"rt-car-win", d:"M-6.5,-12.5 L-4.8,-16.8 L-0.8,-16.8 L-0.8,-12.5 Z" }, carBob);
+    svgEl("path", { "class":"rt-car-win", d:"M0.8,-16.8 L3.8,-16.8 Q5.2,-16.8 6.2,-15.2 L7.8,-12.5 L0.8,-12.5 Z" }, carBob);
+    svgEl("rect", { "class":"rt-car-body", x:-15.5, y:-11.5, width:31, height:6.5, rx:3 }, carBob);
+    svgEl("circle", { "class":"rt-car-wheel", cx:-9, cy:-4, r:3.4 }, carBob);
+    svgEl("circle", { "class":"rt-car-wheel", cx:9, cy:-4, r:3.4 }, carBob);
+    svgEl("circle", { "class":"rt-car-hub", cx:-9, cy:-4, r:1.3 }, carBob);
+    svgEl("circle", { "class":"rt-car-hub", cx:9, cy:-4, r:1.3 }, carBob);
     box.classList.add("route-on");
     panel.hidden = false;
     var chip = document.getElementById("routeChip");
@@ -9962,6 +9982,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       R.walker.style.display = "";
       R.walker.setAttribute("transform", "translate(" + px(pts[pts.length - 1]).replace(",", " ") + ")");
       R.walker.classList.toggle("walking", !!walking && !R.paused);
+      R.walker.classList.toggle("ride", !!walking && isRide(walking, R.entries[walking.en]));
       if(walking){
         var fa = map.project([walking.from.lng, walking.from.lat]), fb = map.project([walking.to.lng, walking.to.lat]);
         if(Math.abs(fb.x - fa.x) > 2) R.walker.classList.toggle("left", fb.x < fa.x);
