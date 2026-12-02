@@ -11356,8 +11356,7 @@ document.addEventListener('click', function(e){
   if(!t) return;
   var rail = t.parentElement;
   if(!rail || rail.scrollWidth <= rail.clientWidth) return;
-  var x = t.offsetLeft - (rail.clientWidth - t.clientWidth) / 2;
-  rail.scrollTo({ left: x, behavior: 'smooth' });
+  t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
 });
 </script></body>
 </html>
