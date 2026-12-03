@@ -474,7 +474,9 @@
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
-  .share-btns{display:flex;flex-wrap:wrap;gap:8px;}
+  .share-btns{display:flex;flex-wrap:nowrap;gap:8px;}
+  .share-btn{flex:1 1 0;min-width:0;justify-content:center;}
+  .share-btn span{white-space:nowrap;}
   .share-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font:inherit;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);cursor:pointer;}
   .share-btn:active{transform:translateY(2px);box-shadow:none;}
   .share-btn svg{width:18px;height:18px;flex:none;}
@@ -1629,6 +1631,9 @@
 
 <h3 class="sub c-sky">関東のほかの温泉地</h3>
 <div class="sibs"><a class="sib" href="https://worelu.com/onsen/kusatsu/">草津温泉<small>群馬県</small></a><a class="sib" href="https://worelu.com/onsen/hakone/">箱根湯本<small>神奈川県</small></a><a class="sib" href="https://worelu.com/onsen/ikaho/">伊香保温泉<small>群馬県</small></a><a class="sib" href="https://worelu.com/onsen/kinugawa/">鬼怒川温泉<small>栃木県</small></a><a class="sib" href="https://worelu.com/onsen/hakuba/">白馬<small>長野県</small></a><a class="sib" href="https://worelu.com/onsen/isohara/">北茨城・磯原<small>茨城県</small></a><a class="sib" href="https://worelu.com/onsen/chichibu/">秩父<small>埼玉県</small></a><a class="sib" href="https://worelu.com/onsen/kamogawa/">鴨川温泉<small>千葉県</small></a><a class="sib" href="https://worelu.com/onsen/kamata/">蒲田（黒湯）<small>東京都</small></a><a class="sib" href="https://worelu.com/onsen/isawa/">石和温泉<small>山梨県</small></a></div>
+
+<h3 class="sub c-pink">この温泉地が載っている特集</h3>
+<div class="sibs"><a class="sib" href="https://worelu.com/feature/yukimi/">冬の特集<small>12月〜2月</small></a></div>
 
 <div class="share"><p class="share-l">この温泉地をシェア</p><div class="share-btns">
 <a class="share-btn share-x" href="https://x.com/intent/post?text=%E9%87%8E%E6%B2%A2%E6%B8%A9%E6%B3%89%EF%BC%88%E9%95%B7%E9%87%8E%E7%9C%8C%EF%BC%89%E3%81%AE%E5%AE%BF%E3%81%A8%E3%80%81%E6%B9%AF%E4%B8%8A%E3%81%8C%E3%82%8A%E3%81%AB%E6%AD%A9%E3%81%84%E3%81%A6%E8%A1%8C%E3%81%91%E3%82%8B%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%EF%BD%9C%E4%BB%8A%E5%A4%9C%E3%81%AE%E5%AE%BF%E3%81%A8%E4%B8%80%E6%9D%AF&url=https%3A%2F%2Fworelu.com%2Fonsen%2Fnozawa%2F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a>
