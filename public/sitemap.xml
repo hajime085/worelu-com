@@ -542,6 +542,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://worelu.com/onsen/toyako/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worelu.com/onsen/jozankei/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worelu.com/onsen/ise/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worelu.com/onsen/nyuto/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://worelu.com/feature/yukimi/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
