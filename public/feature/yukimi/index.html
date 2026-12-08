@@ -892,6 +892,25 @@
   .fp-other img{width:96px;height:64px;object-fit:cover;flex:none;border:1.5px solid var(--ink);}
   .fp-other span{font-size:calc(14px * var(--fs));font-weight:800;line-height:1.5;min-width:0;}
   .fp-other small{display:block;font-size:calc(12px * var(--fs));color:var(--pink);font-weight:800;}
+  .fp-picks{display:grid;gap:12px;}
+  @media(min-width:760px){.fp-picks{grid-template-columns:repeat(3,1fr);}}
+  .fp-pick{display:flex;flex-direction:column;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);padding:14px 16px 16px;}
+  .fp-pick-label{margin:0 0 8px;padding-bottom:8px;border-bottom:2px dashed var(--line);font-size:calc(16px * var(--fs));font-weight:800;line-height:1.5;}
+  .fp-pick-area{margin:0 0 4px;font-size:calc(13.5px * var(--fs));font-weight:800;color:var(--pink);}
+  .fp-pick-area span{color:var(--sky);}
+  .fp-pick-text{margin:0;font-size:calc(14px * var(--fs));line-height:1.8;font-weight:600;flex:1;}
+  .fp-cmp-wrap{overflow-x:auto;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-cmp{width:100%;border-collapse:collapse;font-size:calc(13.5px * var(--fs));}
+  .fp-cmp th,.fp-cmp td{padding:9px 12px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top;line-height:1.65;font-weight:600;}
+  .fp-cmp thead th{background:var(--sun-soft);font-weight:800;border-bottom:2.5px solid var(--ink);}
+  @media(min-width:760px){.fp-cmp thead th{white-space:nowrap;}}
+  .fp-cmp tbody tr:last-child td{border-bottom:none;}
+  .fp-cmp-area{font-weight:800;white-space:nowrap;}
+  .fp-cmp-n{white-space:nowrap;}
+  .fp-cmp-area span{display:block;font-size:calc(11.5px * var(--fs));color:var(--sky);font-weight:800;}
+  .fp-coupon{margin:26px 0 0;padding:16px 16px 14px;background:var(--sun-soft);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-coupon .fp-h{margin:0 0 4px;}
+  .fp-coupon-note{margin:12px 0 0;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.7;}
   .svc-sub{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink-soft);margin:-4px 0 6px;}
   .svc-dl{margin:4px 0 6px;}
   .svc-dl > div{display:flex;gap:10px;padding:7px 0;border-top:2px dashed var(--line);}
@@ -1098,8 +1117,8 @@
   @media(max-width:479px){
     .reco-panel .rp-grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;}
     .reco-panel .rp-grid > *{scroll-snap-align:start;}
-    .reco-panel .rp-card img{aspect-ratio:21/9;}
-    .reco-panel .rp-card .rp-desc{-webkit-line-clamp:3;}
+    .reco-panel .rp-card img{aspect-ratio:3/2;}
+    .reco-panel .rp-card .rp-desc{-webkit-line-clamp:2;}
   }
   /* ===== 1画面の地図検索（2026-11-30） ===== */
   .map-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;font-size:calc(20px * var(--fs));font-weight:800;line-height:1.4;}
@@ -1575,14 +1594,30 @@ a.fp-go{text-decoration:none}
 
 <section class="fp-why"><h3>今の季節に行く理由</h3><p>12月から2月は、多くの温泉地が雪景色になる季節です。雪の温泉街を歩いて湯めぐりができて、夜に歩いて行ける店がある5か所を選びました。冬は道が雪になるので、車で行くなら冬用タイヤを、電車とバスで行くなら時間に余裕を持ってください。</p></section>
 
+<h3 class="fp-h">迷ったら、この3つ</h3>
+<div class="fp-picks">
+<article class="fp-pick"><h4 class="fp-pick-label">雪の温泉街を歩きたい</h4><p class="fp-pick-area">銀山温泉<span>（山形県）</span></p><p class="fp-pick-text">大正ロマンの木造宿が並ぶ温泉街。雪の夜はガス灯がともり、景色そのものが目当てになる</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ginzan/">銀山温泉のページを見る</a></article>
+<article class="fp-pick"><h4 class="fp-pick-label">スキーも楽しみたい</h4><p class="fp-pick-area">野沢温泉<span>（長野県）</span></p><p class="fp-pick-text">温泉街のすぐ上が野沢温泉スキー場。外湯めぐりとスキーを同じ日に楽しめる</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/nozawa/">野沢温泉のページを見る</a></article>
+<article class="fp-pick"><h4 class="fp-pick-label">行きやすくて外したくない</h4><p class="fp-pick-area">草津温泉<span>（群馬県）</span></p><p class="fp-pick-text">湯畑のまわりに宿と店が集まるので、雪の日でも歩いて回れる</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kusatsu/">草津温泉のページを見る</a></article>
+</div>
+
+<h3 class="fp-h">5か所を比べる</h3>
+<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">銀山温泉<span>山形県</span></td><td class="fp-cmp-n">7軒</td><td>銀山温泉 旅館藤屋<span class="fp-sub"> ¥36,000〜 ・ ★4.64（口コミ182件）</span></td><td>湯けむり食堂 しろがね<span class="fp-sub"> 22:00まで（夜の部15:30〜・L.O.21:30）</span></td></tr>
+<tr><td class="fp-cmp-area">草津温泉<span>群馬県</span></td><td class="fp-cmp-n">10軒</td><td>草津温泉 草津舘<span class="fp-sub"> ¥12,100〜 ・ ★4.80（口コミ895件）</span></td><td>麺屋 煮川<span class="fp-sub"> 22:00まで</span></td></tr>
+<tr><td class="fp-cmp-area">野沢温泉<span>長野県</span></td><td class="fp-cmp-n">11軒</td><td>野沢温泉 桐屋旅館<span class="fp-sub"> ¥11,000〜 ・ ★4.84（口コミ119件）</span></td><td>ラーメン酒場 でえすけ<span class="fp-sub"> 23:00まで（夜の部18:00〜）</span></td></tr>
+<tr><td class="fp-cmp-area">蔵王温泉<span>山形県</span></td><td class="fp-cmp-n">11軒</td><td>蔵王・和歌の宿 わかまつや<span class="fp-sub"> ¥18,000〜 ・ ★4.75（口コミ836件）</span></td><td>湯けむり屋台つまみ<span class="fp-sub"> 22:00まで（11:00〜22:00）</span></td></tr>
+<tr><td class="fp-cmp-area">登別温泉<span>北海道</span></td><td class="fp-cmp-n">10軒</td><td>望楼NOGUCHI登別<span class="fp-sub"> ¥38,000〜 ・ ★4.58（口コミ466件）</span></td><td>ラーメン居酒屋ち葉<span class="fp-sub"> 翌1:30まで（20:00〜・不定休）</span></td></tr></tbody></table></div>
+
 <h3 class="fp-h">この特集の温泉地（5か所）</h3>
 <div class="fp-areas">
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/ginzan-yakei.webp" alt="銀山温泉の温泉街、雪の夜にガス灯と旅館の灯りがともる写真" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">銀山温泉<span>山形県</span></h3><p class="fp-area-point">大正ロマンの木造の宿が、銀山川をはさんで並ぶ温泉街です。雪の夜はガス灯がともり、雪景色の温泉街を歩けます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>銀山温泉 旅館藤屋<span class="fp-sub"> ★4.64（口コミ182件）・ ¥36,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>湯けむり食堂 しろがね<span class="fp-sub"> 22:00まで（夜の部15:30〜・L.O.21:30）</span></dd></div><div><dt>掲載</dt><dd>宿7軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ginzan/">銀山温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/kusatsu-yubata.webp" alt="草津温泉の湯畑と温泉街の写真" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">草津温泉<span>群馬県</span></h3><p class="fp-area-point">湯畑のまわりに宿と店が集まり、雪の日でも歩いて回れます。熱乃湯の湯もみショーも見られます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>草津温泉 草津舘<span class="fp-sub"> ★4.80（口コミ895件）・ ¥12,100〜</span></dd></div><div><dt>夜の一杯</dt><dd>麺屋 煮川<span class="fp-sub"> 22:00まで</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kusatsu/">草津温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/nozawa-oyu.webp" alt="野沢温泉の大湯、夕日に照らされる木造湯屋の写真" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">野沢温泉<span>長野県</span></h3><p class="fp-area-point">大湯や麻釜など、温泉街に外湯が点在します。すぐ上が野沢温泉スキー場で、雪の中の外湯めぐりができます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>野沢温泉 桐屋旅館<span class="fp-sub"> ★4.84（口コミ119件）・ ¥11,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン酒場 でえすけ<span class="fp-sub"> 23:00まで（夜の部18:00〜）</span></dd></div><div><dt>掲載</dt><dd>宿11軒 ・ ラーメン2軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/nozawa/">野沢温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-ginzan.webp" alt="銀山温泉の温泉街、雪の夜にガス灯と旅館の灯りがともる写真" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">銀山温泉<span>山形県</span></h3><p class="fp-area-point">大正ロマンの木造の宿が、銀山川をはさんで並ぶ温泉街です。雪の夜はガス灯がともり、雪景色の温泉街を歩けます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>銀山温泉 旅館藤屋<span class="fp-sub"> ★4.64（口コミ182件）・ ¥36,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>湯けむり食堂 しろがね<span class="fp-sub"> 22:00まで（夜の部15:30〜・L.O.21:30）</span></dd></div><div><dt>掲載</dt><dd>宿7軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ginzan/">銀山温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kusatsu.webp" alt="草津温泉の湯畑と温泉街の写真" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">草津温泉<span>群馬県</span></h3><p class="fp-area-point">湯畑のまわりに宿と店が集まり、雪の日でも歩いて回れます。熱乃湯の湯もみショーも見られます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>草津温泉 草津舘<span class="fp-sub"> ★4.80（口コミ895件）・ ¥12,100〜</span></dd></div><div><dt>夜の一杯</dt><dd>麺屋 煮川<span class="fp-sub"> 22:00まで</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kusatsu/">草津温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-nozawa.webp" alt="野沢温泉の大湯、夕日に照らされる木造湯屋の写真" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">野沢温泉<span>長野県</span></h3><p class="fp-area-point">大湯や麻釜など、温泉街に外湯が点在します。すぐ上が野沢温泉スキー場で、雪の中の外湯めぐりができます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>野沢温泉 桐屋旅館<span class="fp-sub"> ★4.84（口コミ119件）・ ¥11,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン酒場 でえすけ<span class="fp-sub"> 23:00まで（夜の部18:00〜）</span></dd></div><div><dt>掲載</dt><dd>宿11軒 ・ ラーメン2軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/nozawa/">野沢温泉のページを見る</a></div></article>
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/4a0af6627e3323fc.webp" alt="雪の蔵王温泉街と湯けむり、樹氷の蔵王連峰とロープウェイ、御釜の湖と渓流沿いの大露天風呂のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">蔵王温泉<span>山形県</span></h3><p class="fp-area-point">冬は蔵王ロープウェイで樹氷を見に行けます。温泉街には大露天風呂があります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>蔵王・和歌の宿 わかまつや<span class="fp-sub"> ★4.75（口コミ836件）・ ¥18,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>湯けむり屋台つまみ<span class="fp-sub"> 22:00まで（11:00〜22:00）</span></dd></div><div><dt>掲載</dt><dd>宿11軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/zao/">蔵王温泉のページを見る</a></div></article>
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/1647aecc940aeaee.webp" alt="登別温泉の地獄谷と木道、湯けむりの温泉街と鬼像、浴衣の人のイラスト" loading="lazy"><span class="fp-area-n">5</span></div><div class="fp-area-body"><h3 class="fp-area-name">登別温泉<span>北海道</span></h3><p class="fp-area-point">雪の地獄谷と、湯けむりの温泉街。深夜まで開くラーメン店が温泉街に4軒あります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>望楼NOGUCHI登別<span class="fp-sub"> ★4.58（口コミ466件）・ ¥38,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン居酒屋ち葉<span class="fp-sub"> 翌1:30まで（20:00〜・不定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/noboribetsu/">登別温泉のページを見る</a></div></article>
 </div>
+
+<section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3><div class="cpn-grid"><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>最大20</b><small>％OFF</small></span><span class="tkt-body"><h3>毎月5と0のつく日</h3><p>5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>毎月</b><small>開催</small></span><span class="tkt-body"><h3>クーポン祭</h3><p>毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>宿</b><small>限定</small></span><span class="tkt-body"><h3>宿クーポン</h3><p>宿が独自に出している割引クーポン。高額割引や枚数限定のものも。</p><span class="cpn-go">楽天トラベルで見る</span></span></a></div><p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>
 
 <p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>
 
@@ -1595,7 +1630,7 @@ a.fp-go{text-decoration:none}
 </div></div>
 
 <h3 class="fp-h">ほかの特集</h3>
-<div class="fp-others"><a class="fp-other" href="https://worelu.com/feature/kani/"><img src="https://worelu.com/assets/423e2357a789cafe.webp" alt="" loading="lazy"><span><small>11月6日の解禁〜3月</small>冬のカニと、日本海の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/hatsumode/"><img src="https://worelu.com/assets/eaee366befa63c16.webp" alt="" loading="lazy"><span><small>年末年始</small>初詣で行く、門前の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/shime/"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="" loading="lazy"><span><small>夜が長い冬に</small>深夜まで開く、〆ラーメンの街</span></a><a class="fp-other" href="https://worelu.com/feature/danki/"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="" loading="lazy"><span><small>12月〜2月</small>冬でも暖かい、南の温泉へ</span></a></div>
+<div class="fp-others"><a class="fp-other" href="https://worelu.com/feature/kani/"><img src="https://worelu.com/assets/kinosaki-ichinoyu.webp" alt="" loading="lazy"><span><small>11月6日の解禁〜3月</small>冬のカニと、日本海の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/hatsumode/"><img src="https://worelu.com/assets/eaee366befa63c16.webp" alt="" loading="lazy"><span><small>年末年始</small>初詣で行く、門前の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/shime/"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="" loading="lazy"><span><small>夜が長い冬に</small>深夜まで開く、〆ラーメンの街</span></a><a class="fp-other" href="https://worelu.com/feature/danki/"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="" loading="lazy"><span><small>12月〜2月</small>冬でも暖かい、南の温泉へ</span></a></div>
 </main>
 
 <footer class="area-foot">

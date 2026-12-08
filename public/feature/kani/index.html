@@ -892,6 +892,25 @@
   .fp-other img{width:96px;height:64px;object-fit:cover;flex:none;border:1.5px solid var(--ink);}
   .fp-other span{font-size:calc(14px * var(--fs));font-weight:800;line-height:1.5;min-width:0;}
   .fp-other small{display:block;font-size:calc(12px * var(--fs));color:var(--pink);font-weight:800;}
+  .fp-picks{display:grid;gap:12px;}
+  @media(min-width:760px){.fp-picks{grid-template-columns:repeat(3,1fr);}}
+  .fp-pick{display:flex;flex-direction:column;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);padding:14px 16px 16px;}
+  .fp-pick-label{margin:0 0 8px;padding-bottom:8px;border-bottom:2px dashed var(--line);font-size:calc(16px * var(--fs));font-weight:800;line-height:1.5;}
+  .fp-pick-area{margin:0 0 4px;font-size:calc(13.5px * var(--fs));font-weight:800;color:var(--pink);}
+  .fp-pick-area span{color:var(--sky);}
+  .fp-pick-text{margin:0;font-size:calc(14px * var(--fs));line-height:1.8;font-weight:600;flex:1;}
+  .fp-cmp-wrap{overflow-x:auto;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-cmp{width:100%;border-collapse:collapse;font-size:calc(13.5px * var(--fs));}
+  .fp-cmp th,.fp-cmp td{padding:9px 12px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top;line-height:1.65;font-weight:600;}
+  .fp-cmp thead th{background:var(--sun-soft);font-weight:800;border-bottom:2.5px solid var(--ink);}
+  @media(min-width:760px){.fp-cmp thead th{white-space:nowrap;}}
+  .fp-cmp tbody tr:last-child td{border-bottom:none;}
+  .fp-cmp-area{font-weight:800;white-space:nowrap;}
+  .fp-cmp-n{white-space:nowrap;}
+  .fp-cmp-area span{display:block;font-size:calc(11.5px * var(--fs));color:var(--sky);font-weight:800;}
+  .fp-coupon{margin:26px 0 0;padding:16px 16px 14px;background:var(--sun-soft);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-coupon .fp-h{margin:0 0 4px;}
+  .fp-coupon-note{margin:12px 0 0;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.7;}
   .svc-sub{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink-soft);margin:-4px 0 6px;}
   .svc-dl{margin:4px 0 6px;}
   .svc-dl > div{display:flex;gap:10px;padding:7px 0;border-top:2px dashed var(--line);}
@@ -1098,8 +1117,8 @@
   @media(max-width:479px){
     .reco-panel .rp-grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;}
     .reco-panel .rp-grid > *{scroll-snap-align:start;}
-    .reco-panel .rp-card img{aspect-ratio:21/9;}
-    .reco-panel .rp-card .rp-desc{-webkit-line-clamp:3;}
+    .reco-panel .rp-card img{aspect-ratio:3/2;}
+    .reco-panel .rp-card .rp-desc{-webkit-line-clamp:2;}
   }
   /* ===== 1画面の地図検索（2026-11-30） ===== */
   .map-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;font-size:calc(20px * var(--fs));font-weight:800;line-height:1.4;}
@@ -1575,13 +1594,28 @@ a.fp-go{text-decoration:none}
 
 <section class="fp-why"><h3>今の季節に行く理由</h3><p>日本海のズワイガニ（松葉ガニ・越前がに・加能ガニ）は、毎年11月6日に漁が解禁され、オスは3月20日まで獲れます。カニの季節に泊まりたい日本海側の温泉地を4か所選びました。カニ料理のプランは宿ごとに違うので、楽天トラベルの各宿のプランで確かめてください。</p></section>
 
+<h3 class="fp-h">迷ったら、この3つ</h3>
+<div class="fp-picks">
+<article class="fp-pick"><h4 class="fp-pick-label">外湯めぐりと街歩きもしたい</h4><p class="fp-pick-area">城崎温泉<span>（兵庫県）</span></p><p class="fp-pick-text">浴衣で外湯をめぐれる温泉街。松葉ガニの季節の城崎らしい過ごし方</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kinosaki/">城崎温泉のページを見る</a></article>
+<article class="fp-pick"><h4 class="fp-pick-label">越前がにが目当て</h4><p class="fp-pick-area">あわら温泉<span>（福井県）</span></p><p class="fp-pick-text">越前がにで知られる福井の温泉地。夜は湯けむり横丁へ</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/awara/">あわら温泉のページを見る</a></article>
+<article class="fp-pick"><h4 class="fp-pick-label">加能ガニと深夜の一杯</h4><p class="fp-pick-area">山代温泉<span>（石川県）</span></p><p class="fp-pick-text">加能ガニの季節に。温泉通りに深夜まで開くラーメン店がある</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/yamashiro/">山代温泉のページを見る</a></article>
+</div>
+
+<h3 class="fp-h">4か所を比べる</h3>
+<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">城崎温泉<span>兵庫県</span></td><td class="fp-cmp-n">10軒</td><td>城崎温泉 西村屋本館<span class="fp-sub"> ¥43,700〜 ・ ★5.00（口コミ338件）</span></td><td>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></td></tr>
+<tr><td class="fp-cmp-area">あわら温泉<span>福井県</span></td><td class="fp-cmp-n">12軒</td><td>あわら温泉 光風湯圃 べにや<span class="fp-sub"> ¥104,800〜 ・ ★4.84（口コミ260件）</span></td><td>拉麺 みやび（湯けむり横丁）<span class="fp-sub"> 23:30まで（18:15〜・火曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area">山代温泉<span>石川県</span></td><td class="fp-cmp-n">12軒</td><td>山代温泉 たちばな四季亭<span class="fp-sub"> ¥22,325〜 ・ ★4.63（口コミ289件）</span></td><td>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></td></tr>
+<tr><td class="fp-cmp-area">皆生温泉<span>鳥取県</span></td><td class="fp-cmp-n">9軒</td><td>皆生游月<span class="fp-sub"> ¥14,300〜 ・ ★4.72（口コミ1,697件）</span></td><td>ラーメンいちばん<span class="fp-sub"> 18:00〜23:30（昼11:30〜14:30・月曜休）</span></td></tr></tbody></table></div>
+
 <h3 class="fp-h">この特集の温泉地（4か所）</h3>
 <div class="fp-areas">
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/kinosaki-ichinoyu.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">城崎温泉<span>兵庫県</span></h3><p class="fp-area-point">兵庫の松葉ガニの季節に、浴衣で外湯をめぐれる温泉街です。柳並木の大谿川沿いに宿と店が集まります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>城崎温泉 西村屋本館<span class="fp-sub"> ★5.00（口コミ338件）・ ¥43,700〜</span></dd></div><div><dt>夜の一杯</dt><dd>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kinosaki/">城崎温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kinosaki.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">城崎温泉<span>兵庫県</span></h3><p class="fp-area-point">兵庫の松葉ガニの季節に、浴衣で外湯をめぐれる温泉街です。柳並木の大谿川沿いに宿と店が集まります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>城崎温泉 西村屋本館<span class="fp-sub"> ★5.00（口コミ338件）・ ¥43,700〜</span></dd></div><div><dt>夜の一杯</dt><dd>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kinosaki/">城崎温泉のページを見る</a></div></article>
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/196309f0a5c74f03.webp" alt="あわら温泉の足湯「芦湯」と屋台の並ぶ湯けむり横丁、湯けむりの旅館と田園、えちぜん鉄道のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">あわら温泉<span>福井県</span></h3><p class="fp-area-point">越前がにで知られる福井県の温泉地です。湯けむり横丁には夜遅くまで開く店が並びます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>あわら温泉 光風湯圃 べにや<span class="fp-sub"> ★4.84（口コミ260件）・ ¥104,800〜</span></dd></div><div><dt>夜の一杯</dt><dd>拉麺 みやび（湯けむり横丁）<span class="fp-sub"> 23:30まで（18:15〜・火曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿12軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/awara/">あわら温泉のページを見る</a></div></article>
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">山代温泉<span>石川県</span></h3><p class="fp-area-point">石川県の加能ガニの季節に。総湯と古総湯のある温泉通りに、深夜まで開くラーメン店があります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>山代温泉 たちばな四季亭<span class="fp-sub"> ★4.63（口コミ289件）・ ¥22,325〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></dd></div><div><dt>掲載</dt><dd>宿12軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/yamashiro/">山代温泉のページを見る</a></div></article>
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kaike.webp?v=2" alt="日本海に面した皆生温泉の海辺の宿と、遠くの大山のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">皆生温泉<span>鳥取県</span></h3><p class="fp-area-point">鳥取の松葉がにの季節に。日本海の目の前の宿で、海の底から湧く塩の湯に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>皆生游月<span class="fp-sub"> ★4.72（口コミ1,697件）・ ¥14,300〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメンいちばん<span class="fp-sub"> 18:00〜23:30（昼11:30〜14:30・月曜休）</span></dd></div><div><dt>掲載</dt><dd>宿9軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kaike/">皆生温泉のページを見る</a></div></article>
 </div>
+
+<section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3><div class="cpn-grid"><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>最大20</b><small>％OFF</small></span><span class="tkt-body"><h3>毎月5と0のつく日</h3><p>5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>毎月</b><small>開催</small></span><span class="tkt-body"><h3>クーポン祭</h3><p>毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>宿</b><small>限定</small></span><span class="tkt-body"><h3>宿クーポン</h3><p>宿が独自に出している割引クーポン。高額割引や枚数限定のものも。</p><span class="cpn-go">楽天トラベルで見る</span></span></a></div><p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>
 
 <p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>
 

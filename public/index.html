@@ -906,6 +906,25 @@
   .fp-other img{width:96px;height:64px;object-fit:cover;flex:none;border:1.5px solid var(--ink);}
   .fp-other span{font-size:calc(14px * var(--fs));font-weight:800;line-height:1.5;min-width:0;}
   .fp-other small{display:block;font-size:calc(12px * var(--fs));color:var(--pink);font-weight:800;}
+  .fp-picks{display:grid;gap:12px;}
+  @media(min-width:760px){.fp-picks{grid-template-columns:repeat(3,1fr);}}
+  .fp-pick{display:flex;flex-direction:column;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);padding:14px 16px 16px;}
+  .fp-pick-label{margin:0 0 8px;padding-bottom:8px;border-bottom:2px dashed var(--line);font-size:calc(16px * var(--fs));font-weight:800;line-height:1.5;}
+  .fp-pick-area{margin:0 0 4px;font-size:calc(13.5px * var(--fs));font-weight:800;color:var(--pink);}
+  .fp-pick-area span{color:var(--sky);}
+  .fp-pick-text{margin:0;font-size:calc(14px * var(--fs));line-height:1.8;font-weight:600;flex:1;}
+  .fp-cmp-wrap{overflow-x:auto;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-cmp{width:100%;border-collapse:collapse;font-size:calc(13.5px * var(--fs));}
+  .fp-cmp th,.fp-cmp td{padding:9px 12px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top;line-height:1.65;font-weight:600;}
+  .fp-cmp thead th{background:var(--sun-soft);font-weight:800;border-bottom:2.5px solid var(--ink);}
+  @media(min-width:760px){.fp-cmp thead th{white-space:nowrap;}}
+  .fp-cmp tbody tr:last-child td{border-bottom:none;}
+  .fp-cmp-area{font-weight:800;white-space:nowrap;}
+  .fp-cmp-n{white-space:nowrap;}
+  .fp-cmp-area span{display:block;font-size:calc(11.5px * var(--fs));color:var(--sky);font-weight:800;}
+  .fp-coupon{margin:26px 0 0;padding:16px 16px 14px;background:var(--sun-soft);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-coupon .fp-h{margin:0 0 4px;}
+  .fp-coupon-note{margin:12px 0 0;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.7;}
   .svc-sub{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink-soft);margin:-4px 0 6px;}
   .svc-dl{margin:4px 0 6px;}
   .svc-dl > div{display:flex;gap:10px;padding:7px 0;border-top:2px dashed var(--line);}
@@ -14303,7 +14322,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
   });
   /* ===== 特集ページ（冬の特集5つ）=====
      中身は FEATURES。宿（評価がいちばん高い宿）と夜の店の営業時間は、表示するときに AREAS から読む */
-  var FEATURES = [{"id": "yukimi", "img": "/assets/15e896d67ea7657a.webp", "imgAlt": "雪の草津温泉街で湯気が上がる湯畑と、明かりの灯る湯宿街のイラスト", "tag": "冬の特集", "period": "12月〜2月", "title": "雪見の​温泉街へ。​雪の​夜の​湯めぐりと、​湯上がりの​一杯", "lead": "雪景色の​温泉街を​歩いて、​雪見の​湯に​入り、​湯上がりに​温かい​ラーメン。​冬にこそ​行きたい​5つの​温泉地です。", "why": "12月から​2月は、​多くの​温泉地が​雪景色に​なる​季節です。​雪の​温泉街を​歩いて​湯めぐりが​できて、​夜に​歩いて行ける​店が​ある​5か​所を​選びました。​冬は​道が​雪に​なるので、​車で​行くなら​冬用タイヤを、​電車と​バスで​行くなら​時間に​余裕を​持ってください。", "tags": ["雪見の湯", "雪の温泉街", "湯上がりのラーメン"], "areas": [{"id": "ginzan", "point": "大正ロマンの​木造の​宿が、​銀山川を​はさんで​並ぶ温泉街です。​雪の​夜は​ガス灯がともり、​雪景色の​温泉街を​歩けます。", "ramen": "湯けむり食堂 しろがね"}, {"id": "kusatsu", "point": "湯畑の​まわりに​宿と​店が​集まり、​雪の​日でも​歩いて​回れます。​熱乃湯の​湯も​みショーも​見られます。", "ramen": "麺屋 煮川"}, {"id": "nozawa", "point": "大湯や​麻釜など、​温泉街に​外湯が​点在します。​すぐ​上が​野沢温泉スキー場で、​雪の​中の​外湯めぐりが​できます。", "ramen": "ラーメン酒場 でえすけ"}, {"id": "zao", "point": "冬は​蔵王ロープウェイで​樹氷を​見に​行けます。​温泉街には​大露天風呂が​あります。", "ramen": "湯けむり屋台つまみ"}, {"id": "noboribetsu", "point": "雪の​地獄谷と、​湯けむりの​温泉街。​深夜まで​開く​ラーメン店が​温泉街に​4軒あります。", "ramen": "ラーメン居酒屋ち葉"}]}, {"id": "kani", "img": "/assets/kinosaki-ichinoyu.webp", "imgAlt": "雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト", "tag": "冬の特集", "period": "11月6日の解禁〜3月", "title": "冬の​カニと、​日本海の​温泉", "lead": "松葉ガニ、​越前がに、​加能ガニ。​日本海の​カニの​季節に​泊まりたい、​4つの​温泉地です。", "why": "日本海の​ズワイガニ​（松葉ガニ・越前がに​・加能ガニ）は、​毎年​11月6日に​漁が​解禁され、​オスは​3月20日まで​獲れます。​カニの​季節に​泊まりたい​日本海側の​温泉地を​4か​所選びました。​カニ料理の​プランは​宿ごとに​違うので、​楽天トラベルの​各宿の​プランで​確かめてください。", "tags": ["松葉ガニ", "越前がに", "加能ガニ"], "areas": [{"id": "kinosaki", "point": "兵庫の​松葉ガニの​季節に、​浴衣で​外湯を​めぐれる​温泉街です。​柳並木の​大谿川沿いに​宿と​店が​集まります。", "ramen": "あきみかん -淳心寛-"}, {"id": "awara", "point": "越前がにで​知られる​福井県の​温泉地です。​湯けむり横丁には​夜遅くまで​開く​店が​並びます。", "ramen": "拉麺 みやび（湯けむり横丁）"}, {"id": "yamashiro", "point": "石川県の​加能ガニの​季節に。​総湯と​古総湯の​ある​温泉通りに、​深夜まで​開く​ラーメン店が​あります。", "ramen": "ラーメン つなぐ"}, {"id": "kaike", "point": "鳥取の​松葉がにの​季節に。​日本海の​目の前の​宿で、​海の​底から​湧く​塩の​湯に​入れます。", "ramen": "ラーメンいちばん"}]}, {"id": "hatsumode", "img": "/assets/eaee366befa63c16.webp", "imgAlt": "夜の道後温泉本館と路面電車、提灯の商店街のイラスト", "tag": "年末年始の特集", "period": "年末年始", "title": "初詣で​行く、​門前の​温泉", "lead": "神社や​お寺に​歩いて行ける​温泉地に​泊まって、​朝早くか夜に​参拝。​年末年始に​行きたい​5つの​温泉地です。", "why": "神社や​お寺の​近くの​温泉地に​泊まると、​混み合う​昼の​時間を​避けて、​朝早く​や夜に​参拝しやすくなります。​歩いて​参拝に​行ける​温泉地を​中心に​選びました。​年末年始は​宿が​早く​埋まり、​料金も​高めに​なるので、​早めの​予約が​おすすめです。", "tags": ["初詣", "門前の温泉", "朝の参拝"], "areas": [{"id": "dogo", "point": "道後温泉本館の​近くに​伊佐爾波神社が​あり、​石段を​上って​参拝できます。​深夜まで​開く​道後ラーメンの​店も​あります。", "ramen": "いよ狸"}, {"id": "yahiko", "point": "越後​一宮・彌彦神社の​門前の​温泉地です。​宿の​多くから​歩いて​参拝に​行けます。", "ramen": "やまだ"}, {"id": "kotohira", "point": "「こん​ぴらさん」の​門前町です。​785段の​石段を​上って、​金刀比羅宮の​御本宮へ​参拝できます。", "ramen": "まあちゃんラーメン"}, {"id": "narashi", "point": "興福寺、​東大寺、​春日大社へ​歩いて行けます。​朝の​静かな​奈良公園を​歩いて​参拝できます。", "ramen": "麺屋 龍 近鉄奈良店"}, {"id": "toba", "point": "伊勢神宮へ​車で​約20〜30分です。​参拝と、​鳥羽湾を​望む​海の​宿を​組み合わせられます。", "ramen": "一番亭 鳥羽店"}]}, {"id": "shime", "img": "/assets/67fb15e8c5c8efd4.webp", "imgAlt": "山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト", "tag": "冬の特集", "period": "夜が長い冬に", "title": "深夜まで​開く、​〆ラーメンの​街", "lead": "湯上がりに、​もう​一杯。​明け方や​深夜まで​開く​ラーメン店へ、​宿から​歩いて行ける​5つの​街と​温泉地です。", "why": "冬は​日が​短く、​夜が​長い​季節です。​湯上がりや​飲んだ​あとに​温まる​締めの​一杯を、​深夜まで​開く​店で​食べられる​場所を​選びました。​どの​店も​宿から​歩いて行けます。​営業時間は​変わる​ことがあるので、​出かける​前に​確かめてください。", "tags": ["深夜営業", "〆のラーメン", "宿から徒歩"], "areas": [{"id": "hakata", "point": "中洲の​屋台と、​明け方まで​開く​豚骨ラーメン。​天然温泉の​大浴場が​ある​ホテルから​歩いて行けます。", "ramen": "博多一双 中洲店"}, {"id": "namba", "point": "道頓堀には​24時間開く​ラーメン店が​あります。​街なかで​天然温泉に​入れる​ホテルから​歩いて行けます。", "ramen": "金龍ラーメン 御堂筋店"}, {"id": "beppu", "point": "駅前の​共同浴場に​入った​あと、​夜だけ​開く​ラーメン店へ。​深夜3時まで​開く​店が​あります。", "ramen": "昭和ラーメン風"}, {"id": "kochishi", "point": "ひろめ市場で​飲んだ​あとは、​須崎名物の​鍋焼きラーメンで​締め。​夜が​遅い​高知らしい​店が​並びます。", "ramen": "谷口食堂"}, {"id": "yamashiro", "point": "総湯の​ある​温泉通りに、​深夜2時まで​開く​ラーメン店が​あります​（金・土・祝前日は​3時まで）。", "ramen": "ラーメン つなぐ"}]}, {"id": "danki", "img": "/assets/5067873779e09942.webp", "imgAlt": "指宿温泉の砂むし風呂と海辺の温泉街のイラスト", "tag": "冬の特集", "period": "12月〜2月", "title": "冬でも​暖かい、​南の​温泉へ", "lead": "雪の​心配が​少ない、​暖かい​海辺の​温泉地。​冬の​寒さから​少し​離れて​過ごせる​4か​所です。", "why": "九州の​南、​紀伊半島の​南、​沖縄、​伊豆の​熱海は、​冬の​気温が​本州の​多くの​地域より​高めです。​雪道の​心配が​少なく、​冬でも​海辺を​歩ける​温泉地を​選びました。", "tags": ["暖かい冬", "海辺の温泉", "雪の心配が少ない"], "areas": [{"id": "ibusuki", "point": "砂むし会館​「砂楽」で、​温泉の​熱で​温まった​砂に​埋まる​砂むし風呂に​入れます。", "ramen": "麺屋二郎 指宿駅前店"}, {"id": "shirahama", "point": "白い​砂の​白良浜と、​海辺の​露天風呂​「崎の​湯」。​冬でも​海を​眺めながら湯に​入れます。", "ramen": "SHIRAHAMA KEY NOODLE だきしめ鯛"}, {"id": "naha", "point": "国際通りの​まわりに​宿が​集まり、​24時間開く​ラーメン店まで​歩いて行けます。", "ramen": "一蘭 那覇国際通り店"}, {"id": "atami", "point": "1月からは​熱海梅園の​梅が​咲き始めます。​駅前の​商店街から​海辺まで​歩いて​回れます。", "ramen": "ラーメン餃子 一番軒"}]}];
+  var FEATURES = [{"id": "yukimi", "img": "/assets/15e896d67ea7657a.webp", "imgAlt": "雪の草津温泉街で湯気が上がる湯畑と、明かりの灯る湯宿街のイラスト", "tag": "冬の特集", "period": "12月〜2月", "title": "雪見の​温泉街へ。​雪の​夜の​湯めぐりと、​湯上がりの​一杯", "lead": "雪景色の​温泉街を​歩いて、​雪見の​湯に​入り、​湯上がりに​温かい​ラーメン。​冬にこそ​行きたい​5つの​温泉地です。", "why": "12月から​2月は、​多くの​温泉地が​雪景色に​なる​季節です。​雪の​温泉街を​歩いて​湯めぐりが​できて、​夜に​歩いて行ける​店が​ある​5か​所を​選びました。​冬は​道が​雪に​なるので、​車で​行くなら​冬用タイヤを、​電車と​バスで​行くなら​時間に​余裕を​持ってください。", "tags": ["雪見の湯", "雪の温泉街", "湯上がりのラーメン"], "areas": [{"id": "ginzan", "point": "大正ロマンの​木造の​宿が、​銀山川を​はさんで​並ぶ温泉街です。​雪の​夜は​ガス灯がともり、​雪景色の​温泉街を​歩けます。", "ramen": "湯けむり食堂 しろがね"}, {"id": "kusatsu", "point": "湯畑の​まわりに​宿と​店が​集まり、​雪の​日でも​歩いて​回れます。​熱乃湯の​湯も​みショーも​見られます。", "ramen": "麺屋 煮川"}, {"id": "nozawa", "point": "大湯や​麻釜など、​温泉街に​外湯が​点在します。​すぐ​上が​野沢温泉スキー場で、​雪の​中の​外湯めぐりが​できます。", "ramen": "ラーメン酒場 でえすけ"}, {"id": "zao", "point": "冬は​蔵王ロープウェイで​樹氷を​見に​行けます。​温泉街には​大露天風呂が​あります。", "ramen": "湯けむり屋台つまみ"}, {"id": "noboribetsu", "point": "雪の​地獄谷と、​湯けむりの​温泉街。​深夜まで​開く​ラーメン店が​温泉街に​4軒あります。", "ramen": "ラーメン居酒屋ち葉"}], "picks": [{"label": "雪の温泉街を歩きたい", "area": "ginzan", "text": "大正ロマンの木造宿が並ぶ温泉街。雪の夜はガス灯がともり、景色そのものが目当てになる"}, {"label": "スキーも楽しみたい", "area": "nozawa", "text": "温泉街のすぐ上が野沢温泉スキー場。外湯めぐりとスキーを同じ日に楽しめる"}, {"label": "行きやすくて外したくない", "area": "kusatsu", "text": "湯畑のまわりに宿と店が集まるので、雪の日でも歩いて回れる"}]}, {"id": "kani", "img": "/assets/kinosaki-ichinoyu.webp", "imgAlt": "雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト", "tag": "冬の特集", "period": "11月6日の解禁〜3月", "title": "冬の​カニと、​日本海の​温泉", "lead": "松葉ガニ、​越前がに、​加能ガニ。​日本海の​カニの​季節に​泊まりたい、​4つの​温泉地です。", "why": "日本海の​ズワイガニ​（松葉ガニ・越前がに​・加能ガニ）は、​毎年​11月6日に​漁が​解禁され、​オスは​3月20日まで​獲れます。​カニの​季節に​泊まりたい​日本海側の​温泉地を​4か​所選びました。​カニ料理の​プランは​宿ごとに​違うので、​楽天トラベルの​各宿の​プランで​確かめてください。", "tags": ["松葉ガニ", "越前がに", "加能ガニ"], "areas": [{"id": "kinosaki", "point": "兵庫の​松葉ガニの​季節に、​浴衣で​外湯を​めぐれる​温泉街です。​柳並木の​大谿川沿いに​宿と​店が​集まります。", "ramen": "あきみかん -淳心寛-"}, {"id": "awara", "point": "越前がにで​知られる​福井県の​温泉地です。​湯けむり横丁には​夜遅くまで​開く​店が​並びます。", "ramen": "拉麺 みやび（湯けむり横丁）"}, {"id": "yamashiro", "point": "石川県の​加能ガニの​季節に。​総湯と​古総湯の​ある​温泉通りに、​深夜まで​開く​ラーメン店が​あります。", "ramen": "ラーメン つなぐ"}, {"id": "kaike", "point": "鳥取の​松葉がにの​季節に。​日本海の​目の前の​宿で、​海の​底から​湧く​塩の​湯に​入れます。", "ramen": "ラーメンいちばん"}], "picks": [{"label": "外湯めぐりと街歩きもしたい", "area": "kinosaki", "text": "浴衣で外湯をめぐれる温泉街。松葉ガニの季節の城崎らしい過ごし方"}, {"label": "越前がにが目当て", "area": "awara", "text": "越前がにで知られる福井の温泉地。夜は湯けむり横丁へ"}, {"label": "加能ガニと深夜の一杯", "area": "yamashiro", "text": "加能ガニの季節に。温泉通りに深夜まで開くラーメン店がある"}]}, {"id": "hatsumode", "img": "/assets/eaee366befa63c16.webp", "imgAlt": "夜の道後温泉本館と路面電車、提灯の商店街のイラスト", "tag": "年末年始の特集", "period": "年末年始", "title": "初詣で​行く、​門前の​温泉", "lead": "神社や​お寺に​歩いて行ける​温泉地に​泊まって、​朝早くか夜に​参拝。​年末年始に​行きたい​5つの​温泉地です。", "why": "神社や​お寺の​近くの​温泉地に​泊まると、​混み合う​昼の​時間を​避けて、​朝早く​や夜に​参拝しやすくなります。​歩いて​参拝に​行ける​温泉地を​中心に​選びました。​年末年始は​宿が​早く​埋まり、​料金も​高めに​なるので、​早めの​予約が​おすすめです。", "tags": ["初詣", "門前の温泉", "朝の参拝"], "areas": [{"id": "dogo", "point": "道後温泉本館の​近くに​伊佐爾波神社が​あり、​石段を​上って​参拝できます。​深夜まで​開く​道後ラーメンの​店も​あります。", "ramen": "いよ狸"}, {"id": "yahiko", "point": "越後​一宮・彌彦神社の​門前の​温泉地です。​宿の​多くから​歩いて​参拝に​行けます。", "ramen": "やまだ"}, {"id": "kotohira", "point": "「こん​ぴらさん」の​門前町です。​785段の​石段を​上って、​金刀比羅宮の​御本宮へ​参拝できます。", "ramen": "まあちゃんラーメン"}, {"id": "narashi", "point": "興福寺、​東大寺、​春日大社へ​歩いて行けます。​朝の​静かな​奈良公園を​歩いて​参拝できます。", "ramen": "麺屋 龍 近鉄奈良店"}, {"id": "toba", "point": "伊勢神宮へ​車で​約20〜30分です。​参拝と、​鳥羽湾を​望む​海の​宿を​組み合わせられます。", "ramen": "一番亭 鳥羽店"}], "picks": [{"label": "神社の門前そのものに泊まりたい", "area": "yahiko", "text": "越後一宮・彌彦神社の門前の温泉地。宿の多くから歩いて参拝できる"}, {"label": "石段を上って参拝したい", "area": "kotohira", "text": "こんぴらさんの門前町。785段の石段の先に御本宮がある"}, {"label": "参拝と海の宿を組み合わせたい", "area": "toba", "text": "伊勢神宮へ車で約20〜30分。鳥羽湾を望む海の宿と組み合わせられる"}]}, {"id": "shime", "img": "/assets/67fb15e8c5c8efd4.webp", "imgAlt": "山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト", "tag": "冬の特集", "period": "夜が長い冬に", "title": "深夜まで​開く、​〆ラーメンの​街", "lead": "湯上がりに、​もう​一杯。​明け方や​深夜まで​開く​ラーメン店へ、​宿から​歩いて行ける​5つの​街と​温泉地です。", "why": "冬は​日が​短く、​夜が​長い​季節です。​湯上がりや​飲んだ​あとに​温まる​締めの​一杯を、​深夜まで​開く​店で​食べられる​場所を​選びました。​どの​店も​宿から​歩いて行けます。​営業時間は​変わる​ことがあるので、​出かける​前に​確かめてください。", "tags": ["深夜営業", "〆のラーメン", "宿から徒歩"], "areas": [{"id": "hakata", "point": "中洲の​屋台と、​明け方まで​開く​豚骨ラーメン。​天然温泉の​大浴場が​ある​ホテルから​歩いて行けます。", "ramen": "博多一双 中洲店"}, {"id": "namba", "point": "道頓堀には​24時間開く​ラーメン店が​あります。​街なかで​天然温泉に​入れる​ホテルから​歩いて行けます。", "ramen": "金龍ラーメン 御堂筋店"}, {"id": "beppu", "point": "駅前の​共同浴場に​入った​あと、​夜だけ​開く​ラーメン店へ。​深夜3時まで​開く​店が​あります。", "ramen": "昭和ラーメン風"}, {"id": "kochishi", "point": "ひろめ市場で​飲んだ​あとは、​須崎名物の​鍋焼きラーメンで​締め。​夜が​遅い​高知らしい​店が​並びます。", "ramen": "谷口食堂"}, {"id": "yamashiro", "point": "総湯の​ある​温泉通りに、​深夜2時まで​開く​ラーメン店が​あります​（金・土・祝前日は​3時まで）。", "ramen": "ラーメン つなぐ"}], "picks": [{"label": "屋台と豚骨ラーメン", "area": "hakata", "text": "中洲の屋台と明け方まで開く豚骨ラーメン。天然温泉の大浴場があるホテルから歩ける"}, {"label": "何時でも店が開いててほしい", "area": "namba", "text": "道頓堀には24時間開くラーメン店がある"}, {"label": "温泉街で深夜の一杯", "area": "yamashiro", "text": "総湯のある温泉通りに、深夜2時まで（金・土・祝前日は3時まで）開く店がある"}]}, {"id": "danki", "img": "/assets/5067873779e09942.webp", "imgAlt": "指宿温泉の砂むし風呂と海辺の温泉街のイラスト", "tag": "冬の特集", "period": "12月〜2月", "title": "冬でも​暖かい、​南の​温泉へ", "lead": "雪の​心配が​少ない、​暖かい​海辺の​温泉地。​冬の​寒さから​少し​離れて​過ごせる​4か​所です。", "why": "九州の​南、​紀伊半島の​南、​沖縄、​伊豆の​熱海は、​冬の​気温が​本州の​多くの​地域より​高めです。​雪道の​心配が​少なく、​冬でも​海辺を​歩ける​温泉地を​選びました。", "tags": ["暖かい冬", "海辺の温泉", "雪の心配が少ない"], "areas": [{"id": "ibusuki", "point": "砂むし会館​「砂楽」で、​温泉の​熱で​温まった​砂に​埋まる​砂むし風呂に​入れます。", "ramen": "麺屋二郎 指宿駅前店"}, {"id": "shirahama", "point": "白い​砂の​白良浜と、​海辺の​露天風呂​「崎の​湯」。​冬でも​海を​眺めながら湯に​入れます。", "ramen": "SHIRAHAMA KEY NOODLE だきしめ鯛"}, {"id": "naha", "point": "国際通りの​まわりに​宿が​集まり、​24時間開く​ラーメン店まで​歩いて行けます。", "ramen": "一蘭 那覇国際通り店"}, {"id": "atami", "point": "1月からは​熱海梅園の​梅が​咲き始めます。​駅前の​商店街から​海辺まで​歩いて​回れます。", "ramen": "ラーメン餃子 一番軒"}], "picks": [{"label": "砂むしを体験したい", "area": "ibusuki", "text": "温泉の熱で温まった砂に埋まる砂むし風呂が名物"}, {"label": "海を見ながら湯に入りたい", "area": "shirahama", "text": "白い砂の白良浜と、海辺の露天風呂『崎の湯』"}, {"label": "街ごと楽しみたい", "area": "naha", "text": "国際通りのまわりに宿が集まり、24時間開くラーメン店まで歩ける"}]}];
   var fpEl = document.getElementById("featurePage"), fpBody = document.getElementById("fpBody"), fpLastFocus = null;
   function fpTopInn(a){
     return a.inns.slice().sort(function(x, y){ return (parseFloat(y.rating) || 0) - (parseFloat(x.rating) || 0); })[0];
@@ -14325,6 +14344,46 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       + '<button type="button" class="btn btn-pink fp-go" data-fp-area="'+a.id+'">'+esc(a.name)+'のガイドを開く</button>'
       + '</div></article>';
   }
+  function fpPickCard(p){
+    var a = AREAS.filter(function(x){ return x.id === p.area; })[0];
+    if(!a) return "";
+    return '<article class="fp-pick">'
+      + '<h4 class="fp-pick-label">'+esc(p.label)+'</h4>'
+      + '<p class="fp-pick-area">'+esc(a.name)+'<span>（'+esc(a.pref)+'）</span></p>'
+      + '<p class="fp-pick-text">'+esc(p.text)+'</p>'
+      + '<button type="button" class="btn btn-pink fp-go" data-fp-area="'+a.id+'">'+esc(a.name)+'のガイドを開く</button>'
+      + '</article>';
+  }
+  function fpCompare(f){
+    var rows = f.areas.map(function(fa){
+      var a = AREAS.filter(function(x){ return x.id === fa.id; })[0];
+      if(!a) return "";
+      var inn = fpTopInn(a);
+      var rm = a.ramens.filter(function(r){ return r.name === fa.ramen; })[0] || a.ramens[0];
+      return '<tr>'
+        + '<td class="fp-cmp-area">'+esc(a.name)+'<span>'+esc(a.pref)+'</span></td>'
+        + '<td class="fp-cmp-n">'+a.innCount+'軒</td>'
+        + '<td>'+(inn ? esc(inn.name)+'<span class="fp-sub"> '+esc(inn.price)+'〜 ・ ★'+esc(inn.rating)+'（口コミ'+esc(inn.reviews)+'件）</span>' : '')+'</td>'
+        + '<td>'+(rm ? esc(rm.name)+'<span class="fp-sub"> '+esc(rm.late)+'</span>' : '')+'</td>'
+        + '</tr>';
+    }).join("");
+    return '<h3 class="fp-h">'+f.areas.length+'か所を比べる</h3>'
+      + '<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  var FP_COUPONS = [
+    {url: "https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F", tagB: "最大20", tagS: "％OFF", name: "毎月5と0のつく日", text: "5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。"},
+    {url: "https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F", tagB: "毎月", tagS: "開催", name: "クーポン祭", text: "毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。"},
+    {url: "https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F", tagB: "宿", tagS: "限定", name: "宿クーポン", text: "宿が独自に出している割引クーポン。高額割引や枚数限定のものも。"}
+  ];
+  function fpCouponBand(){
+    return '<section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3>'
+      + '<div class="cpn-grid">'
+      + FP_COUPONS.map(function(c){
+          return '<a class="cpn-card tkt-card" href="'+c.url+'" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>'+c.tagB+'</b><small>'+c.tagS+'</small></span><span class="tkt-body"><h3>'+c.name+'</h3><p>'+c.text+'</p><span class="cpn-go">楽天トラベルで見る</span></span></a>';
+        }).join("")
+      + '</div>'
+      + '<p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>';
+  }
   function renderFeature(f){
     var others = FEATURES.filter(function(x){ return x.id !== f.id; });
     fpBody.innerHTML = '<header class="fp-hero">'
@@ -14334,8 +14393,11 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
       + '<div class="car-tags">'+f.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+'</div></div>'
       + '</header>'
       + '<section class="fp-why"><h3>今の季節に行く理由</h3><p>'+esc(f.why)+'</p></section>'
+      + (f.picks && f.picks.length ? '<h3 class="fp-h">迷ったら、この3つ</h3><div class="fp-picks">'+f.picks.map(fpPickCard).join("")+'</div>' : '')
+      + fpCompare(f)
       + '<h3 class="fp-h">この特集の温泉地（'+f.areas.length+'か所）</h3>'
       + '<div class="fp-areas">'+f.areas.map(function(fa, i){ return fpAreaCard(fa, i + 1); }).join("")+'</div>'
+      + fpCouponBand()
       + '<p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>'
       + shareBar("この特集をシェア", SITE_URL + "s/tokushu-" + f.id + "/", f.title + "｜今夜の宿と一杯")
       + '<h3 class="fp-h">ほかの特集</h3>'

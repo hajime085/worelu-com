@@ -892,6 +892,25 @@
   .fp-other img{width:96px;height:64px;object-fit:cover;flex:none;border:1.5px solid var(--ink);}
   .fp-other span{font-size:calc(14px * var(--fs));font-weight:800;line-height:1.5;min-width:0;}
   .fp-other small{display:block;font-size:calc(12px * var(--fs));color:var(--pink);font-weight:800;}
+  .fp-picks{display:grid;gap:12px;}
+  @media(min-width:760px){.fp-picks{grid-template-columns:repeat(3,1fr);}}
+  .fp-pick{display:flex;flex-direction:column;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);padding:14px 16px 16px;}
+  .fp-pick-label{margin:0 0 8px;padding-bottom:8px;border-bottom:2px dashed var(--line);font-size:calc(16px * var(--fs));font-weight:800;line-height:1.5;}
+  .fp-pick-area{margin:0 0 4px;font-size:calc(13.5px * var(--fs));font-weight:800;color:var(--pink);}
+  .fp-pick-area span{color:var(--sky);}
+  .fp-pick-text{margin:0;font-size:calc(14px * var(--fs));line-height:1.8;font-weight:600;flex:1;}
+  .fp-cmp-wrap{overflow-x:auto;background:var(--surface);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-cmp{width:100%;border-collapse:collapse;font-size:calc(13.5px * var(--fs));}
+  .fp-cmp th,.fp-cmp td{padding:9px 12px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top;line-height:1.65;font-weight:600;}
+  .fp-cmp thead th{background:var(--sun-soft);font-weight:800;border-bottom:2.5px solid var(--ink);}
+  @media(min-width:760px){.fp-cmp thead th{white-space:nowrap;}}
+  .fp-cmp tbody tr:last-child td{border-bottom:none;}
+  .fp-cmp-area{font-weight:800;white-space:nowrap;}
+  .fp-cmp-n{white-space:nowrap;}
+  .fp-cmp-area span{display:block;font-size:calc(11.5px * var(--fs));color:var(--sky);font-weight:800;}
+  .fp-coupon{margin:26px 0 0;padding:16px 16px 14px;background:var(--sun-soft);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--line);}
+  .fp-coupon .fp-h{margin:0 0 4px;}
+  .fp-coupon-note{margin:12px 0 0;font-size:calc(12.5px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.7;}
   .svc-sub{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink-soft);margin:-4px 0 6px;}
   .svc-dl{margin:4px 0 6px;}
   .svc-dl > div{display:flex;gap:10px;padding:7px 0;border-top:2px dashed var(--line);}
@@ -1098,8 +1117,8 @@
   @media(max-width:479px){
     .reco-panel .rp-grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;}
     .reco-panel .rp-grid > *{scroll-snap-align:start;}
-    .reco-panel .rp-card img{aspect-ratio:21/9;}
-    .reco-panel .rp-card .rp-desc{-webkit-line-clamp:3;}
+    .reco-panel .rp-card img{aspect-ratio:3/2;}
+    .reco-panel .rp-card .rp-desc{-webkit-line-clamp:2;}
   }
   /* ===== 1画面の地図検索（2026-11-30） ===== */
   .map-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;font-size:calc(20px * var(--fs));font-weight:800;line-height:1.4;}
@@ -1575,6 +1594,19 @@ a.fp-go{text-decoration:none}
 
 <section class="fp-why"><h3>今の季節に行く理由</h3><p>九州の南、紀伊半島の南、沖縄、伊豆の熱海は、冬の気温が本州の多くの地域より高めです。雪道の心配が少なく、冬でも海辺を歩ける温泉地を選びました。</p></section>
 
+<h3 class="fp-h">迷ったら、この3つ</h3>
+<div class="fp-picks">
+<article class="fp-pick"><h4 class="fp-pick-label">砂むしを体験したい</h4><p class="fp-pick-area">指宿温泉<span>（鹿児島県）</span></p><p class="fp-pick-text">温泉の熱で温まった砂に埋まる砂むし風呂が名物</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ibusuki/">指宿温泉のページを見る</a></article>
+<article class="fp-pick"><h4 class="fp-pick-label">海を見ながら湯に入りたい</h4><p class="fp-pick-area">白浜温泉<span>（和歌山県）</span></p><p class="fp-pick-text">白い砂の白良浜と、海辺の露天風呂『崎の湯』</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/shirahama/">白浜温泉のページを見る</a></article>
+<article class="fp-pick"><h4 class="fp-pick-label">街ごと楽しみたい</h4><p class="fp-pick-area">那覇・国際通り<span>（沖縄県）</span></p><p class="fp-pick-text">国際通りのまわりに宿が集まり、24時間開くラーメン店まで歩ける</p><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/naha/">那覇・国際通りのページを見る</a></article>
+</div>
+
+<h3 class="fp-h">4か所を比べる</h3>
+<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">指宿温泉<span>鹿児島県</span></td><td class="fp-cmp-n">10軒</td><td>指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵<span class="fp-sub"> ¥19,250〜 ・ ★4.67（口コミ267件）</span></td><td>麺屋二郎 指宿駅前店<span class="fp-sub"> 翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area">白浜温泉<span>和歌山県</span></td><td class="fp-cmp-n">11軒</td><td>白浜温泉 湯処むろべ<span class="fp-sub"> ¥10,890〜 ・ ★4.63（口コミ631件）</span></td><td>SHIRAHAMA KEY NOODLE だきしめ鯛<span class="fp-sub"> 21:30まで（火曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area">那覇・国際通り<span>沖縄県</span></td><td class="fp-cmp-n">10軒</td><td>ホテルコレクティブ<span class="fp-sub"> ¥12,300〜 ・ ★4.63（口コミ212件）</span></td><td>一蘭 那覇国際通り店<span class="fp-sub"> 24時間営業</span></td></tr>
+<tr><td class="fp-cmp-area">熱海温泉<span>静岡県</span></td><td class="fp-cmp-n">10軒</td><td>熱海温泉 古屋旅館<span class="fp-sub"> ¥53,020〜 ・ ★4.82（口コミ578件）</span></td><td>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></td></tr></tbody></table></div>
+
 <h3 class="fp-h">この特集の温泉地（4か所）</h3>
 <div class="fp-areas">
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="錦江湾の砂浜でパラソルの下で砂むし温泉を楽しむ浴衣姿の人たちと、ヤシの木、湯けむりの温泉旅館、開聞岳のイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">指宿温泉<span>鹿児島県</span></h3><p class="fp-area-point">砂むし会館「砂楽」で、温泉の熱で温まった砂に埋まる砂むし風呂に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵<span class="fp-sub"> ★4.67（口コミ267件）・ ¥19,250〜</span></dd></div><div><dt>夜の一杯</dt><dd>麺屋二郎 指宿駅前店<span class="fp-sub"> 翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ibusuki/">指宿温泉のページを見る</a></div></article>
@@ -1582,6 +1614,8 @@ a.fp-go{text-decoration:none}
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/35ddc6756eb4ee61.webp" alt="那覇の国際通りの街並み、ゆいレールとヤシの木、市場のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">那覇・国際通り<span>沖縄県</span></h3><p class="fp-area-point">国際通りのまわりに宿が集まり、24時間開くラーメン店まで歩いて行けます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>ホテルコレクティブ<span class="fp-sub"> ★4.63（口コミ212件）・ ¥12,300〜</span></dd></div><div><dt>夜の一杯</dt><dd>一蘭 那覇国際通り店<span class="fp-sub"> 24時間営業</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/naha/">那覇・国際通りのページを見る</a></div></article>
 <article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/ad4c2e105c0897bb.webp" alt="熱海温泉のサンビーチと相模湾、丘の上の熱海城、湯けむりの温泉街とのれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">熱海温泉<span>静岡県</span></h3><p class="fp-area-point">1月からは熱海梅園の梅が咲き始めます。駅前の商店街から海辺まで歩いて回れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>熱海温泉 古屋旅館<span class="fp-sub"> ★4.82（口コミ578件）・ ¥53,020〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/atami/">熱海温泉のページを見る</a></div></article>
 </div>
+
+<section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3><div class="cpn-grid"><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>最大20</b><small>％OFF</small></span><span class="tkt-body"><h3>毎月5と0のつく日</h3><p>5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>毎月</b><small>開催</small></span><span class="tkt-body"><h3>クーポン祭</h3><p>毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>宿</b><small>限定</small></span><span class="tkt-body"><h3>宿クーポン</h3><p>宿が独自に出している割引クーポン。高額割引や枚数限定のものも。</p><span class="cpn-go">楽天トラベルで見る</span></span></a></div><p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>
 
 <p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>
 
@@ -1594,7 +1628,7 @@ a.fp-go{text-decoration:none}
 </div></div>
 
 <h3 class="fp-h">ほかの特集</h3>
-<div class="fp-others"><a class="fp-other" href="https://worelu.com/feature/yukimi/"><img src="https://worelu.com/assets/15e896d67ea7657a.webp" alt="" loading="lazy"><span><small>12月〜2月</small>雪見の温泉街へ。雪の夜の湯めぐりと、湯上がりの一杯</span></a><a class="fp-other" href="https://worelu.com/feature/kani/"><img src="https://worelu.com/assets/423e2357a789cafe.webp" alt="" loading="lazy"><span><small>11月6日の解禁〜3月</small>冬のカニと、日本海の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/hatsumode/"><img src="https://worelu.com/assets/eaee366befa63c16.webp" alt="" loading="lazy"><span><small>年末年始</small>初詣で行く、門前の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/shime/"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="" loading="lazy"><span><small>夜が長い冬に</small>深夜まで開く、〆ラーメンの街</span></a></div>
+<div class="fp-others"><a class="fp-other" href="https://worelu.com/feature/yukimi/"><img src="https://worelu.com/assets/15e896d67ea7657a.webp" alt="" loading="lazy"><span><small>12月〜2月</small>雪見の温泉街へ。雪の夜の湯めぐりと、湯上がりの一杯</span></a><a class="fp-other" href="https://worelu.com/feature/kani/"><img src="https://worelu.com/assets/kinosaki-ichinoyu.webp" alt="" loading="lazy"><span><small>11月6日の解禁〜3月</small>冬のカニと、日本海の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/hatsumode/"><img src="https://worelu.com/assets/eaee366befa63c16.webp" alt="" loading="lazy"><span><small>年末年始</small>初詣で行く、門前の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/shime/"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="" loading="lazy"><span><small>夜が長い冬に</small>深夜まで開く、〆ラーメンの街</span></a></div>
 </main>
 
 <footer class="area-foot">
