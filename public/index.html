@@ -197,7 +197,7 @@
   /* ---------- 写真ヒーロー（2026-12-09） ---------- */
   .hero-photo{position:relative;display:flex;flex-direction:column;min-height:92vh;min-height:92svh;margin-top:calc(-1 * var(--navh,68px));background:#0e1626;overflow:hidden;}
   .hero-bgs{position:absolute;inset:0;z-index:0;}
-  .hero-bg{position:absolute;inset:0;background-position:center 32%;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 2.6s ease;filter:brightness(1.05);}
+  .hero-bg{position:absolute;inset:0;background-position:center 32%;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.8s ease;filter:brightness(1.05);}
   .hero-bg.on{opacity:1;}
   .hero-photo::before{content:"";position:absolute;left:-25%;top:46%;width:150%;height:54%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 36% 42% at 38% 55%,rgba(255,255,255,.13),rgba(255,255,255,0) 70%),radial-gradient(ellipse 30% 38% at 72% 45%,rgba(255,255,255,.11),rgba(255,255,255,0) 70%);filter:blur(22px);animation:heroMist2 38s ease-in-out infinite alternate;}
   .hero-mist{position:absolute;left:-20%;top:32%;width:140%;height:68%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 42% 34% at 24% 62%,rgba(255,255,255,.20),rgba(255,255,255,0) 70%),radial-gradient(ellipse 38% 30% at 58% 38%,rgba(255,255,255,.15),rgba(255,255,255,0) 70%),radial-gradient(ellipse 34% 28% at 82% 66%,rgba(255,255,255,.17),rgba(255,255,255,0) 70%);filter:blur(16px);animation:heroMist 26s ease-in-out infinite alternate;}
@@ -14251,7 +14251,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
         bgs[cur].classList.remove("on");
         cur = (cur + 1) % bgs.length;
         bgs[cur].classList.add("on");
-      }, 9000);
+      }, 5000);
     }
   })();
 
