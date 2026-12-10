@@ -405,6 +405,24 @@
   /* season / purpose tags on the recommended shortcut cards */
   .rp-card .tagrow{margin-top:7px;}
   .rp-card .tag{font-size:calc(12px * var(--fs));padding:3px 8px;}
+  /* ---------- hiyoko today (daily posts from Threads) ---------- */
+  .ht-panel{background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:18px;}
+  .ht-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .ht-title{font-size:calc(17px * var(--fs));font-weight:800;margin:0;line-height:1.4;}
+  .ht-date{font-size:calc(12px * var(--fs));font-weight:800;color:#fff;background:var(--pink);padding:3px 9px;border:1.5px solid var(--ink);white-space:nowrap;}
+  .ht-sub{font-size:calc(14px * var(--fs));font-weight:500;color:var(--ink-soft);margin:5px 0 12px;}
+  .ht-list{display:flex;flex-direction:column;gap:10px;}
+  .ht-item{border:1.5px solid var(--ink-soft);padding:10px 12px;background:var(--surface);}
+  .ht-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .ht-time{font-size:calc(12px * var(--fs));font-weight:800;color:var(--mint);white-space:nowrap;}
+  .ht-name{font-size:calc(15px * var(--fs));font-weight:800;line-height:1.45;}
+  .ht-lead{font-size:calc(13.5px * var(--fs));font-weight:500;color:var(--ink-soft);margin:4px 0 8px;line-height:1.6;}
+  .ht-links{display:flex;gap:14px;flex-wrap:wrap;}
+  .ht-links a{font-size:calc(13px * var(--fs));font-weight:800;text-decoration:none;}
+  .ht-go{color:var(--pink);}
+  .ht-th{color:var(--ink-soft);}
+  @media(min-width:760px){.ht-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;}}
+
   .map-side-sub{font-size:calc(14px * var(--fs));font-weight:800;margin:18px 0 8px;}
   .map-shortcuts{display:flex;flex-wrap:wrap;gap:8px;}
   .map-shortcuts .btn{font-size:calc(14px * var(--fs));padding:9px 14px;min-height:44px;}
@@ -1840,7 +1858,51 @@ html[data-theme="dark"] .area-map .lbl{fill:#F6EAE3;stroke:#2A212A}
     <p class="hero-night"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>21時を<wbr>過ぎました。<wbr>ちょうちんに<wbr>灯りが<wbr>ともっています。<wbr><a href="#chikai" id="heroNightGo">今夜まだ<wbr>開いている<wbr>近い<wbr>一杯を<wbr>見る</a></span></p>
   </section>
 
-  <!-- RECOMMENDED AREAS: the season's 5 picks, moved under the hero (2026-12-02) -->
+<!--HIYOKO_TODAY_START-->
+  <section class="wrap" aria-label="今日のひよこの投稿">
+    <div class="ht-panel">
+      <div class="ht-head">
+        <h2 class="ht-title">今日のひよこ</h2>
+        <span class="ht-date">12月10日（木）の投稿</span>
+      </div>
+      <p class="ht-sub">案内役のひよこが、Threadsで今日紹介した温泉地だよ。毎朝まとめて更新してるよ</p>
+      <div class="ht-list">
+      <div class="ht-item">
+        <div class="ht-top"><span class="ht-time">07:37</span><span class="ht-name">【熱海温泉】花火と海のそばで泊まりたい、評価の高い宿5選</span></div>
+        <p class="ht-lead">クリスマスの夜に、温泉のあと花火が見られるって知ってた？</p>
+        <div class="ht-links"><a class="ht-go" href="/onsen/atami/">熱海温泉の宿を見る →</a><a class="ht-th" href="https://www.threads.com/@hiyoko_web/post/Dgvq41VmcLQ" target="_blank" rel="noopener">Threadsの投稿を見る</a></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-top"><span class="ht-time">09:37</span><span class="ht-name">【登別温泉】地獄谷と雪見風呂で泊まりたい、評価の高い宿5選</span></div>
+        <p class="ht-lead">1つの温泉街で、9種類もの泉質に入れる場所があるの知ってた？</p>
+        <div class="ht-links"><a class="ht-go" href="/onsen/noboribetsu/">登別温泉の宿を見る →</a><a class="ht-th" href="https://www.threads.com/@hiyoko_web/post/Dgv4uF8jRSY" target="_blank" rel="noopener">Threadsの投稿を見る</a></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-top"><span class="ht-time">12:37</span><span class="ht-name">【四万温泉】四万ブルーの渓谷で泊まりたい宿5選</span></div>
+        <p class="ht-lead">300年以上前の温泉宿の建物に、今も泊まれる場所があるよ</p>
+        <div class="ht-links"><a class="ht-go" href="/onsen/shima/">四万温泉の宿を見る →</a><a class="ht-th" href="https://www.threads.com/@hiyoko_web/post/DgwNYBBF_Su" target="_blank" rel="noopener">Threadsの投稿を見る</a></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-top"><span class="ht-time">14:37</span><span class="ht-name">【蔵王温泉】雪の山あいで泊まりたい宿5選</span></div>
+        <p class="ht-lead">冬の蔵王は、樹氷を見たあとに硫黄の湯で温まるのが楽しみだよね</p>
+        <div class="ht-links"><a class="ht-go" href="/onsen/zao/">蔵王温泉の宿を見る →</a><a class="ht-th" href="https://www.threads.com/@hiyoko_web/post/DgwbB-REapv" target="_blank" rel="noopener">Threadsの投稿を見る</a></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-top"><span class="ht-time">17:37</span><span class="ht-name">【水上温泉】利根川の源流で泊まりたい宿5選</span></div>
+        <p class="ht-lead">東京から新幹線で約1時間、雪の谷川岳が見える温泉街があるよ</p>
+        <div class="ht-links"><a class="ht-go" href="/onsen/minakami/">水上温泉の宿を見る →</a><a class="ht-th" href="https://www.threads.com/@hiyoko_web/post/Dgwvla4Fdc6" target="_blank" rel="noopener">Threadsの投稿を見る</a></div>
+      </div>
+      <div class="ht-item">
+        <div class="ht-top"><span class="ht-time">20:37</span><span class="ht-name">【草津温泉】車なしで温泉に行きたいけど、迷っている方へ</span></div>
+        <p class="ht-lead">バスタ新宿から直通バス1本、乗り換えなしで湯畑まで行けるよ</p>
+        <div class="ht-links"><a class="ht-go" href="/onsen/kusatsu/">草津温泉の宿を見る →</a><a class="ht-th" href="https://www.threads.com/@hiyoko_web/post/DgxEWSEFnwk" target="_blank" rel="noopener">Threadsの投稿を見る</a></div>
+      </div>
+      </div>
+    </div>
+  </section>
+<!--HIYOKO_TODAY_END-->
+
+    <!-- RECOMMENDED AREAS: the season's 5 picks, moved under the hero (2026-12-02) -->
   <section class="wrap reco-top" aria-label="今のおすすめ温泉地">
   <!-- RECOMMENDED SHORTCUT: the season's 5 featured areas, independent of
            the map / region selection. Rendered by JS from AREAS. -->
