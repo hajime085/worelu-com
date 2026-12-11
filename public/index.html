@@ -411,8 +411,9 @@
   .ht-title{font-size:calc(17px * var(--fs));font-weight:800;margin:0;line-height:1.4;}
   .ht-date{font-size:calc(12px * var(--fs));font-weight:800;color:#fff;background:var(--pink);padding:3px 9px;border:1.5px solid var(--ink);white-space:nowrap;}
   .ht-sub{font-size:calc(14px * var(--fs));font-weight:500;color:var(--ink-soft);margin:5px 0 12px;}
-  .ht-list{display:flex;flex-direction:column;gap:12px;}
-  .ht-item{border:2px solid var(--ink);border-radius:16px;padding:12px 14px 10px;background:var(--surface);}
+  .ht-list{display:flex;flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .ht-list::-webkit-scrollbar{display:none;}
+  .ht-item{border:2px solid var(--ink);border-radius:16px;padding:12px 14px 10px;background:var(--surface);flex:0 0 88%;scroll-snap-align:start;min-width:0;}
   .ht-phead{display:flex;align-items:center;gap:10px;}
   .ht-ava{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#FFF6D8;display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .ht-who{min-width:0;flex:1 1 auto;}
@@ -422,13 +423,13 @@
   .ht-body{margin:9px 0 0 52px;}
   .ht-lead{font-size:calc(14.5px * var(--fs));font-weight:600;line-height:1.65;margin:0;}
   .ht-name{font-size:calc(13px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.55;margin:3px 0 0;}
-  .ht-foot{display:flex;align-items:center;gap:8px;margin:10px 0 0 52px;}
+  .ht-foot{display:flex;align-items:center;gap:8px;margin:10px 0 0 52px;flex-wrap:wrap;row-gap:6px;}
   .ht-acts{display:flex;align-items:center;gap:15px;color:var(--ink-soft);text-decoration:none;flex:1 1 auto;}
   .ht-acts svg{display:block;}
   .ht-acts .ht-th{font-size:calc(12px * var(--fs));font-weight:800;color:var(--ink-soft);margin-left:-6px;white-space:nowrap;}
-  .ht-go{font-size:calc(13px * var(--fs));font-weight:800;color:var(--pink);text-decoration:none;white-space:nowrap;}
+  .ht-go{font-size:calc(13px * var(--fs));font-weight:800;color:var(--pink);text-decoration:none;white-space:nowrap;margin-left:auto;}
   @media(max-width:560px){.ht-body,.ht-foot{margin-left:0;}}
-  @media(min-width:760px){.ht-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;}}}
+  @media(min-width:760px){.ht-item{flex-basis:350px;}}}
 
   .map-side-sub{font-size:calc(14px * var(--fs));font-weight:800;margin:18px 0 8px;}
   .map-shortcuts{display:flex;flex-wrap:wrap;gap:8px;}
