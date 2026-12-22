@@ -19,43 +19,50 @@
   html[data-fs="l"]{--fs:1.15;}
   html[data-fs="xl"]{--fs:1.3;}
   :root{
-    --bg:#FFF6EC;
-    --bg-dot:#FFE3D3;
+    --bg:#F8F5EF;
+    --bg-dot:#EFE9DB;
     --surface:#FFFFFF;
-    --surface-2:#FFF1DC;
-    --ink:#43302A;
-    --ink-soft:#7A5F55;
-    --pink:#FF5C8A;
-    --pink-soft:#FFE0EA;
-    --coral:#FF7A4D;
-    --coral-soft:#FFE7DB;
-    --mint:#17B890;
-    --mint-soft:#D9F5EA;
-    --sun:#FFB800;
-    --sun-soft:#FFF0C2;
-    --sky:#3FA7DC;
-    --sky-soft:#DDF1FB;
-    --line:#EBC9B2;
-    --shadow:0 5px 0 rgba(233,164,120,.35);
-    --card-shadow:0 3px 10px rgba(190,110,60,.12);
+    --surface-2:#F3EEE3;
+    --ink:#142238;
+    --ink-soft:#6B665F;
+    --pink:#B73920;
+    --pink-soft:#F7E7E0;
+    --coral:#B73920;
+    --coral-soft:#F7E7E0;
+    --mint:#5F7A61;
+    --mint-soft:#E6EBE0;
+    --sun:#C6A36B;
+    --sun-soft:#F3EAD3;
+    --sky:#46647A;
+    --sky-soft:#E3E9ED;
+    --line:#E3DCD2;
+    --accent:#B73920;
+    --gold:#C6A36B;
+    --muted:#6B665F;
+    --shadow:0 1px 2px rgba(20,34,56,.08);
+    --card-shadow:0 1px 3px rgba(20,34,56,.06);
     color-scheme:light;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#2B1E24;
-      --bg-dot:#3D2A33;
-      --surface:#3A2A30;
-      --surface-2:#453129;
-      --ink:#FFF1E4;
-      --ink-soft:#D9BBA9;
-      --pink-soft:#5A3049;
-      --coral-soft:#5C3627;
-      --mint-soft:#1F4A3E;
-      --sun-soft:#57451A;
-      --sky-soft:#274A5C;
-      --line:#5A4238;
-      --shadow:0 5px 0 rgba(0,0,0,.35);
-      --card-shadow:0 3px 10px rgba(0,0,0,.35);
+      --bg:#131A28;
+      --bg-dot:#1B2536;
+      --surface:#1E2939;
+      --surface-2:#273449;
+      --ink:#F0EBDF;
+      --ink-soft:#ABA294;
+      --pink:#D96A50;
+      --pink-soft:#3B2B2A;
+      --coral:#D96A50;
+      --coral-soft:#3B2B2A;
+      --mint-soft:#24352A;
+      --sun-soft:#38301E;
+      --sky-soft:#243447;
+      --line:#39445A;
+      --accent:#D96A50;
+      --muted:#ABA294;
+      --shadow:0 1px 2px rgba(0,0,0,.4);
+      --card-shadow:0 1px 3px rgba(0,0,0,.4);
       color-scheme:dark;
     }
   }
@@ -1018,13 +1025,14 @@
   .rate-line{font-size:calc(14px * var(--fs));font-weight:800;color:var(--ink);margin:0 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   .rate-line svg{width:16px;height:16px;color:var(--coral);}
   .rate-line span{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .rate-line .rate-star{font-size:calc(15px * var(--fs));font-weight:400;color:var(--gold);line-height:1;}
   .card p{margin:0 0 8px;font-size:calc(14px * var(--fs));color:var(--ink-soft);font-weight:500;}
   .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 10px;}
   .price{font-size:calc(20px * var(--fs));font-weight:800;color:var(--coral);}
   .price small{font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:700;}
   .watch-note{
-    display:block;font-size:calc(14px * var(--fs));font-weight:700;background:var(--bg);border:2px dashed var(--ink-soft);
-    border-radius:0;padding:10px 12px;line-height:1.65;
+    display:block;font-size:calc(14px * var(--fs));font-weight:700;background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px;line-height:1.65;
   }
   .watch-note b{color:var(--coral);}
   .card .btn{width:100%;font-size:calc(14px * var(--fs));padding:10px 14px;min-height:46px;margin-top:12px;}
@@ -1625,8 +1633,8 @@
 .crumbs b{color:var(--ink)}
 .area-main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
 .area-h1{font-size:calc(22px * var(--fs));font-weight:800;line-height:1.5;margin:10px 0 12px}
-.area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);padding:14px;border-radius:0;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
-.area-cta:active{transform:translateY(3px);box-shadow:none}
+.area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:1px solid var(--pink);box-shadow:none;padding:14px;border-radius:12px;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
+.area-cta:active{transform:translateY(1px);box-shadow:none}
 .course-list{list-style:none;margin:0;padding:0}
 .course-list li{display:flex;gap:10px;padding:8px 2px;border-bottom:2px dashed var(--line)}
 .course-list time{font-weight:800;color:var(--pink);flex:none;min-width:52px}
@@ -1634,26 +1642,142 @@
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
 .sibs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
-.sib{display:inline-flex;flex-direction:column;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);padding:7px 12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:calc(13.5px * var(--fs));line-height:1.35}
+.sib{display:inline-flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);box-shadow:none;border-radius:12px;padding:7px 12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:calc(13.5px * var(--fs));line-height:1.35}
 .sib small{font-weight:700;color:var(--ink-soft);font-size:calc(11px * var(--fs))}
-.btn-pink{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.38)}
-.btn-pink:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.38)}
-.area-cta{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.38)}
-.area-cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.38)}
+.btn-pink{background:var(--pink);border:1px solid var(--pink);box-shadow:none;border-radius:12px}
+.btn-pink:active{transform:translateY(1px);box-shadow:none}
+.area-cta{border:1px solid var(--pink);box-shadow:none}
+.area-cta:active{transform:translateY(1px);box-shadow:none}
+:root{--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",serif;--cream-band:#FBF3DF;--cream-line:#EAD9AE}
+.topnav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
+.brand-lantern{display:inline-flex;color:var(--pink);flex:none}
+.brand-lantern svg{width:30px;height:30px}
+.brand-name{font-family:var(--serif);font-weight:700}
+.area-h1{font-family:var(--serif);font-weight:700}
+.guide-hero .cap{font-family:var(--serif);font-weight:700}
+h3.sub{font-family:var(--serif);font-weight:700}
+.card{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.card h4{font-family:var(--serif);font-weight:700}
+.iphoto{border-bottom:1px solid var(--line)}
+.inn-head{display:flex;align-items:flex-start;gap:10px}
+.inn-head-main{flex:1;min-width:0}
+.inn-head .rate-line{flex:none;text-align:right;margin:2px 0 0}
+.inn-head .rate-line svg{color:var(--gold)}
+.inn-head .rate-line span{display:block;font-size:calc(11px * var(--fs))}
+.inn-state{font-size:calc(13.5px * var(--fs));color:var(--ink-soft);margin:2px 0 0}
+.near-big{display:flex;align-items:center;gap:10px;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.near-big svg{width:24px;height:24px;color:var(--pink);flex:none}
+.near-big b{color:var(--pink)}
+.inn-foot{display:flex;flex-direction:column;margin-top:10px}
+.inn-cta{width:100%;justify-content:center}
+.inn-cta::after{content:"↗";margin-left:6px;font-weight:800}
+.inn-detail-link{align-self:center;color:var(--ink);font-weight:700;font-size:calc(14px * var(--fs));padding:12px 8px 2px;text-decoration:none}
+.inn-detail-link::after{content:"›";margin-left:5px;font-weight:800}
+.guide-panel{border:1px solid var(--line);box-shadow:none;border-radius:18px}
+.fact-chips{border:1px solid var(--line);box-shadow:none;border-radius:14px;overflow:hidden}
+.fact{border:none}
+.share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
+.area-h1{letter-spacing:.02em}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="wx-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="6.2" fill="currentColor" fill-opacity=".25"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.9 2.9M22.7 22.7l2.9 2.9M6.4 25.6l2.9-2.9M22.7 9.3l2.9-2.9"/></g></symbol>
-  <symbol id="wx-cloud" viewBox="0 0 32 32"><path d="M9.5 25h14a5.5 5.5 0 0 0 .6-11A8 8 0 0 0 8.8 15.2 5 5 0 0 0 9.5 25z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
-  <symbol id="wx-rain" viewBox="0 0 32 32"><path d="M9.5 19.5h14a5 5 0 0 0 .5-10A7.5 7.5 0 0 0 9.3 10.6 4.5 4.5 0 0 0 9.5 19.5z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 23l-1.6 4M17 23l-1.6 4M23 23l-1.6 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-  <symbol id="wx-snow" viewBox="0 0 32 32"><path d="M9.5 19.5h14a5 5 0 0 0 .5-10A7.5 7.5 0 0 0 9.3 10.6 4.5 4.5 0 0 0 9.5 19.5z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 23.5v4M8.3 24.5l3.4 2M8.3 26.5l3.4-2"/><path d="M22 23.5v4M20.3 24.5l3.4 2M20.3 26.5l3.4-2"/><path d="M16 25v3"/></g></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- サイトの印：ちょうちん（夜の一杯）に、温泉の湯気とどんぶり -->
+    <symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dots-v" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-add-home" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4V7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 6.5v11" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1.6 1.8"/><path d="M12.5 12h5M12.5 9.5h4M12.5 14.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.2L5 21H1.8l7.5-8.6L1.5 3h6.6l4.5 5.7L17.8 3Zm-1.1 16.2h1.8L7.3 4.7H5.4l11.3 14.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24"><path d="M16.6 11.2c-.3-2.6-1.9-4-4.5-4-1.7 0-3 .7-3.8 2l1.6 1.1c.5-.8 1.2-1.2 2.2-1.2 1.4 0 2.3.8 2.5 2.1-.8-.2-1.7-.2-2.6-.2-2.5.2-4.1 1.6-4 3.6.1 1.9 1.8 3.3 4.1 3.2 2.9-.2 4.3-2.4 4.5-5.2 1.1.7 1.8 1.7 1.8 3 0 2.5-2.6 4.6-6.3 4.6C7.5 20.2 5 17 5 12s2.5-8.2 7.1-8.2c3.6 0 5.9 1.8 6.7 5l1.9-.5C19.7 4.3 16.7 2 12.1 2 6.4 2 3 5.9 3 12s3.4 10 8.8 10c4.9 0 8.2-2.9 8.2-6.5 0-2.2-1.3-3.6-3.4-4.3Zm-4.9 5.5c-1.2.1-2.1-.5-2.1-1.4 0-.8.7-1.6 2.3-1.7.8 0 1.6 0 2.4.2-.2 1.9-1.1 2.8-2.6 2.9Z" fill="currentColor"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6c1.5-1.6 2.8-3.1 2.8-4.8C22 6.6 17.5 3 12 3Z" fill="currentColor"/><path d="M6.5 9v4.2h2.4M10.4 9v4.2M12.3 13.2V9l2.8 4.2V9M19 9h-2.4v4.2H19M16.6 11.1H19" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.9 5.7M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h5M9.5 21.5h5M12 2.5v1.8M12 19.7v1.8"/><path d="M6.8 6.4C5.5 7.9 4.9 9.8 4.9 12s.6 4.1 1.9 5.6M17.2 6.4c1.3 1.5 1.9 3.4 1.9 5.6s-.6 4.1-1.9 5.6M6.8 6.4h10.4M6.8 17.6h10.4"/><path d="M9.6 5.2C8.7 7.3 8.3 9.6 8.3 12s.4 4.7 1.3 6.8M14.4 5.2c.9 2.1 1.3 4.4 1.3 6.8s-.4 4.7-1.3 6.8M12 4.3v15.4"/></symbol>
+<symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 1V4" stroke="#43302A" stroke-width="2" stroke-linecap="round"/><rect x="17" y="4" width="14" height="5" fill="#43302A"/><path d="M17 9H31C38 13 40 19 40 25C40 31 38 37 31 41H17C10 37 8 31 8 25C8 19 10 13 17 9Z" fill="#FF5C8A" stroke="#43302A" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 17H37.5M8.5 25H39.5M10.5 33H37.5" stroke="#43302A" stroke-width="1.2" stroke-opacity=".35"/><path d="M20 15c-1.5 2.5 1.5 4 0 6.5M24 14c-1.5 2.5 1.5 4 0 6.5M28 15c-1.5 2.5 1.5 4 0 6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M16.5 25H31.5C31.5 29 28.5 31.5 24 31.5C19.5 31.5 16.5 29 16.5 25Z" fill="#fff"/><rect x="17" y="41" width="14" height="5" fill="#43302A"/></symbol>
+    <symbol id="i-onsen" viewBox="0 0 48 48">
+      <path d="M14 10 C12 14 16 16 14 20 M24 8 C22 12 26 14 24 18 M34 10 C32 14 36 16 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 28 C14 24 20 32 26 28 C32 24 36 30 40 28 L40 38 C40 41 38 42 35 42 L13 42 C10 42 8 41 8 38 Z" fill="currentColor" opacity=".28"/>
+      <path d="M6 28 L42 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bowl" viewBox="0 0 48 48">
+      <path d="M17 8 C15 11 19 12 17 15 M25 6 C23 9 27 10 25 13 M33 8 C31 11 35 12 33 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M6 20 L42 20 C42 30 35 38 27 39 L27 43 L21 43 L21 39 C13 38 6 30 6 20 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M6 20 L42 20" stroke="currentColor" stroke-width="3"/>
+      <path d="M30 4 L40 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 48 48">
+      <path d="M16 6 L6 10 L6 40 L16 36 L32 42 L42 38 L42 8 L32 12 L16 6 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M16 6 L16 36 M32 12 L32 42" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48">
+      <path d="M8 8 L40 8 C42 8 43 9 43 11 L43 30 C43 32 42 33 40 33 L18 33 L9 42 L9 33 C7 33 5 32 5 30 L5 11 C5 9 6 8 8 8 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="15" cy="20" r="2.4" fill="currentColor"/><circle cx="24" cy="20" r="2.4" fill="currentColor"/><circle cx="33" cy="20" r="2.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48">
+      <path d="M24 44 C24 44 8 29 8 18 C8 9 15 3 24 3 C33 3 40 9 40 18 C40 29 24 44 24 44 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="24" cy="18" r="6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M24 14 L24 24 L32 29" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-walk" viewBox="0 0 48 48">
+      <circle cx="28" cy="6" r="4" fill="currentColor"/>
+      <path d="M26 12 L20 22 L26 28 L24 42 M20 22 L12 28 M26 28 L34 34 L36 42 M26 12 L34 18 L40 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48">
+      <path d="M24 41 C10 30 5 22 5 15 C5 8 10 4 16 4 C20 4 23 6 24 9 C25 6 28 4 32 4 C38 4 43 8 43 15 C43 22 38 30 24 41 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 48 48">
+      <path d="M24 41 C10 30 5 22 5 15 C5 8 10 4 16 4 C20 4 23 6 24 9 C25 6 28 4 32 4 C38 4 43 8 43 15 C43 22 38 30 24 41 Z" fill="currentColor" stroke="#FF5C8A" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 48 48">
+      <circle cx="21" cy="21" r="13" fill="none" stroke="currentColor" stroke-width="3.4"/>
+      <path d="M31 31 L43 43" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 48 48">
+      <path d="M6 42 L42 42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 34 L18 24 L25 29 L40 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 10 L40 10 L40 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 48 48">
+      <path d="M24 4 L24 44 M6 14 L42 34 M42 14 L6 34 M24 4 L18 10 M24 4 L30 10 M24 44 L18 38 M24 44 L30 38 M6 14 L13 15 M6 14 L7 21 M42 34 L35 33 M42 34 L41 27 M42 14 L41 21 M42 14 L35 15 M6 34 L7 27 M6 34 L13 33" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 48 48">
+      <path d="M34 30 C27 36 16 34 11 26 C6 18 9 8 17 4 C14 12 17 20 24 24 C28 26 32 26 36 25 C35 27 35 28 34 30 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-house" viewBox="0 0 48 48">
+      <path d="M6 24 L24 8 L42 24 M11 20 L11 42 L37 42 L37 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 42 L20 30 L28 30 L28 42" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 48 48">
+      <path d="M8 24 L38 24 M28 12 L40 24 L28 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 48 48">
+      <path d="M40 24 L10 24 M20 12 L8 24 L20 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path d="M24 5 L30 18 L44 19 L33 28 L36 42 L24 35 L12 42 L15 28 L4 19 L18 18 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-tap" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="6" fill="currentColor"/>
+      <path d="M24 5 L24 12 M24 36 L24 43 M5 24 L12 24 M36 24 L43 24 M10.5 10.5 L15.5 15.5 M32.5 32.5 L37.5 37.5 M37.5 10.5 L32.5 15.5 M15.5 32.5 L10.5 37.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.2 3.9 7.4 3.2 4 3.4v14.1c3.4-.2 6.2.5 8 2.1 1.8-1.6 4.6-2.3 8-2.1V3.4c-3.4-.2-6.2.5-8 2.1z"/><path d="M12 5.5v14.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 48 48">
+      <path d="M9 26 L20 37 L39 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 48 48">
+      <path d="M13 13 L35 35 M35 13 L13 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
 </svg>
 <header class="topnav">
   <div class="topnav-in">
     <a class="brand" href="https://worelu.com/">
-      <span class="chick" aria-hidden="true"><svg><use href="#i-logo"/></svg></span>
-      <span>今夜の<wbr>宿と<wbr>一杯<small>YADO × RAMEN GUIDE</small></span>
+      <span class="brand-lantern" aria-hidden="true"><svg><use href="#i-lantern"/></svg></span>
+      <span class="brand-name">今夜の<wbr>宿と<wbr>一杯<small>YADO × RAMEN GUIDE</small></span>
     </a>
     <nav class="navlinks" aria-label="サイト内メニュー">
       <a href="https://worelu.com/">ホーム</a>
@@ -1677,14 +1801,14 @@
 
 <h3 class="sub c-pink">泊まる宿<span class="h3-note">8軒</span></h3>
 <div class="cards">
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener" aria-label="四条河原町温泉 空庭テラス京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/183584/183584.jpg" alt="四条河原町温泉 空庭テラス京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>四条河原町温泉 空庭テラス京都</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.49 <span>口コミ 322件（楽天トラベル・2026年11月確認）</span></p><p>最上階に露天風呂と展望風呂がある、全102室のホテルです。阪急の京都河原町駅2番出口から歩いて1分です。</p><div class="price-row"><span class="price">¥15,725<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年11月確認）<br>最上階の露天風呂「八坂の湯」 ・ 京都河原町駅から徒歩1分</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約1分（直線距離58m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 御所の湯 スーパーホテル京都・四条河原町を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/75325/75325.jpg" alt="天然温泉 御所の湯 スーパーホテル京都・四条河原町の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>天然温泉 御所の湯 スーパーホテル京都・四条河原町</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.35 <span>口コミ 3,976件（楽天トラベル・2026年11月確認）</span></p><p>「河原町唯一の天然温泉」をうたうホテルで、健康朝食のビュッフェは無料です。京都河原町駅から歩いて約3分です。</p><div class="price-row"><span class="price">¥5,770<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年11月確認）<br>河原町唯一の天然温泉 ・ 朝食ビュッフェ無料</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 かがり 木屋町店</b>まで徒歩約2分（直線距離179m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener" aria-label="三井ガーデンホテル京都河原町浄教寺を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/180045/180045.jpg" alt="三井ガーデンホテル京都河原町浄教寺の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>三井ガーデンホテル京都河原町浄教寺</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.50 <span>口コミ 432件（楽天トラベル・2026年11月確認）</span></p><p>浄教寺というお寺と一体になった「寺のホテル」です。先斗町や祇園へも歩いて行けます。</p><div class="price-row"><span class="price">¥8,379<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年11月確認）<br>寺院と一体の「寺のホテル」 ・ 大浴場</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約2分（直線距離186m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener" aria-label="ソラリア西鉄ホテル京都プレミア 三条鴨川を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/158845/158845.jpg" alt="ソラリア西鉄ホテル京都プレミア 三条鴨川の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>ソラリア西鉄ホテル京都プレミア 三条鴨川</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.43 <span>口コミ 772件（楽天トラベル・2026年11月確認）</span></p><p>鴨川を望む客室と大浴場がある、和モダンなホテルです。京料理の朝食が楽しめます。</p><div class="price-row"><span class="price">¥11,600<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年11月確認）<br>鴨川を望む客室と大浴場 ・ 京都市役所前駅から徒歩約1分</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>京都ラーメンたかばし 四条河原町店</b>まで徒歩約6分（直線距離462m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener" aria-label="ホテルグランバッハ京都セレクトを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/145279/145279.jpg" alt="ホテルグランバッハ京都セレクトの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>ホテルグランバッハ京都セレクト</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.32 <span>口コミ 811件（楽天トラベル・2026年11月確認）</span></p><p>2024年9月にリニューアルしたホテルで、バー＆ラウンジでアルコールが1杯無料です。入口は四条通ではなく麩屋町通の側です。</p><div class="price-row"><span class="price">¥7,524<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年11月確認）<br>2024年9月リニューアル ・ 京都河原町駅から徒歩5分</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約4分（直線距離328m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener" aria-label="京都グランベルホテルを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/162930/162930.jpg" alt="京都グランベルホテルの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>京都グランベルホテル</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.80 <span>口コミ 306件（楽天トラベル・2026年11月確認）</span></p><p>祇園四条駅から歩いて2分のホテルです。八坂神社まで歩いて約8分です。</p><div class="price-row"><span class="price">¥11,000<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年11月確認）<br>大浴場 ・ 祇園四条駅から徒歩2分</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>らーめん ふく井</b>まで徒歩約3分（直線距離264m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener" aria-label="ホテル ザ セレスティン京都祇園を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/160991/160991.jpg" alt="ホテル ザ セレスティン京都祇園の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>ホテル ザ セレスティン京都祇園</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.71 <span>口コミ 237件（楽天トラベル・2026年11月確認）</span></p><p>建仁寺の向かい、八坂の塔を望む祇園の一角にあるホテルです。宿泊者専用の大浴場があり、京都駅からは無料シャトルバスが出ています。</p><div class="price-row"><span class="price">¥18,673<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）<br>大浴場 ・ 祇園四条駅から徒歩約9分</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約7分（直線距離597m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener" aria-label="ホテルモントレ京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/55347/55347.jpg" alt="ホテルモントレ京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><h4>ホテルモントレ京都</h4></div><p class="rate-line"><svg aria-hidden="true"><use href="#i-star"/></svg>★4.49 <span>口コミ 5,423件（楽天トラベル・2026年11月確認）</span></p><p>烏丸三条の英国調ホテルで、最上階に天然温泉スパ「トリニテ」があります。地下鉄の烏丸御池駅から歩いて約2分です。</p><div class="price-row"><span class="price">¥12,240<small> 〜／1名（2名1室・目安）</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）<br>最上階の天然温泉スパ「トリニテ」 ・ 烏丸御池駅から徒歩2分</span><p class="near-line"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>京都ラーメンたかばし 四条河原町店</b>まで徒歩約10分（直線距離838m・徒歩換算の目安）</span></p><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener" aria-label="四条河原町温泉 空庭テラス京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/183584/183584.jpg" alt="四条河原町温泉 空庭テラス京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>四条河原町温泉 空庭テラス京都</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.49 <span>口コミ 322件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">最上階の露天風呂「八坂の湯」 ・ 京都河原町駅から徒歩1分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約1分（直線距離58m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥15,725<small> 〜／1名（2名1室・目安）</small></span></div><p>最上階に露天風呂と展望風呂がある、全102室のホテルです。阪急の京都河原町駅2番出口から歩いて1分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 御所の湯 スーパーホテル京都・四条河原町を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/75325/75325.jpg" alt="天然温泉 御所の湯 スーパーホテル京都・四条河原町の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 御所の湯 スーパーホテル京都・四条河原町</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.35 <span>口コミ 3,976件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">河原町唯一の天然温泉 ・ 朝食ビュッフェ無料</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 かがり 木屋町店</b>まで徒歩約2分（直線距離179m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,770<small> 〜／1名（2名1室・目安）</small></span></div><p>「河原町唯一の天然温泉」をうたうホテルで、健康朝食のビュッフェは無料です。京都河原町駅から歩いて約3分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener" aria-label="三井ガーデンホテル京都河原町浄教寺を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/180045/180045.jpg" alt="三井ガーデンホテル京都河原町浄教寺の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>三井ガーデンホテル京都河原町浄教寺</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.50 <span>口コミ 432件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">寺院と一体の「寺のホテル」 ・ 大浴場</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約2分（直線距離186m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,379<small> 〜／1名（2名1室・目安）</small></span></div><p>浄教寺というお寺と一体になった「寺のホテル」です。先斗町や祇園へも歩いて行けます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener" aria-label="ソラリア西鉄ホテル京都プレミア 三条鴨川を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/158845/158845.jpg" alt="ソラリア西鉄ホテル京都プレミア 三条鴨川の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ソラリア西鉄ホテル京都プレミア 三条鴨川</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.43 <span>口コミ 772件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">鴨川を望む客室と大浴場 ・ 京都市役所前駅から徒歩約1分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>京都ラーメンたかばし 四条河原町店</b>まで徒歩約6分（直線距離462m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥11,600<small> 〜／1名（2名1室・目安）</small></span></div><p>鴨川を望む客室と大浴場がある、和モダンなホテルです。京料理の朝食が楽しめます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener" aria-label="ホテルグランバッハ京都セレクトを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/145279/145279.jpg" alt="ホテルグランバッハ京都セレクトの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルグランバッハ京都セレクト</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.32 <span>口コミ 811件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2024年9月リニューアル ・ 京都河原町駅から徒歩5分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約4分（直線距離328m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,524<small> 〜／1名（2名1室・目安）</small></span></div><p>2024年9月にリニューアルしたホテルで、バー＆ラウンジでアルコールが1杯無料です。入口は四条通ではなく麩屋町通の側です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener" aria-label="京都グランベルホテルを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/162930/162930.jpg" alt="京都グランベルホテルの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>京都グランベルホテル</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.80 <span>口コミ 306件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場 ・ 祇園四条駅から徒歩2分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>らーめん ふく井</b>まで徒歩約3分（直線距離264m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥11,000<small> 〜／1名（2名1室・目安）</small></span></div><p>祇園四条駅から歩いて2分のホテルです。八坂神社まで歩いて約8分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener" aria-label="ホテル ザ セレスティン京都祇園を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/160991/160991.jpg" alt="ホテル ザ セレスティン京都祇園の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテル ザ セレスティン京都祇園</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.71 <span>口コミ 237件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場 ・ 祇園四条駅から徒歩約9分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約7分（直線距離597m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥18,673<small> 〜／1名（2名1室・目安）</small></span></div><p>建仁寺の向かい、八坂の塔を望む祇園の一角にあるホテルです。宿泊者専用の大浴場があり、京都駅からは無料シャトルバスが出ています。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener" aria-label="ホテルモントレ京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/55347/55347.jpg" alt="ホテルモントレ京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルモントレ京都</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.49 <span>口コミ 5,423件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">最上階の天然温泉スパ「トリニテ」 ・ 烏丸御池駅から徒歩2分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>京都ラーメンたかばし 四条河原町店</b>まで徒歩約10分（直線距離838m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,240<small> 〜／1名（2名1室・目安）</small></span></div><p>烏丸三条の英国調ホテルで、最上階に天然温泉スパ「トリニテ」があります。地下鉄の烏丸御池駅から歩いて約2分です。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
 </div>
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">ラーメン 5店</span></h3>

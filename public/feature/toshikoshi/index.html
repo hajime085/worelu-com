@@ -19,43 +19,50 @@
   html[data-fs="l"]{--fs:1.15;}
   html[data-fs="xl"]{--fs:1.3;}
   :root{
-    --bg:#FFF6EC;
-    --bg-dot:#FFE3D3;
+    --bg:#F8F5EF;
+    --bg-dot:#EFE9DB;
     --surface:#FFFFFF;
-    --surface-2:#FFF1DC;
-    --ink:#43302A;
-    --ink-soft:#7A5F55;
-    --pink:#FF5C8A;
-    --pink-soft:#FFE0EA;
-    --coral:#FF7A4D;
-    --coral-soft:#FFE7DB;
-    --mint:#17B890;
-    --mint-soft:#D9F5EA;
-    --sun:#FFB800;
-    --sun-soft:#FFF0C2;
-    --sky:#3FA7DC;
-    --sky-soft:#DDF1FB;
-    --line:#EBC9B2;
-    --shadow:0 5px 0 rgba(233,164,120,.35);
-    --card-shadow:0 3px 10px rgba(190,110,60,.12);
+    --surface-2:#F3EEE3;
+    --ink:#142238;
+    --ink-soft:#6B665F;
+    --pink:#B73920;
+    --pink-soft:#F7E7E0;
+    --coral:#B73920;
+    --coral-soft:#F7E7E0;
+    --mint:#5F7A61;
+    --mint-soft:#E6EBE0;
+    --sun:#C6A36B;
+    --sun-soft:#F3EAD3;
+    --sky:#46647A;
+    --sky-soft:#E3E9ED;
+    --line:#E3DCD2;
+    --accent:#B73920;
+    --gold:#C6A36B;
+    --muted:#6B665F;
+    --shadow:0 1px 2px rgba(20,34,56,.08);
+    --card-shadow:0 1px 3px rgba(20,34,56,.06);
     color-scheme:light;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#2B1E24;
-      --bg-dot:#3D2A33;
-      --surface:#3A2A30;
-      --surface-2:#453129;
-      --ink:#FFF1E4;
-      --ink-soft:#D9BBA9;
-      --pink-soft:#5A3049;
-      --coral-soft:#5C3627;
-      --mint-soft:#1F4A3E;
-      --sun-soft:#57451A;
-      --sky-soft:#274A5C;
-      --line:#5A4238;
-      --shadow:0 5px 0 rgba(0,0,0,.35);
-      --card-shadow:0 3px 10px rgba(0,0,0,.35);
+      --bg:#131A28;
+      --bg-dot:#1B2536;
+      --surface:#1E2939;
+      --surface-2:#273449;
+      --ink:#F0EBDF;
+      --ink-soft:#ABA294;
+      --pink:#D96A50;
+      --pink-soft:#3B2B2A;
+      --coral:#D96A50;
+      --coral-soft:#3B2B2A;
+      --mint-soft:#24352A;
+      --sun-soft:#38301E;
+      --sky-soft:#243447;
+      --line:#39445A;
+      --accent:#D96A50;
+      --muted:#ABA294;
+      --shadow:0 1px 2px rgba(0,0,0,.4);
+      --card-shadow:0 1px 3px rgba(0,0,0,.4);
       color-scheme:dark;
     }
   }
@@ -948,6 +955,13 @@
   .fp-area-name{margin:0 0 6px;font-size:calc(19px * var(--fs));font-weight:800;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+.fp-inns{margin:10px 0 4px;}
+.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
+.fp-inn-main .tag{margin-right:6px;}
+.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.fp-more{display:block;text-align:center;margin:16px 0;}
+.fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
   .fp-go{width:100%;margin-top:10px;}
   .fp-note{margin:14px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:600;}
@@ -1011,13 +1025,14 @@
   .rate-line{font-size:calc(14px * var(--fs));font-weight:800;color:var(--ink);margin:0 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   .rate-line svg{width:16px;height:16px;color:var(--coral);}
   .rate-line span{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .rate-line .rate-star{font-size:calc(15px * var(--fs));font-weight:400;color:var(--gold);line-height:1;}
   .card p{margin:0 0 8px;font-size:calc(14px * var(--fs));color:var(--ink-soft);font-weight:500;}
   .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 10px;}
   .price{font-size:calc(20px * var(--fs));font-weight:800;color:var(--coral);}
   .price small{font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:700;}
   .watch-note{
-    display:block;font-size:calc(14px * var(--fs));font-weight:700;background:var(--bg);border:2px dashed var(--ink-soft);
-    border-radius:0;padding:10px 12px;line-height:1.65;
+    display:block;font-size:calc(14px * var(--fs));font-weight:700;background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px;line-height:1.65;
   }
   .watch-note b{color:var(--coral);}
   .card .btn{width:100%;font-size:calc(14px * var(--fs));padding:10px 14px;min-height:46px;margin-top:12px;}
@@ -1617,26 +1632,120 @@
 .crumbs a{color:var(--ink-soft);text-decoration:none}
 .crumbs b{color:var(--ink)}
 .area-main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
-.fp-hero-text h1{font-size:calc(24px * var(--fs));line-height:1.4;margin:10px 0 10px;font-weight:800}
-.area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.38);padding:14px;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
-.area-cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.38)}
+.fp-hero-text h1{font-family:var(--serif);font-size:calc(24px * var(--fs));line-height:1.4;margin:10px 0 10px;font-weight:700}
+.area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:1px solid var(--pink);box-shadow:none;border-radius:12px;padding:14px;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
+.area-cta:active{transform:translateY(1px);box-shadow:none}
+:root{--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho",serif}
+.topnav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}
+.brand-lantern{display:inline-flex;color:var(--pink);flex:none}
+.brand-lantern svg{width:30px;height:30px}
+.brand-name{font-family:var(--serif);font-weight:700}
+.fp-hero,.fp-area,.fp-other,.fp-pick,.fp-cmp-wrap,.fp-coupon{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.fp-h,.fp-area-name{font-family:var(--serif);font-weight:700}
+.share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
 a.fp-go{text-decoration:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="wx-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="6.2" fill="currentColor" fill-opacity=".25"/><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.9 2.9M22.7 22.7l2.9 2.9M6.4 25.6l2.9-2.9M22.7 9.3l2.9-2.9"/></g></symbol>
-  <symbol id="wx-cloud" viewBox="0 0 32 32"><path d="M9.5 25h14a5.5 5.5 0 0 0 .6-11A8 8 0 0 0 8.8 15.2 5 5 0 0 0 9.5 25z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
-  <symbol id="wx-rain" viewBox="0 0 32 32"><path d="M9.5 19.5h14a5 5 0 0 0 .5-10A7.5 7.5 0 0 0 9.3 10.6 4.5 4.5 0 0 0 9.5 19.5z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 23l-1.6 4M17 23l-1.6 4M23 23l-1.6 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-  <symbol id="wx-snow" viewBox="0 0 32 32"><path d="M9.5 19.5h14a5 5 0 0 0 .5-10A7.5 7.5 0 0 0 9.3 10.6 4.5 4.5 0 0 0 9.5 19.5z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 23.5v4M8.3 24.5l3.4 2M8.3 26.5l3.4-2"/><path d="M22 23.5v4M20.3 24.5l3.4 2M20.3 26.5l3.4-2"/><path d="M16 25v3"/></g></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- サイトの印：ちょうちん（夜の一杯）に、温泉の湯気とどんぶり -->
+    <symbol id="i-ios-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dots-v" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-add-home" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4V7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 6.5v11" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1.6 1.8"/><path d="M12.5 12h5M12.5 9.5h4M12.5 14.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.2L5 21H1.8l7.5-8.6L1.5 3h6.6l4.5 5.7L17.8 3Zm-1.1 16.2h1.8L7.3 4.7H5.4l11.3 14.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24"><path d="M16.6 11.2c-.3-2.6-1.9-4-4.5-4-1.7 0-3 .7-3.8 2l1.6 1.1c.5-.8 1.2-1.2 2.2-1.2 1.4 0 2.3.8 2.5 2.1-.8-.2-1.7-.2-2.6-.2-2.5.2-4.1 1.6-4 3.6.1 1.9 1.8 3.3 4.1 3.2 2.9-.2 4.3-2.4 4.5-5.2 1.1.7 1.8 1.7 1.8 3 0 2.5-2.6 4.6-6.3 4.6C7.5 20.2 5 17 5 12s2.5-8.2 7.1-8.2c3.6 0 5.9 1.8 6.7 5l1.9-.5C19.7 4.3 16.7 2 12.1 2 6.4 2 3 5.9 3 12s3.4 10 8.8 10c4.9 0 8.2-2.9 8.2-6.5 0-2.2-1.3-3.6-3.4-4.3Zm-4.9 5.5c-1.2.1-2.1-.5-2.1-1.4 0-.8.7-1.6 2.3-1.7.8 0 1.6 0 2.4.2-.2 1.9-1.1 2.8-2.6 2.9Z" fill="currentColor"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6c1.5-1.6 2.8-3.1 2.8-4.8C22 6.6 17.5 3 12 3Z" fill="currentColor"/><path d="M6.5 9v4.2h2.4M10.4 9v4.2M12.3 13.2V9l2.8 4.2V9M19 9h-2.4v4.2H19M16.6 11.1H19" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.9 5.7M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h5M9.5 21.5h5M12 2.5v1.8M12 19.7v1.8"/><path d="M6.8 6.4C5.5 7.9 4.9 9.8 4.9 12s.6 4.1 1.9 5.6M17.2 6.4c1.3 1.5 1.9 3.4 1.9 5.6s-.6 4.1-1.9 5.6M6.8 6.4h10.4M6.8 17.6h10.4"/><path d="M9.6 5.2C8.7 7.3 8.3 9.6 8.3 12s.4 4.7 1.3 6.8M14.4 5.2c.9 2.1 1.3 4.4 1.3 6.8s-.4 4.7-1.3 6.8M12 4.3v15.4"/></symbol>
+<symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 1V4" stroke="#43302A" stroke-width="2" stroke-linecap="round"/><rect x="17" y="4" width="14" height="5" fill="#43302A"/><path d="M17 9H31C38 13 40 19 40 25C40 31 38 37 31 41H17C10 37 8 31 8 25C8 19 10 13 17 9Z" fill="#FF5C8A" stroke="#43302A" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 17H37.5M8.5 25H39.5M10.5 33H37.5" stroke="#43302A" stroke-width="1.2" stroke-opacity=".35"/><path d="M20 15c-1.5 2.5 1.5 4 0 6.5M24 14c-1.5 2.5 1.5 4 0 6.5M28 15c-1.5 2.5 1.5 4 0 6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M16.5 25H31.5C31.5 29 28.5 31.5 24 31.5C19.5 31.5 16.5 29 16.5 25Z" fill="#fff"/><rect x="17" y="41" width="14" height="5" fill="#43302A"/></symbol>
+    <symbol id="i-onsen" viewBox="0 0 48 48">
+      <path d="M14 10 C12 14 16 16 14 20 M24 8 C22 12 26 14 24 18 M34 10 C32 14 36 16 34 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 28 C14 24 20 32 26 28 C32 24 36 30 40 28 L40 38 C40 41 38 42 35 42 L13 42 C10 42 8 41 8 38 Z" fill="currentColor" opacity=".28"/>
+      <path d="M6 28 L42 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bowl" viewBox="0 0 48 48">
+      <path d="M17 8 C15 11 19 12 17 15 M25 6 C23 9 27 10 25 13 M33 8 C31 11 35 12 33 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M6 20 L42 20 C42 30 35 38 27 39 L27 43 L21 43 L21 39 C13 38 6 30 6 20 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M6 20 L42 20" stroke="currentColor" stroke-width="3"/>
+      <path d="M30 4 L40 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 48 48">
+      <path d="M16 6 L6 10 L6 40 L16 36 L32 42 L42 38 L42 8 L32 12 L16 6 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M16 6 L16 36 M32 12 L32 42" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48">
+      <path d="M8 8 L40 8 C42 8 43 9 43 11 L43 30 C43 32 42 33 40 33 L18 33 L9 42 L9 33 C7 33 5 32 5 30 L5 11 C5 9 6 8 8 8 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="15" cy="20" r="2.4" fill="currentColor"/><circle cx="24" cy="20" r="2.4" fill="currentColor"/><circle cx="33" cy="20" r="2.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48">
+      <path d="M24 44 C24 44 8 29 8 18 C8 9 15 3 24 3 C33 3 40 9 40 18 C40 29 24 44 24 44 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="24" cy="18" r="6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M24 14 L24 24 L32 29" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-walk" viewBox="0 0 48 48">
+      <circle cx="28" cy="6" r="4" fill="currentColor"/>
+      <path d="M26 12 L20 22 L26 28 L24 42 M20 22 L12 28 M26 28 L34 34 L36 42 M26 12 L34 18 L40 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48">
+      <path d="M24 41 C10 30 5 22 5 15 C5 8 10 4 16 4 C20 4 23 6 24 9 C25 6 28 4 32 4 C38 4 43 8 43 15 C43 22 38 30 24 41 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 48 48">
+      <path d="M24 41 C10 30 5 22 5 15 C5 8 10 4 16 4 C20 4 23 6 24 9 C25 6 28 4 32 4 C38 4 43 8 43 15 C43 22 38 30 24 41 Z" fill="currentColor" stroke="#FF5C8A" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 48 48">
+      <circle cx="21" cy="21" r="13" fill="none" stroke="currentColor" stroke-width="3.4"/>
+      <path d="M31 31 L43 43" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 48 48">
+      <path d="M6 42 L42 42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 34 L18 24 L25 29 L40 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 10 L40 10 L40 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 48 48">
+      <path d="M24 4 L24 44 M6 14 L42 34 M42 14 L6 34 M24 4 L18 10 M24 4 L30 10 M24 44 L18 38 M24 44 L30 38 M6 14 L13 15 M6 14 L7 21 M42 34 L35 33 M42 34 L41 27 M42 14 L41 21 M42 14 L35 15 M6 34 L7 27 M6 34 L13 33" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 48 48">
+      <path d="M34 30 C27 36 16 34 11 26 C6 18 9 8 17 4 C14 12 17 20 24 24 C28 26 32 26 36 25 C35 27 35 28 34 30 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-house" viewBox="0 0 48 48">
+      <path d="M6 24 L24 8 L42 24 M11 20 L11 42 L37 42 L37 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 42 L20 30 L28 30 L28 42" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 48 48">
+      <path d="M8 24 L38 24 M28 12 L40 24 L28 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 48 48">
+      <path d="M40 24 L10 24 M20 12 L8 24 L20 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path d="M24 5 L30 18 L44 19 L33 28 L36 42 L24 35 L12 42 L15 28 L4 19 L18 18 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-tap" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="6" fill="currentColor"/>
+      <path d="M24 5 L24 12 M24 36 L24 43 M5 24 L12 24 M36 24 L43 24 M10.5 10.5 L15.5 15.5 M32.5 32.5 L37.5 37.5 M37.5 10.5 L32.5 15.5 M15.5 32.5 L10.5 37.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.2 3.9 7.4 3.2 4 3.4v14.1c3.4-.2 6.2.5 8 2.1 1.8-1.6 4.6-2.3 8-2.1V3.4c-3.4-.2-6.2.5-8 2.1z"/><path d="M12 5.5v14.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 48 48">
+      <path d="M9 26 L20 37 L39 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 48 48">
+      <path d="M13 13 L35 35 M35 13 L13 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
 </svg>
 <header class="topnav">
   <div class="topnav-in">
     <a class="brand" href="https://worelu.com/">
-      <span class="chick" aria-hidden="true"><svg><use href="#i-logo"/></svg></span>
-      <span>今夜の<wbr>宿と<wbr>一杯<small>YADO × RAMEN GUIDE</small></span>
+      <span class="brand-lantern" aria-hidden="true"><svg><use href="#i-lantern"/></svg></span>
+      <span class="brand-name">今夜の<wbr>宿と<wbr>一杯<small>YADO × RAMEN GUIDE</small></span>
     </a>
     <nav class="navlinks" aria-label="サイト内メニュー">
       <a href="https://worelu.com/">ホーム</a>
@@ -1654,26 +1763,10 @@ a.fp-go{text-decoration:none}
 <div class="fp-hero-media"><img src="https://worelu.com/assets/area-matsushima.webp" alt="松島湾の島々と海辺の温泉街のイラスト"></div>
 <div class="fp-hero-text"><span class="car-tag">年末年始の特集 ・ 大晦日〜元日</span>
 <h1>年越しの温泉と、初日の出</h1><p class="fp-lead">大晦日に温泉に泊まって、除夜の鐘と年越しの一杯、元日の初日の出まで。泊まるからこそできる年越しができる4つの温泉地です。</p>
-<p class="fp-date">公開：2026-12-16／更新：2026-12-16</p><div class="car-tags"><span class="tag">年越し</span><span class="tag">初日の出</span><span class="tag">除夜の鐘</span></div></div>
+<div class="car-tags"><span class="tag">年越し</span><span class="tag">初日の出</span><span class="tag">除夜の鐘</span></div></div>
 </header>
 
-<section class="fp-why"><h3>今の季節に行く理由</h3><p>年越しは、泊まらないとできないことが重なります。松島・瑞巌寺の除夜の鐘は2026年12月31日21時ごろから2027年1月1日4時ごろまで参拝者も鐘をつくことができ、元日は松島湾の初日の出遥拝船が6時20分に出航します。熱海と伊東は東向きの海岸から水平線の初日の出を見られ、別府は深夜まで開くラーメン店で年を越して、別府湾の朝を迎えられます。年末年始は宿が早く埋まり、料金も高めになるので、早めの予約がおすすめです。</p></section>
-
-<h3 class="fp-h">除夜の鐘は、自分でつける</h3>
-<section class="fp-why"><h3>松島・瑞巌寺の除夜の鐘（火鈴呪法）</h3><p>この特集で「自分で鐘をつける年越し」ができるのが松島です。国宝・瑞巌寺では大晦日の21時ごろ、火伏せの伝統行事「火鈴呪法」の火鈴様の出立とともに除夜の鐘が始まります。火鈴様が松島の海岸地区を練り歩いて帰山する元日の4時ごろまで鐘は続き、その間、一般の参拝者も1人1打ずつ、希望者全員が鐘をつくことができます（無料）。夜通し鐘の音が聞こえる温泉街は、全国でもそう多くありません。鐘をついたあとは宿に戻って、年越しの一杯を。</p><p>熱海・伊東・別府の年越しは、温泉街の夜歩きと初詣、翌朝の初日の出が中心になります。行事の時間は変わることがあるので、出発前に瑞巌寺や地元の観光案内で確かめてください。</p></section>
-
-<h3 class="fp-h">初日の出、何時にどこで見る？</h3>
-<p>2027年1月1日の日の出時刻と、各エリアの観賞スポットです。時刻は国立天文台の計算をもとにした目安で、山や建物の陰になる場所では、実際に太陽が見えるのは少し遅くなります。</p>
-<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th>日の出（1月1日）</th><th>観賞スポット</th></tr></thead><tbody><tr><td class="fp-cmp-area">松島<span>宮城県</span></td><td>6時53分ごろ</td><td>松島湾の船上（初日の出遥拝船）<span class="fp-sub"> 松島海岸観光桟橋を6時20分出航・約1時間20分／大人1,500円・小学生750円／事前予約制、当日5時30分から受付</span></td></tr>
-<tr><td class="fp-cmp-area">熱海温泉<span>静岡県</span></td><td>6時50分ごろ</td><td>熱海サンビーチ・親水公園<span class="fp-sub"> 熱海港からは初日の出クルーズも6時20分に出航</span></td></tr>
-<tr><td class="fp-cmp-area">伊東温泉<span>静岡県</span></td><td>6時50分ごろ</td><td>なぎさ公園・オレンジビーチ<span class="fp-sub"> 伊東駅から徒歩10〜15分。温泉街の宿から歩いて行ける</span></td></tr>
-<tr><td class="fp-cmp-area">別府温泉<span>大分県</span></td><td>7時17分ごろ</td><td>別府湾の海岸（的ヶ浜公園など）・鶴見岳<span class="fp-sub"> 別府ロープウェイは元日5時から初日の出運転</span></td></tr></tbody></table></div>
-<p class="fp-sub">日の出時刻の出典：国立天文台「初日の出情報（2027年1月）」ほか（2026年12月確認）。天候によっては見られないことがあります。</p>
-
-<h3 class="fp-h">年越しの夜の過ごし方（モデルコース）</h3>
-<p>松島に泊まる場合の一例です。夕食から初日の出まで、「泊まっているから」できる順に並べました。</p>
-<dl class="svc-dl"><div><dt>大晦日 15:00</dt><dd>チェックイン。まずは夕方の湯で温まる</dd></div><div><dt>18:00ごろ</dt><dd>夕食。年越しのごちそうは早めの時間に済ませておくと、夜の行事に動きやすい</dd></div><div><dt>21:00ごろ</dt><dd>瑞巌寺の除夜の鐘へ。火鈴様の出立とともに鐘が始まり、参拝者も1人1打つける</dd></div><div><dt>23:30ごろ</dt><dd>宿に戻って年越し蕎麦（宿のプランによる）。温泉街の店で年越しの一杯、という過ごし方も</dd></div><div><dt>元日 5:30</dt><dd>初日の出遥拝船の受付（松島海岸レストハウス）。防寒は厳重に</dd></div><div><dt>6:20</dt><dd>遥拝船が出航。6時53分ごろ、松島湾の島々のあいだから初日の出</dd></div><div><dt>帰港後</dt><dd>宿に戻って朝湯で冷えた体を温めてから、元日の朝食と遅めのチェックアウト</dd></div></dl>
-<p>熱海・伊東なら、鐘の代わりに温泉街の夜歩きと初詣を入れて、6時50分ごろの日の出に合わせて海辺へ。別府なら、翌2時まで開くラーメン店（壱丁目ラーメン 別府本店）で年越しの一杯を済ませ、7時17分ごろの日の出まで少し眠れます。</p>
+<section class="fp-why"><h3>今の季節に行く理由</h3><p>年越しは、泊まらないとできないことが重なります。松島・瑞巌寺の除夜の鐘は2026年12月31日21時ごろから2027年1月1日4時ごろまで参拝者も鐘をつくことができ、元日は松島湾の初日の出遥拝船が6時20分に出航予定です。熱海と伊東は東向きの海岸から水平線の初日の出を見られ、別府は深夜まで開くラーメン店で年を越して、別府湾の朝を迎えられます。年末年始は宿が早く埋まり、料金も高めになるので、早めの予約がおすすめです。</p></section>
 
 <h3 class="fp-h">迷ったら、この3つ</h3>
 <div class="fp-picks">
@@ -1690,18 +1783,15 @@ a.fp-go{text-decoration:none}
 
 <h3 class="fp-h">この特集の温泉地（4か所）</h3>
 <div class="fp-areas">
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-matsushima.webp" alt="松島湾の島々と海辺の温泉街のイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">松島<span>宮城県</span></h3><p class="fp-area-point">国宝・瑞巌寺の除夜の鐘は、大晦日21時ごろから元日4時ごろまで参拝者もつくことができます。元日は松島湾の初日の出遥拝船が6時20分に出航します（要予約）。</p><dl class="svc-dl"><div><dt>夜の一杯</dt><dd>嗜呑み屋 吉と成る<span class="fp-sub"> 夜18:00〜23:00（土曜は17:00〜／日曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ 夜の一杯3軒</dd></div></dl><h4 class="fp-pick-label">年越しに泊まりたい3軒</h4><div class="cards"><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F139889%2F139889.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="松島佐勘 松庵を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/139889/139889.jpg" alt="松島佐勘 松庵の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">評価トップ</span><h4>松島佐勘 松庵</h4></div><p class="rate-line">★4.65 <span>口コミ 145件</span></p><p>手樽 ・ 全11室、約3,000坪の敷地の小さな宿</p><div class="price-row"><span class="price">¥32,340<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F139889%2F139889.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F4675%2F4675.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="松島温泉 小松館 好風亭を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/4675/4675.jpg" alt="松島温泉 小松館 好風亭の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">口コミの多い定番</span><h4>松島温泉 小松館 好風亭</h4></div><p class="rate-line">★4.65 <span>口コミ 1,192件</span></p><p>松島海岸 ・ 貸切風呂と、湾を望む足湯がある</p><div class="price-row"><span class="price">¥11,550<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F4675%2F4675.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F29538%2F29538.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="松島温泉 ホテル絶景の館を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/29538/29538.jpg" alt="松島温泉 ホテル絶景の館の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">手頃・全室海向き</span><h4>松島温泉 ホテル絶景の館</h4></div><p class="rate-line">★4.48 <span>口コミ 1,792件</span></p><p>松島海岸 ・ 全室オーシャンビュー</p><div class="price-row"><span class="price">¥8,100<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F29538%2F29538.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article></div><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/matsushima/">松島のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/ad4c2e105c0897bb.webp" alt="熱海温泉のサンビーチと相模湾、丘の上の熱海城、湯けむりの温泉街とのれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">熱海温泉<span>静岡県</span></h3><p class="fp-area-point">熱海サンビーチと親水公園は、初日の出の観賞スポットとして案内される海辺です。元日の日の出は6時50分ごろ。評価トップの古屋旅館からサンビーチまで徒歩約3分です。</p><dl class="svc-dl"><div><dt>夜の一杯</dt><dd>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><h4 class="fp-pick-label">年越しに泊まりたい3軒</h4><div class="cards"><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F16668%2F16668.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="熱海温泉 古屋旅館を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/16668/16668.jpg" alt="熱海温泉 古屋旅館の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">評価トップ</span><h4>熱海温泉 古屋旅館</h4></div><p class="rate-line">★4.82 <span>口コミ 578件</span></p><p>創業1806年 ・ 全室部屋食、熱海七湯「清左衛門の湯」の源泉。サンビーチまで徒歩約3分</p><div class="price-row"><span class="price">¥53,020<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F16668%2F16668.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75291%2F75291.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="熱海倶楽部 迎賓館を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/75291/75291.jpg" alt="熱海倶楽部 迎賓館の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">口コミ最多クラス</span><h4>熱海倶楽部 迎賓館</h4></div><p class="rate-line">★4.54 <span>口コミ 4,496件</span></p><p>伊豆山の高台 ・ 全室に源泉かけ流しの部屋風呂</p><div class="price-row"><span class="price">¥31,130<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75291%2F75291.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F1656%2F1656.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="熱海温泉 熱海後楽園ホテルを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/1656/1656.jpg" alt="熱海温泉 熱海後楽園ホテルの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">手頃で海向き</span><h4>熱海温泉 熱海後楽園ホテル</h4></div><p class="rate-line">★4.41 <span>口コミ 3,331件</span></p><p>タワー館は全室オーシャンビュー ・ 日帰り温泉「Fuua」隣接</p><div class="price-row"><span class="price">¥14,080<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F1656%2F1656.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article></div><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/atami/">熱海温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-ito.webp" alt="松川沿いの木造旅館と温泉街のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">伊東温泉<span>静岡県</span></h3><p class="fp-area-point">海岸が東向きの相模灘に開け、伊東駅から徒歩10〜15分のなぎさ公園やオレンジビーチから初日の出を見られます。2027年元日の日の出は6時50分ごろです。</p><dl class="svc-dl"><div><dt>夜の一杯</dt><dd>食処 うめはら<span class="fp-sub"> 夜17:30〜22:30（日曜21:30まで・木曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ 夜の一杯4軒</dd></div></dl><h4 class="fp-pick-label">年越しに泊まりたい3軒</h4><div class="cards"><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F68160%2F68160.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="あゆの風を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/68160/68160.jpg" alt="あゆの風の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">評価トップ</span><h4>あゆの風</h4></div><p class="rate-line">★4.68 <span>口コミ 214件</span></p><p>全5室に露天風呂付き ・ 源泉かけ流し</p><div class="price-row"><span class="price">¥27,000<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F68160%2F68160.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F5509%2F5509.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="伊東ホテルジュラクを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/5509/5509.jpg" alt="伊東ホテルジュラクの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">口コミの多い定番</span><h4>伊東ホテルジュラク</h4></div><p class="rate-line">★4.57 <span>口コミ 3,345件</span></p><p>オールインクルーシブ ・ 自家源泉7本</p><div class="price-row"><span class="price">¥24,120<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F5509%2F5509.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F167067%2F167067.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="セブンシーズホテルを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/167067/167067.jpg" alt="セブンシーズホテルの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">手頃・駅徒歩5分</span><h4>セブンシーズホテル</h4></div><p class="rate-line">★4.48 <span>口コミ 709件</span></p><p>全室源泉かけ流し風呂付き ・ 伊東駅から徒歩5分</p><div class="price-row"><span class="price">¥8,000<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F167067%2F167067.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article></div><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ito/">伊東温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/d22a625d1aaf40fa.webp" alt="湯けむりの立ちのぼる別府の温泉街と別府タワー、唐破風の竹瓦温泉と別府湾、浴衣の人のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">別府温泉<span>大分県</span></h3><p class="fp-area-point">別府湾に昇る初日の出を海辺や高台から見られます。2027年元日の別府の日の出は7時17分ごろです。年越しの夜は、翌2時まで開くラーメン店があります。</p><dl class="svc-dl"><div><dt>夜の一杯</dt><dd>壱丁目ラーメン 別府本店<span class="fp-sub"> 翌2:00まで（夜のみ営業 18:00〜・水曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン5軒</dd></div></dl><h4 class="fp-pick-label">年越しに泊まりたい3軒</h4><div class="cards"><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F12660%2F12660.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="別府温泉 ホテル白菊を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/12660/12660.jpg" alt="別府温泉 ホテル白菊の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">評価トップ</span><h4>別府温泉 ホテル白菊</h4></div><p class="rate-line">★4.55 <span>口コミ 1,537件</span></p><p>別府駅西口から徒歩約7分 ・ 上田の湯町</p><div class="price-row"><span class="price">¥19,250<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F12660%2F12660.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F54697%2F54697.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="別府温泉 悠彩の宿 望海を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/54697/54697.jpg" alt="別府温泉 悠彩の宿 望海の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">海岸沿いで手頃</span><h4>別府温泉 悠彩の宿 望海</h4></div><p class="rate-line">★4.53 <span>口コミ 702件</span></p><p>別府駅から徒歩約15分 ・ 北浜の海岸沿い</p><div class="price-row"><span class="price">¥9,900<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F54697%2F54697.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article><article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F30130%2F30130.html&amp;link_type=text" target="_blank" rel="sponsored noopener" aria-label="別府温泉 ホテル エールを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/30130/30130.jpg" alt="別府温泉 ホテル エールの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="card-top"><span class="tag">口コミの多い定番</span><h4>別府温泉 ホテル エール</h4></div><p class="rate-line">★4.40 <span>口コミ 2,944件</span></p><p>別府駅から徒歩約7分 ・ 北浜</p><div class="price-row"><span class="price">¥8,600<small> 〜</small></span></div><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot"><a class="btn btn-pink" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F30130%2F30130.html&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a></div></article></div><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/beppu/">別府温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-matsushima.webp" alt="松島湾の松の小島と遊覧船、五大堂と福浦橋のイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">松島<span>宮城県</span></h3><p class="fp-area-point">国宝・瑞巌寺の除夜の鐘は、大晦日21時ごろから元日4時ごろまで参拝者もつくことができます。元日は松島湾の初日の出遥拝船が6時20分に出航予定です。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>松島佐勘 松庵<span class="fp-sub"> ★4.65（口コミ145件）・ ¥32,340〜</span></dd></div><div><dt>夜の一杯</dt><dd>嗜呑み屋 吉と成る<span class="fp-sub"> 夜18:00〜23:00（土曜は17:00〜／日曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/matsushima/">松島のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/ad4c2e105c0897bb.webp" alt="熱海温泉のサンビーチと相模湾、丘の上の熱海城、湯けむりの温泉街とのれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">熱海温泉<span>静岡県</span></h3><p class="fp-area-point">熱海サンビーチと親水公園は、初日の出の観賞スポットとして案内される海辺です。評価トップの古屋旅館からサンビーチまで徒歩約3分です。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>熱海温泉 古屋旅館<span class="fp-sub"> ★4.82（口コミ578件）・ ¥53,020〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/atami/">熱海温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-ito.webp" alt="松川沿いの木造旅館と温泉街のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">伊東温泉<span>静岡県</span></h3><p class="fp-area-point">海岸が東向きの相模灘に開け、伊東駅から徒歩10〜15分のなぎさ公園やオレンジビーチから初日の出を見られます。2027年元日の日の出は6時50分ごろです。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>あゆの風<span class="fp-sub"> ★4.68（口コミ214件）・ ¥27,000〜</span></dd></div><div><dt>夜の一杯</dt><dd>食処 うめはら<span class="fp-sub"> 夜17:30〜22:30（日曜21:30まで・木曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ 夜の一杯4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ito/">伊東温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/d22a625d1aaf40fa.webp" alt="湯けむりの立ちのぼる別府の温泉街と別府タワー、唐破風の竹瓦温泉と別府湾、浴衣の人のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">別府温泉<span>大分県</span></h3><p class="fp-area-point">別府湾に昇る初日の出を海辺や高台から見られます。2027年元日の別府の日の出は7時17分ごろです。年越しの夜は、翌2時まで開くラーメン店があります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>別府温泉 ホテル白菊<span class="fp-sub"> ★4.55（口コミ1,537件）・ ¥19,250〜</span></dd></div><div><dt>夜の一杯</dt><dd>壱丁目ラーメン 別府本店<span class="fp-sub"> 翌2:00まで（夜のみ営業 18:00〜・水曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン5軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/beppu/">別府温泉のページを見る</a></div></article>
 </div>
-
-<h3 class="fp-h">年末年始の予約メモ</h3>
-<section class="fp-why"><h3>予約の前に知っておきたいこと</h3><p>・年末年始は、一年でいちばん宿が埋まりやすい時期です。大晦日泊は早めに埋まるので、候補の宿は先に押さえるのが安全です。<br>・料金は通常期より高めになるのが一般的です。このページの料金は最安プランの目安（2026年12月確認）で、年末年始の日程では上がります。実際の料金は各宿のプランで確かめてください。<br>・年越し蕎麦や祝い酒、元日の特別な朝食などの年越しプランは宿ごとに違います。楽しみにしたいものがある場合は、各宿のプランの内容を確認してから予約を。<br>・除夜の鐘や遥拝船などの行事は、天候で中止になることがあります。遥拝船は事前予約制です。<br>・楽天トラベルのクーポンは先に取っておくと、予約のときにそのまま使えます。下のクーポン欄から確認できます。</p></section>
 
 <section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3><div class="cpn-grid"><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>最大20</b><small>％OFF</small></span><span class="tkt-body"><h3>毎月5と0のつく日</h3><p>5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>毎月</b><small>開催</small></span><span class="tkt-body"><h3>クーポン祭</h3><p>毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>宿</b><small>限定</small></span><span class="tkt-body"><h3>宿クーポン</h3><p>宿が独自に出している割引クーポン。高額割引や枚数限定のものも。</p><span class="cpn-go">楽天トラベルで見る</span></span></a></div><p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>
 
-<p class="fp-note">宿の評価・料金・お店の営業時間は2026年12月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>
+<p class="fp-note">宿の評価・料金・お店の営業時間は2026年11月に確かめた目安です。最新の情報は楽天トラベル・各店でご確認ください。</p>
 
 <a class="area-cta" href="https://worelu.com/#tokushu-toshikoshi">サイトの特集で開く（地図・絞り込みつき）</a>
 
