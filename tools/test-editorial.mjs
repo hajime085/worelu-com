@@ -34,9 +34,11 @@ for(const [id,r] of Object.entries(regions)){
   assert.ok(r.paths.every(p=>/^m\s/i.test(p.d)),id);
 }
 const index=fs.readFileSync(files[0],"utf8");
-for(const selector of ["hero-photo","search-top","mapTour","tourReplay","tourSkip","guidePanel","kwInput","ippaiWalk5","ippaiNight","carTrack","carousel","innPopBody","mapPins","heroNightGo","rankList"])assert.ok(index.includes(selector),selector);
-assert.equal((index.match(/href="\/assets\/worelu-design\/editorial\.css\?v=2"/g)||[]).length,1);
-assert.ok(index.indexOf('id="search"')<index.indexOf('class="hero-night wr-night"'));
+for(const selector of ["hero-photo","search-top","mapTour","tourReplay","tourSkip","guidePanel","kwInput","ippaiWalk5","ippaiNight","carTrack","carousel","innPopBody","mapPins","rankList"])assert.ok(index.includes(selector),selector);
+assert.equal((index.match(/href="\/assets\/worelu-design\/editorial\.css\?v=3"/g)||[]).length,1);
+assert.doesNotMatch(index,/heroNightGo|hero-night|wr-night/);
+assert.ok(index.includes('id="ippaiNight"'));
+assert.ok(index.includes('id="rankNight"'));
 assert.ok(index.includes('#search.search-top{margin-top:16px!important;}'));
 const hakone=fs.readFileSync(files[1],"utf8");
 assert.ok(hakone.includes("ホテル河鹿荘"));

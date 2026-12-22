@@ -71,14 +71,6 @@
   function enhanceTop(){
     const hero=q(".hero-photo"), search=q(".search-top");
     if(!hero || !search) return;
-    const night=q(".hero-night");
-    if(night){
-      // Keep the time-dependent banner in normal flow below the search.
-      if(search.nextElementSibling!==night) search.insertAdjacentElement("afterend",night);
-      night.classList.add("wr-night");
-      const txt=q("span",night), go=q("#heroNightGo",night);
-      if(txt && go){txt.replaceChildren("今夜の一杯を探すなら、",go);go.textContent="21時以降も営業するお店へ";}
-    }
     const lead=q(".hero-lead",hero);
     setText(lead,"温泉地と、湯上がりに歩いて行けるラーメン店。");
     setText(q(".ippai-lead"),"湯上がりの一杯から、泊まる宿を探す。");

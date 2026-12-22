@@ -76,10 +76,6 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .pr-divider{color:var(--wr-sub);font-size:calc(11px*var(--fs,1));margin:12px 0 0;}
 .pr-divider:before,.pr-divider:after{min-width:0;}
 .pr-tag{border-color:var(--wr-sub);}
-.wr-night{display:none;}
-.yoru .wr-night{display:flex;max-width:calc(1120px - 56px);margin:14px auto 0;padding:10px 16px;border:1px solid var(--wr-rule);background:var(--wr-paper-raised);color:var(--wr-sub);font-size:calc(12.5px*var(--fs,1));border-radius:8px;align-items:center;gap:8px;}
-.yoru .wr-night a{color:var(--wr-red);font-weight:700;}
-.yoru .wr-night svg{width:18px;height:18px;color:var(--wr-red);flex:none;}
 /* Editorial ramen search: large art with independent, accessible filter controls. */
 .ippai-card {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;gap:0;overflow:hidden;padding:0;background:var(--wr-paper-raised);border:1px solid var(--wr-rule);border-radius:12px;}
 .ippai-body{order:1;display:flex;flex-direction:column;justify-content:center;padding:22px 16px;min-width:0;}
@@ -218,7 +214,6 @@ body .hc-btn{background:var(--wr-paper-raised);color:var(--wr-navy);border:1px s
   .hero-photo::after{background:linear-gradient(90deg,rgba(7,15,29,.66),rgba(7,15,29,.22) 76%);}
   .pop-areas{justify-content:flex-start;}
   .pop-chip{padding:8px 9px;min-height:41px;font-size:calc(12.5px*var(--fs,1));}
-  .yoru .wr-night{margin-inline:14px;}
   .ippai-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);}
   .ippai-body{padding:16px 12px;}
   .ippai-lead{font-size:calc(12px*var(--fs,1));}

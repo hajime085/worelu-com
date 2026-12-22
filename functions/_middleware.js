@@ -9,9 +9,9 @@ export async function onRequest(context) {
       !response.headers.get("content-type")?.includes("text/html")) return response;
   return new HTMLRewriter().on("head", {
     element(head) {
-      head.append('<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=2">' +
+      head.append('<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=3">' +
         '<script defer src="/assets/worelu-design/geography.js?v=1"></script>' +
-        '<script defer src="/assets/worelu-design/editorial.js?v=2"></script>', { html: true });
+        '<script defer src="/assets/worelu-design/editorial.js?v=3"></script>', { html: true });
     }
   }).transform(response);
 }
