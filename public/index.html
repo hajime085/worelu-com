@@ -1826,6 +1826,7 @@ h3.sub{font-family:var(--serif);font-weight:700;background:linear-gradient(var(-
 .btn{border:1.5px solid var(--ink);box-shadow:none !important;border-radius:12px;}
 .btn:active{transform:translateY(1px);}
 .btn-rakuten{background:var(--accent) !important;border-color:var(--accent) !important;color:#fff !important;}
+.btn.g-btn.g-btn-rk{background:#BF0000 !important;border-color:#BF0000 !important;color:#fff !important;}
 .btn-pink{background:var(--accent) !important;border-color:var(--accent) !important;color:#fff !important;box-shadow:none !important;}
 .chip{border:1px solid var(--line);box-shadow:none !important;border-radius:999px;background:var(--surface);}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;}
@@ -19382,7 +19383,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       + '<div class="g-row">' + (amazon ? '' : '<span class="g-price">'+esc(g.price)+'</span>')
       + '<span class="g-rate">★'+esc(g.rate)+' <span>レビュー'+esc(g.reviews)+'件</span></span></div>'
       + '<p class="g-shop">'+esc(g.shop)+'</p>'
-      + '<div class="card-foot"><a class="btn g-btn" href="'+g.url+'" target="_blank" rel="sponsored noopener">' + (amazon ? 'Amazonで見る' : '楽天市場で見る') + '</a></div>'
+      + '<div class="card-foot"><a class="btn g-btn' + (amazon ? '' : ' g-btn-rk') + '" href="'+g.url+'" target="_blank" rel="sponsored noopener">' + (amazon ? 'Amazonで見る' : '楽天市場で見る') + '</a></div>'
       + '</article>';
   }
   function goodsHtml(a){
