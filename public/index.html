@@ -1790,7 +1790,7 @@ body{background-image:none;font-size:16px;}
 h3.sub{font-family:var(--serif);font-weight:700;background:linear-gradient(var(--accent),var(--accent)) left bottom/44px 2px no-repeat;padding-bottom:6px;}
 
 /* ---- search (overlaps the hero like the sample) ---- */
-.search-top{margin-top:-40px;position:relative;z-index:6;}
+.search-top{margin-top:16px;position:relative;z-index:6;}
 .search-top .sec-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 .kw-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(20,34,56,.13);padding:10px;}
 .kw-input-wrap{border:none;background:transparent;box-shadow:none;padding:0;gap:8px;align-items:center;}
@@ -2021,6 +2021,11 @@ body .hc-btn .hc-btn-tx{display:block;}
 .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after,.tkt-l::before,.tkt-l::after{border-color:var(--line);}
 .rank-row:active,.cpn-card:active{transform:translateY(1px);box-shadow:none;}
 </style>
+
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=2">
+<script defer src="/assets/worelu-design/geography.js?v=1"></script>
+<script defer src="/assets/worelu-design/editorial.js?v=2"></script>
+<style id="wr-search-safety">#search.search-top{margin-top:16px!important;} .yoru .hero-night.wr-night{position:relative;margin-top:12px;}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2175,7 +2180,6 @@ body .hc-btn .hc-btn-tx{display:block;}
       </div>
       <p class="hero-note"><span class="pr-pill">PR</span><span class="pr-long">当サイトは<wbr>広告<wbr>（楽天トラベルの<wbr>アフィリエイトリンク）を<wbr>含みます。</span><span class="pr-short">楽天トラベルのアフィリエイト広告を含みます</span></p>
     </div>
-    <p class="hero-night"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>21時を<wbr>過ぎました。<wbr>ちょうちんに<wbr>灯りが<wbr>ともっています。<wbr><a href="#chikai" id="heroNightGo">今夜まだ<wbr>開いている<wbr>近い<wbr>一杯を<wbr>見る</a></span></p>
   </section>
 
   <section class="wrap search-top" id="search" aria-label="温泉地・宿名検索">
@@ -2194,6 +2198,8 @@ body .hc-btn .hc-btn-tx{display:block;}
     <div class="pop-areas" id="popAreas" aria-label="人気の温泉地"></div>
     <p class="pr-divider"><span class="pr-tag">PR</span>楽天トラベルの広告を含みます</p>
   </section>
+
+  <p class="hero-night wr-night"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>今夜の一杯を探すなら、<a href="#chikai" id="heroNightGo">21時以降も営業するお店へ</a></span></p>
 
   <section class="wrap ippai" id="ippai" aria-label="一杯から宿を探す">
     <div class="ippai-card">
