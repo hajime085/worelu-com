@@ -28,8 +28,8 @@
       wrapper.append(svg("rect",{x:-width/2,y:-39,width,height:78,rx:22}));
       wrapper.append(svg("text",{x:count?-27:0,y:15,"text-anchor":"middle"},name));
       if(count) {
-        wrapper.append(svg("circle",{cx:width/2-44,cy:0,r:36,class:"wr-map-count"}));
-        wrapper.append(svg("text",{x:width/2-44,y:16,"text-anchor":"middle",class:"wr-map-number"},count));
+        wrapper.append(svg("circle",{cx:width/2-44,cy:0,r:30,class:"wr-map-count"}));
+        wrapper.append(svg("text",{x:width/2-44,y:13,"text-anchor":"middle",class:"wr-map-number"},count));
       }
       g.append(wrapper);
     };
