@@ -64,8 +64,7 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .hero-photo .hero-lead{font-family:var(--wr-sans);font-size:calc(14px*var(--fs,1));line-height:1.7;font-weight:500;margin:0;max-width:27em;text-shadow:0 2px 8px rgba(0,0,0,.85);}
 .hero-photo .hero-note{display:none;} /* The explicit, visible PR disclosure remains directly below search. */
 .hero-photo .hero-cta{display:none;} /* Search and editorial cards are the actual first-page actions. */
-.search-top{margin-top:14px;z-index:6;}
-.wr-enhanced .search-top{margin-top:-25px;}
+.search-top,.wr-enhanced .search-top{margin-top:16px;z-index:6;}
 .kw-box{border:1px solid var(--wr-rule);border-radius:10px;padding:7px 8px 7px 14px;box-shadow:0 5px 18px rgba(18,28,38,.14);background:var(--wr-paper-raised);}
 .kw-input-wrap{min-width:0;gap:7px;}
 .kw-input{min-width:0;width:100%;font-size:calc(16px*var(--fs,1));}

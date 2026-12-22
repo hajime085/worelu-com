@@ -71,10 +71,10 @@
   function enhanceTop(){
     const hero=q(".hero-photo"), search=q(".search-top");
     if(!hero || !search) return;
-    const night=q(".hero-night",hero);
+    const night=q(".hero-night");
     if(night){
-      // Move the time-dependent banner out of the photographic hero before overlapping it.
-      search.insertAdjacentElement("afterend",night);
+      // Keep the time-dependent banner in normal flow below the search.
+      if(search.nextElementSibling!==night) search.insertAdjacentElement("afterend",night);
       night.classList.add("wr-night");
       const txt=q("span",night), go=q("#heroNightGo",night);
       if(txt && go){txt.replaceChildren("今夜の一杯を探すなら、",go);go.textContent="21時以降も営業するお店へ";}

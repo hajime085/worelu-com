@@ -16,7 +16,7 @@ for(const path of ["/","/index.html","/onsen/hakone/","/feature/yukimi/","/onsen
   const status=injected;
   const response=new Response("ok",{headers:{"content-type":"text/html;charset=utf-8"}});
   assert.equal(await onRequest({request:new Request("https://worelu.com"+path),next:async()=>response}),response);
-  assert.equal(injected-status,path==="/"||path==="/index.html"||path.startsWith("/onsen/")||path.startsWith("/feature/")?1:0,path);
+  assert.equal(injected-status,path.startsWith("/onsen/")||path.startsWith("/feature/")?1:0,path);
 }
 for(const path of ["/","/onsen/hakone/"]){
   const status=injected;
@@ -35,6 +35,9 @@ for(const [id,r] of Object.entries(regions)){
 }
 const index=fs.readFileSync(files[0],"utf8");
 for(const selector of ["hero-photo","search-top","mapTour","tourReplay","tourSkip","guidePanel","kwInput","ippaiWalk5","ippaiNight","carTrack","carousel","innPopBody","mapPins","heroNightGo","rankList"])assert.ok(index.includes(selector),selector);
+assert.equal((index.match(/href="\/assets\/worelu-design\/editorial\.css\?v=2"/g)||[]).length,1);
+assert.ok(index.indexOf('id="search"')<index.indexOf('class="hero-night wr-night"'));
+assert.ok(index.includes('#search.search-top{margin-top:16px!important;}'));
 const hakone=fs.readFileSync(files[1],"utf8");
 assert.ok(hakone.includes("ホテル河鹿荘"));
 assert.ok(hakone.includes('rel="sponsored noopener"'));
