@@ -41,7 +41,7 @@ button,input,select {font-family:inherit;}
 .menu-btn {padding:8px;min-width:44px;min-height:44px;}
 html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);color:var(--wr-navy);border-color:var(--wr-rule);}
 .site-menu{background:var(--wr-paper-raised);border-color:var(--wr-rule);}
-.wrap {max-width:1120px;padding-inline:clamp(14px,3vw,28px);}
+.wrap {max-width:1120px;padding-inline:clamp(16px,3vw,28px);}
 .block,.features,.reco-top,.ippai {margin-block:32px;}
 .sec-head,.rp-head {gap:8px;align-items:center;margin-bottom:12px;}
 .sec-head h2,.rp-title,.ippai-title,.area-h1,h3.sub,.fp-title,.foot-brand {

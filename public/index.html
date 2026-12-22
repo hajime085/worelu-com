@@ -312,7 +312,7 @@
   .car-arrow svg{width:18px;height:18px;}
 
   /* ---------- sections ---------- */
-  section.block{padding:34px 0 6px;}
+  section.block{padding-top:34px;padding-bottom:6px;}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
   .sec-icon{
     width:46px;height:46px;flex:none;border-radius:0;display:grid;place-items:center;
@@ -1972,6 +1972,9 @@ body .hc-btn .hc-btn-tx{display:block;}
 .hc-btn.hc-away{opacity:0;pointer-events:none;}
 @media(min-width:641px){body .hc-btn{bottom:18px;}}
 @media(max-width:879px){body.co-open .hc-btn{opacity:0;pointer-events:none;}}
+/* ranking section crossing the button's height: keep the button clear of the
+   right-aligned walk-time text on ranking rows (toggled from the scroll handler) */
+.hc-btn.hc-rankhide{opacity:0;pointer-events:none;}
 
 /* japan map: mobile bottom sheet + map/list toggle */
 .co-backdrop{position:fixed;inset:0;background:rgba(20,34,56,.45);z-index:84;}
@@ -20110,11 +20113,24 @@ body .hc-btn .hc-btn-tx{display:block;}
   var btn = document.getElementById('hcOpen');
   if(!btn) return;
   var t = null;
+  /* while the "closest ramen" ranking crosses the button's height, keep the
+     button hidden even after scrolling stops: ranking rows carry right-aligned
+     walk-time text that would otherwise sit under it. State is a pure function
+     of scroll position, checked in the scroll handler below. */
+  var rankSec = document.getElementById('chikai');
+  function rankCheck(){
+    if(!rankSec) return;
+    var r = rankSec.getBoundingClientRect();
+    var y = window.innerHeight * 0.82;
+    btn.classList.toggle('hc-rankhide', r.top < y && r.bottom > y);
+  }
   window.addEventListener('scroll', function(){
     btn.classList.add('hc-away');
     if(t) clearTimeout(t);
     t = setTimeout(function(){ btn.classList.remove('hc-away'); }, 700);
+    rankCheck();
   }, {passive:true});
+  rankCheck();
 })();
 </script>
 <script>
