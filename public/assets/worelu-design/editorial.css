@@ -3,7 +3,7 @@
   --wr-paper:#f7f3eb;
   --wr-paper-raised:#fffdfa;
   --wr-navy:#18263a;
-  --wr-red:#b93620;
+  --wr-red:#b93620; --wr-red-btn:#b93620;
   --wr-gold:#dfbd7b;
   --wr-rule:#ded6c8;
   --wr-sub:#605f59;
@@ -13,13 +13,13 @@
 }
 html[data-theme="dark"] {
   --wr-paper:#141d2b; --wr-paper-raised:#1d293b; --wr-navy:#f2ece1;
-  --wr-red:#df7658; --wr-rule:#364256; --wr-sub:#c1b7a7; --wr-gold:#a28a59;
+  --wr-red:#df7658; --wr-red-btn:#B73920; --wr-rule:#364256; --wr-sub:#c1b7a7; --wr-gold:#a28a59;
   --wr-shade:0 5px 20px rgba(0,0,0,.22);
 }
 @media(prefers-color-scheme:dark) {
   html:not([data-theme="light"]) {
     --wr-paper:#141d2b; --wr-paper-raised:#1d293b; --wr-navy:#f2ece1;
-    --wr-red:#df7658; --wr-rule:#364256; --wr-sub:#c1b7a7; --wr-gold:#a28a59;
+    --wr-red:#df7658; --wr-red-btn:#B73920; --wr-rule:#364256; --wr-sub:#c1b7a7; --wr-gold:#a28a59;
   }
 }
 body { background:var(--wr-paper); color:var(--wr-navy); font-family:var(--wr-sans); }
@@ -68,11 +68,11 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .kw-box{border:1px solid var(--wr-rule);border-radius:10px;padding:7px 8px 7px 14px;box-shadow:0 5px 18px rgba(18,28,38,.14);background:var(--wr-paper-raised);}
 .kw-input-wrap{min-width:0;gap:7px;}
 .kw-input{min-width:0;width:100%;font-size:calc(16px*var(--fs,1));}
-.kw-btn{background:var(--wr-red);border:1px solid var(--wr-red);border-radius:8px;min-height:46px;width:48px;height:46px;}
+.kw-btn{background:var(--wr-red-btn);border:1px solid var(--wr-red-btn);border-radius:8px;min-height:46px;width:48px;height:46px;}
 .kw-results{max-width:100%;min-width:0;}
 .kw-area,.kw-inn{min-width:0;overflow-wrap:anywhere;}
 .pop-areas{gap:7px;justify-content:center;}
-.pop-chip{border-radius:9px;border:1px solid #ceba97;background:var(--wr-paper-raised);padding:9px 12px;min-height:43px;font-size:calc(14px*var(--fs,1));line-height:1.5;}
+.pop-chip{border-radius:9px;border:1px solid #ceba97;background:var(--wr-paper-raised);padding:9px 12px;min-height:44px;font-size:calc(14px*var(--fs,1));line-height:1.5;}
 .pr-divider{color:var(--wr-sub);font-size:calc(11px*var(--fs,1));margin:12px 0 0;}
 .pr-divider:before,.pr-divider:after{min-width:0;}
 .pr-tag{border-color:var(--wr-sub);}
@@ -86,7 +86,7 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .ippai-chick,.ippai-note{display:none;}
 .wr-enhanced .ippai-btns{order:3;grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px;gap:8px;border-top:1px solid var(--wr-rule);}
 .ippai-btn{width:100%;padding:10px 9px;justify-content:flex-start;background:var(--wr-paper);border-color:var(--wr-rule);border-radius:8px;font-size:calc(13px*var(--fs,1));line-height:1.5;min-height:48px;min-width:0;}
-.ippai-btn[aria-pressed=true]{background:var(--wr-red);border-color:var(--wr-red);color:white;}
+.ippai-btn[aria-pressed=true]{background:var(--wr-red-btn);border-color:var(--wr-red-btn);color:white;}
 /* Real geography replaces schematic blocks; original region event handlers stay on their nodes. */
 #map,.map-card,.map-layout,.map-fig,.map-side {min-width:0;max-width:100%;}
 .map-card{border:1px solid var(--wr-rule);border-radius:12px;box-shadow:none;padding:16px;background:var(--wr-paper-raised);}
@@ -100,9 +100,9 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .japan-map.wr-geo .wr-map-label{cursor:pointer;}
 .japan-map.wr-geo .wr-map-label rect{fill:var(--wr-paper-raised);stroke:#bbac92;stroke-width:3;}
 .japan-map.wr-geo .wr-map-label text{font-family:var(--wr-sans);font-size:43px;font-weight:750;fill:var(--wr-navy);}
-.japan-map.wr-geo .wr-map-count{fill:var(--wr-red);}
+.japan-map.wr-geo .wr-map-count{fill:var(--wr-red-btn);}
 .japan-map.wr-geo .wr-map-number{fill:white!important;font-size:38px!important;font-weight:700;}
-.japan-map.wr-geo .region.sel .wr-map-label rect{fill:var(--wr-red);stroke:var(--wr-red);}
+.japan-map.wr-geo .region.sel .wr-map-label rect{fill:var(--wr-red-btn);stroke:var(--wr-red-btn);}
 .japan-map.wr-geo .region.sel .wr-map-label text{fill:white;}
 .japan-map.wr-geo .region.sel .wr-map-count{fill:#8c2619;}
 .wr-map-source{font-size:10px;color:var(--wr-sub);display:block;text-align:center;line-height:1.4;}
@@ -110,7 +110,7 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .tour-replay-fig{font-size:11px;min-height:33px;border:1px solid var(--wr-rule)!important;box-shadow:none!important;background:var(--wr-paper-raised)!important;border-radius:7px;padding:5px 8px;position:absolute;top:3px;left:3px;right:auto;z-index:2;}
 .map-toggle{border-radius:8px;border-color:var(--wr-rule);background:var(--wr-paper);margin-bottom:8px;}
 .mt-btn{border-radius:6px;min-height:42px;}
-.mt-btn.on{background:var(--wr-red);color:white;}
+.mt-btn.on{background:var(--wr-red-btn);color:white;}
 .map-layout.list-mode{grid-template-columns:minmax(0,1fr);grid-template-areas:"side";}
 .region-list{min-width:0;width:100%;grid-template-columns:minmax(0,1fr);}
 .region-row{min-width:0;gap:6px;padding:10px 12px;}
@@ -179,11 +179,11 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .price,.inn-price{font-weight:800;color:var(--wr-navy);font-size:calc(23px*var(--fs,1));}
 .price small,.watch-note{font-size:calc(11px*var(--fs,1));color:var(--wr-sub);line-height:1.6;}
 .inn-foot{gap:5px;padding-top:2px;}
-.btn.inn-cta,.btn-rakuten,.btn-pink,.area-cta{background:var(--wr-red)!important;border-color:var(--wr-red)!important;color:white!important;box-shadow:none!important;min-height:49px;border-radius:8px;}
+.btn.inn-cta,.btn-rakuten,.btn-pink,.area-cta{background:var(--wr-red-btn)!important;border-color:var(--wr-red-btn)!important;color:white!important;box-shadow:none!important;min-height:49px;border-radius:8px;}
 .inn-detail-link{color:var(--wr-navy);font-weight:700;min-height:40px;padding:9px 6px;}
 .sort-row,.filter-row{min-width:0;gap:6px;flex-wrap:wrap;}
 .sort-chip,.chip{font-size:calc(13px*var(--fs,1));min-height:42px;border:1px solid var(--wr-rule);box-shadow:none!important;background:var(--wr-paper-raised);}
-.sort-chip.on,.chip.on{background:var(--wr-red);border-color:var(--wr-red);color:#fff;}
+.sort-chip.on,.chip.on{background:var(--wr-red-btn);border-color:var(--wr-red-btn);color:#fff;}
 /* Inn details keep the original tabs, distances, photo links and sticky reservation CTA. */
 .inn-pop-box{max-width:680px;width:100%;max-height:90dvh;border:1px solid var(--wr-rule)!important;border-radius:12px!important;background:var(--wr-paper-raised);}
 #innPopTitle{font-family:var(--wr-mincho);font-size:calc(22px*var(--fs,1));line-height:1.4;color:var(--wr-navy);}
@@ -213,7 +213,7 @@ body .hc-btn{background:var(--wr-paper-raised);color:var(--wr-navy);border:1px s
   .hero-photo .hero-lead{font-size:calc(12px*var(--fs,1));max-width:16em;}
   .hero-photo::after{background:linear-gradient(90deg,rgba(7,15,29,.66),rgba(7,15,29,.22) 76%);}
   .pop-areas{justify-content:flex-start;}
-  .pop-chip{padding:8px 9px;min-height:41px;font-size:calc(12.5px*var(--fs,1));}
+  .pop-chip{padding:8px 9px;min-height:44px;font-size:calc(12.5px*var(--fs,1));}
   .ippai-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);}
   .ippai-body{padding:16px 12px;}
   .ippai-lead{font-size:calc(12px*var(--fs,1));}
@@ -249,3 +249,27 @@ body .hc-btn{background:var(--wr-paper-raised);color:var(--wr-navy);border:1px s
 }
 html[data-theme=dark] .near-big {background:#30291b;border-color:#55482f;}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) .near-big{background:#30291b;border-color:#55482f;}}
+/* ===== readability fixes 2026-12-23: tap targets ===== */
+.ht-acts{min-height:44px;}
+.ht-go{display:inline-flex;align-items:center;min-height:44px;}
+.pop-area{display:inline-flex;align-items:center;min-height:44px;}
+a.badge{display:inline-flex;align-items:center;min-height:40px;}
+.tour-replay-fig{min-height:44px;display:flex;align-items:center;justify-content:center;}
+.inn-detail-link{min-height:44px;}
+.mt-btn{min-height:44px;}
+.sort-chip,.chip{min-height:44px;}
+/* ===== readability fixes 2026-12-23: dark-mode contrast ===== */
+/* Coupon tickets keep their cream paper face in dark mode: pin the light ink palette inside. */
+html[data-theme="dark"] .tkt-card,html[data-theme="dark"] .tkt{--ink:#142238;--ink-soft:#6B665F;--pink:#B73920;--accent:#B73920;--coral:#B73920;}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .tkt-card,html:not([data-theme="light"]) .tkt{--ink:#142238;--ink-soft:#6B665F;--pink:#B73920;--accent:#B73920;--coral:#B73920;}}
+/* White text on accent backgrounds: use the deeper red in dark mode (white on it = 5.8:1). */
+html[data-theme="dark"] .ht-date,html[data-theme="dark"] .badge.hot,html[data-theme="dark"] .ap-now,html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .co-chip[aria-pressed="true"],html[data-theme="dark"] #rankWalk5.on,html[data-theme="dark"] .hbtn-green{background-color:#B73920;}
+html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .co-chip[aria-pressed="true"],html[data-theme="dark"] #rankWalk5.on{border-color:#B73920;}
+html[data-theme="dark"] .map-view-toggle .chip[aria-pressed="true"]{background-color:#46647A;border-color:#46647A;}
+html[data-theme="dark"] .ap-tab-n{color:#8FAE94;}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .ht-date,html:not([data-theme="light"]) .badge.hot,html:not([data-theme="light"]) .ap-now,html:not([data-theme="light"]) .chip[aria-pressed="true"],html:not([data-theme="light"]) .co-chip[aria-pressed="true"],html:not([data-theme="light"]) #rankWalk5.on,html:not([data-theme="light"]) .hbtn-green{background-color:#B73920;}
+  html:not([data-theme="light"]) .chip[aria-pressed="true"],html:not([data-theme="light"]) .co-chip[aria-pressed="true"],html:not([data-theme="light"]) #rankWalk5.on{border-color:#B73920;}
+  html:not([data-theme="light"]) .map-view-toggle .chip[aria-pressed="true"]{background-color:#46647A;border-color:#46647A;}
+  html:not([data-theme="light"]) .ap-tab-n{color:#8FAE94;}
+}
