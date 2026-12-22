@@ -210,7 +210,6 @@
   .hbtn-dark{background:rgba(9,15,28,.85);border:1.5px solid #fff;}
   .hero-photo .hero-note{color:rgba(255,255,255,.66);font-size:calc(11px * var(--fs));font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.55);}
   .hero-photo .hero-note .pr-pill{border:1px solid rgba(255,255,255,.45);color:rgba(255,255,255,.78);font-size:calc(10px * var(--fs));}
-  .hero-photo .hero-night{position:relative;z-index:3;}
   @media(max-width:759px){
     .hero-photo .hero-cta{flex-direction:column;width:100%;}
     .hbtn{width:100%;height:56px;}
@@ -298,7 +297,7 @@
   .car-arrow svg{width:18px;height:18px;}
 
   /* ---------- sections ---------- */
-  section.block{padding:34px 0 6px;}
+  section.block{padding-top:34px;padding-bottom:6px;}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
   .sec-icon{
     width:46px;height:46px;flex:none;border-radius:0;display:grid;place-items:center;
@@ -587,11 +586,6 @@
   .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
   .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
-  .hero-night{display:none;}
-  .yoru .hero-night{display:flex;align-items:center;gap:12px;margin:0;padding:15px 20px;background:#f6eeda;color:#3a3226;font-size:calc(14.5px * var(--fs));font-weight:700;line-height:1.6;}
-  .yoru .hero-night svg{flex:none;width:20px;height:20px;color:#d35450;}
-  .yoru .hero-night a{color:#7c4a03;font-weight:800;margin-left:6px;text-decoration:underline;}
-  @media(min-width:760px){.yoru .hero-night{padding:16px 42px;}}
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
   @media (prefers-reduced-motion: reduce){.yoru .brand .chick svg{animation:none;filter:drop-shadow(0 0 6px rgba(255,180,70,.9));}}
@@ -1679,7 +1673,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-h1{letter-spacing:.02em}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=4"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=4"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1833,14 +1827,14 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-mint">モデルコース</h3>
 <ol class="course-list">
-<li><time>15:30</time><span>チェックイン。浴衣に着替えて&lt;b&gt;本館&lt;/b&gt;へ</span></li>
-<li><time>16:30</time><span>&lt;b&gt;放生園&lt;/b&gt;のカラクリ時計と足湯（駅前）</span></li>
-<li><time>17:00</time><span>&lt;b&gt;空の散歩道&lt;/b&gt;の足湯で夕景</span></li>
+<li><time>15:30</time><span>チェックイン。浴衣に着替えて<b>本館</b>へ</span></li>
+<li><time>16:30</time><span><b>放生園</b>のカラクリ時計と足湯（駅前）</span></li>
+<li><time>17:00</time><span><b>空の散歩道</b>の足湯で夕景</span></li>
 <li><time>18:30</time><span>宿の夕食（鯛めしプラン）</span></li>
-<li><time>20:30</time><span>&lt;b&gt;ハイカラ通り&lt;/b&gt;を夜散歩</span></li>
-<li><time>21:30</time><span>&lt;b&gt;いよ狸&lt;/b&gt;の道後ラーメン（翌1:00まで）</span></li>
-<li><time>翌 6:30</time><span>本館の&lt;b&gt;神の湯で朝風呂&lt;/b&gt;（大人700円）</span></li>
-<li><time>翌 9:00</time><span>&lt;b&gt;道後公園&lt;/b&gt;の展望台から温泉街を眺める</span></li>
+<li><time>20:30</time><span><b>ハイカラ通り</b>を夜散歩</span></li>
+<li><time>21:30</time><span><b>いよ狸</b>の道後ラーメン（翌1:00まで）</span></li>
+<li><time>翌 6:30</time><span>本館の<b>神の湯で朝風呂</b>（大人700円）</span></li>
+<li><time>翌 9:00</time><span><b>道後公園</b>の展望台から温泉街を眺める</span></li>
 <li><time>10:00</time><span>路面電車で松山市街へ。昼ラーメンの寄り道も</span></li>
 </ol>
 

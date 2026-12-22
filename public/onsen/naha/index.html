@@ -210,7 +210,6 @@
   .hbtn-dark{background:rgba(9,15,28,.85);border:1.5px solid #fff;}
   .hero-photo .hero-note{color:rgba(255,255,255,.66);font-size:calc(11px * var(--fs));font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.55);}
   .hero-photo .hero-note .pr-pill{border:1px solid rgba(255,255,255,.45);color:rgba(255,255,255,.78);font-size:calc(10px * var(--fs));}
-  .hero-photo .hero-night{position:relative;z-index:3;}
   @media(max-width:759px){
     .hero-photo .hero-cta{flex-direction:column;width:100%;}
     .hbtn{width:100%;height:56px;}
@@ -298,7 +297,7 @@
   .car-arrow svg{width:18px;height:18px;}
 
   /* ---------- sections ---------- */
-  section.block{padding:34px 0 6px;}
+  section.block{padding-top:34px;padding-bottom:6px;}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
   .sec-icon{
     width:46px;height:46px;flex:none;border-radius:0;display:grid;place-items:center;
@@ -587,11 +586,6 @@
   .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
   .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
-  .hero-night{display:none;}
-  .yoru .hero-night{display:flex;align-items:center;gap:12px;margin:0;padding:15px 20px;background:#f6eeda;color:#3a3226;font-size:calc(14.5px * var(--fs));font-weight:700;line-height:1.6;}
-  .yoru .hero-night svg{flex:none;width:20px;height:20px;color:#d35450;}
-  .yoru .hero-night a{color:#7c4a03;font-weight:800;margin-left:6px;text-decoration:underline;}
-  @media(min-width:760px){.yoru .hero-night{padding:16px 42px;}}
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
   @media (prefers-reduced-motion: reduce){.yoru .brand .chick svg{animation:none;filter:drop-shadow(0 0 6px rgba(255,180,70,.9));}}
@@ -1679,7 +1673,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-h1{letter-spacing:.02em}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=4"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=4"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1833,14 +1827,14 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-mint">モデルコース</h3>
 <ol class="course-list">
-<li><time>14:00</time><span>ゆいレールで県庁前へ。チェックインして&lt;b&gt;国際通り&lt;/b&gt;を牧志方面へ</span></li>
-<li><time>15:00</time><span>&lt;b&gt;第一牧志公設市場&lt;/b&gt;で沖縄の食材を見て、2階の食堂でひと休み</span></li>
-<li><time>16:30</time><span>&lt;b&gt;壺屋やちむん通り&lt;/b&gt;で器探し</span></li>
+<li><time>14:00</time><span>ゆいレールで県庁前へ。チェックインして<b>国際通り</b>を牧志方面へ</span></li>
+<li><time>15:00</time><span><b>第一牧志公設市場</b>で沖縄の食材を見て、2階の食堂でひと休み</span></li>
+<li><time>16:30</time><span><b>壺屋やちむん通り</b>で器探し</span></li>
 <li><time>18:00</time><span>ホテルに戻って休憩。夕食は国際通りの居酒屋で沖縄料理</span></li>
 <li><time>21:00</time><span>夜の国際通りをそぞろ歩き</span></li>
-<li><time>22:00</time><span>〆に&lt;b&gt;5＋4＋9ラーメンの牛塩ラーメン&lt;/b&gt;（翌2:30まで）か&lt;b&gt;暖暮&lt;/b&gt;（翌2:00まで）</span></li>
-<li><time>翌 9:30</time><span>ゆいレールで&lt;b&gt;首里城公園&lt;/b&gt;へ（約15分）</span></li>
-<li><time>翌 13:00</time><span>戻って&lt;b&gt;波の上ビーチ&lt;/b&gt;で海を眺めてから空港へ</span></li>
+<li><time>22:00</time><span>〆に<b>5＋4＋9ラーメンの牛塩ラーメン</b>（翌2:30まで）か<b>暖暮</b>（翌2:00まで）</span></li>
+<li><time>翌 9:30</time><span>ゆいレールで<b>首里城公園</b>へ（約15分）</span></li>
+<li><time>翌 13:00</time><span>戻って<b>波の上ビーチ</b>で海を眺めてから空港へ</span></li>
 </ol>
 
 <a class="area-cta" href="https://worelu.com/#naha">地図・絞り込みつきのガイドで見る</a>

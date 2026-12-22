@@ -101,7 +101,7 @@ html.hero-top .theme-toggle,html.hero-top .fs-btn{background:var(--wr-paper);col
 .japan-map.wr-geo .wr-map-label rect{fill:var(--wr-paper-raised);stroke:#bbac92;stroke-width:3;}
 .japan-map.wr-geo .wr-map-label text{font-family:var(--wr-sans);font-size:43px;font-weight:750;fill:var(--wr-navy);}
 .japan-map.wr-geo .wr-map-count{fill:var(--wr-red);}
-.japan-map.wr-geo .wr-map-number{fill:white!important;font-size:31px!important;font-weight:700;}
+.japan-map.wr-geo .wr-map-number{fill:white!important;font-size:46px!important;font-weight:700;}
 .japan-map.wr-geo .region.sel .wr-map-label rect{fill:var(--wr-red);stroke:var(--wr-red);}
 .japan-map.wr-geo .region.sel .wr-map-label text{fill:white;}
 .japan-map.wr-geo .region.sel .wr-map-count{fill:#8c2619;}

@@ -2018,10 +2018,32 @@ body .hc-btn .hc-btn-tx{display:block;}
 .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after,.tkt-l::before,.tkt-l::after{border-color:var(--line);}
 .rank-row:active,.cpn-card:active{transform:translateY(1px);box-shadow:none;}
 </style>
+<style id="rdCss5">
+/* ===== REDESIGN 2026 — phase 3 fixes (furu real-device review 2026-12-23) ===== */
+/* share buttons: on phones the 4 buttons share one narrow row and the labels
+   (Threads / リンクをコピー) stuck out of the button frames. Wrap to 2x2 so
+   icon + label always fit inside the frame; tap height stays 44px. */
+@media(max-width:640px){
+  .share-btns{flex-wrap:wrap;}
+  .share-btn{flex:1 1 calc(50% - 4px);padding:8px 8px;gap:5px;}
+  .share-btn svg{width:16px;height:16px;}
+}
+/* guide tabs: notebook index-tab design (replaces the underline tabs).
+   Selected tab carries the panel's background and merges into the panel;
+   unselected tabs sit recessed on a muted surface. Works with the 2-row wrap. */
+@media(max-width:640px){
+  .gtab-rail{flex-wrap:wrap;gap:5px;padding:0 4px;align-items:flex-end;border-bottom:none;margin-bottom:0;position:relative;z-index:1;}
+  .gtab{flex:1 1 calc(25% - 5px);min-width:0;min-height:44px;padding:10px 2px 9px;font-size:calc(13px * var(--fs));line-height:1.2;white-space:nowrap;background:var(--surface-2) !important;color:var(--ink-soft) !important;border:1px solid var(--line) !important;border-bottom:none !important;border-radius:10px 10px 0 0 !important;box-shadow:none;margin-right:0;font-weight:700;}
+  .gtab:nth-child(n+5):not(:last-child){flex-basis:calc(22% - 5px);}
+  .gtab:last-child{font-size:calc(10px * var(--fs));flex-basis:calc(34% - 5px);letter-spacing:0;}
+  .gtab.on{background:var(--bg) !important;color:var(--accent) !important;border-color:var(--line) !important;font-weight:800;}
+  .gtab-panels{border:1px solid var(--line) !important;border-radius:12px !important;background:var(--bg);box-shadow:none !important;}
+}
+</style>
 
-<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=3">
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=4">
 <script defer src="/assets/worelu-design/geography.js?v=1"></script>
-<script defer src="/assets/worelu-design/editorial.js?v=3"></script>
+<script defer src="/assets/worelu-design/editorial.js?v=4"></script>
 <style id="wr-search-safety">#search.search-top{margin-top:16px!important;}</style>
 </head>
 <body>

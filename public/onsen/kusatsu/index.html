@@ -210,7 +210,6 @@
   .hbtn-dark{background:rgba(9,15,28,.85);border:1.5px solid #fff;}
   .hero-photo .hero-note{color:rgba(255,255,255,.66);font-size:calc(11px * var(--fs));font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.55);}
   .hero-photo .hero-note .pr-pill{border:1px solid rgba(255,255,255,.45);color:rgba(255,255,255,.78);font-size:calc(10px * var(--fs));}
-  .hero-photo .hero-night{position:relative;z-index:3;}
   @media(max-width:759px){
     .hero-photo .hero-cta{flex-direction:column;width:100%;}
     .hbtn{width:100%;height:56px;}
@@ -298,7 +297,7 @@
   .car-arrow svg{width:18px;height:18px;}
 
   /* ---------- sections ---------- */
-  section.block{padding:34px 0 6px;}
+  section.block{padding-top:34px;padding-bottom:6px;}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
   .sec-icon{
     width:46px;height:46px;flex:none;border-radius:0;display:grid;place-items:center;
@@ -587,11 +586,6 @@
   .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
   .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
-  .hero-night{display:none;}
-  .yoru .hero-night{display:flex;align-items:center;gap:12px;margin:0;padding:15px 20px;background:#f6eeda;color:#3a3226;font-size:calc(14.5px * var(--fs));font-weight:700;line-height:1.6;}
-  .yoru .hero-night svg{flex:none;width:20px;height:20px;color:#d35450;}
-  .yoru .hero-night a{color:#7c4a03;font-weight:800;margin-left:6px;text-decoration:underline;}
-  @media(min-width:760px){.yoru .hero-night{padding:16px 42px;}}
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
   @media (prefers-reduced-motion: reduce){.yoru .brand .chick svg{animation:none;filter:drop-shadow(0 0 6px rgba(255,180,70,.9));}}
@@ -1679,7 +1673,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-h1{letter-spacing:.02em}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=4"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=4"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1833,14 +1827,14 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-mint">モデルコース</h3>
 <ol class="course-list">
-<li><time>15:00</time><span>チェックイン。まずは&lt;b&gt;湯畑&lt;/b&gt;まわりを散歩</span></li>
-<li><time>15:30</time><span>&lt;b&gt;熱乃湯&lt;/b&gt;「湯もみと踊りショー」午後の部（大人700円）</span></li>
-<li><time>16:40</time><span>&lt;b&gt;光泉寺&lt;/b&gt;の石段から湯畑を見下ろす</span></li>
-<li><time>17:30</time><span>&lt;b&gt;湯畑&lt;/b&gt;の夕景とライトアップ点灯の瞬間を見る</span></li>
+<li><time>15:00</time><span>チェックイン。まずは<b>湯畑</b>まわりを散歩</span></li>
+<li><time>15:30</time><span><b>熱乃湯</b>「湯もみと踊りショー」午後の部（大人700円）</span></li>
+<li><time>16:40</time><span><b>光泉寺</b>の石段から湯畑を見下ろす</span></li>
+<li><time>17:30</time><span><b>湯畑</b>の夕景とライトアップ点灯の瞬間を見る</span></li>
 <li><time>19:00</time><span>宿で夕食</span></li>
-<li><time>21:00</time><span>湯上がりに&lt;b&gt;煮川の和風だしラーメン&lt;/b&gt;（22:00まで）</span></li>
-<li><time>翌 9:00</time><span>&lt;b&gt;西の河原露天風呂&lt;/b&gt;で朝風呂（大人800円）</span></li>
-<li><time>翌 10:30</time><span>&lt;b&gt;大滝乃湯&lt;/b&gt;の「合わせ湯」で湯めぐりの締め</span></li>
+<li><time>21:00</time><span>湯上がりに<b>煮川の和風だしラーメン</b>（22:00まで）</span></li>
+<li><time>翌 9:00</time><span><b>西の河原露天風呂</b>で朝風呂（大人800円）</span></li>
+<li><time>翌 10:30</time><span><b>大滝乃湯</b>の「合わせ湯」で湯めぐりの締め</span></li>
 <li><time>11:30</time><span>バスターミナルから帰路へ</span></li>
 </ol>
 

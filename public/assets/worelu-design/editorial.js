@@ -22,14 +22,14 @@
       [row.dataset.regionGo,(q(".r-status",row)?.textContent || "").match(/\d+/)?.[0] || ""]));
     const buildLabel=(g, label, count) => {
       const [x,y,ax,ay,name]=label;
-      const width=(name.length >= 5 ? 285 : name.length === 4 ? 236 : name.length === 3 ? 192 : 150) + (count ? 62 : 0);
+      const width=(name.length >= 5 ? 285 : name.length === 4 ? 236 : name.length === 3 ? 192 : 150) + (count ? 88 : 0);
       if(x!==ax || y!==ay) g.append(svg("path",{class:"wr-map-leader",d:`M${ax} ${ay} L${x} ${y}`}));
       const wrapper=svg("g",{class:"wr-map-label",transform:`translate(${x} ${y})`});
-      wrapper.append(svg("rect",{x:-width/2,y:-35,width,height:70,rx:22}));
-      wrapper.append(svg("text",{x:count?-27:0,y:14,"text-anchor":"middle"},name));
+      wrapper.append(svg("rect",{x:-width/2,y:-39,width,height:78,rx:22}));
+      wrapper.append(svg("text",{x:count?-27:0,y:15,"text-anchor":"middle"},name));
       if(count) {
-        wrapper.append(svg("circle",{cx:width/2-33,cy:0,r:23,class:"wr-map-count"}));
-        wrapper.append(svg("text",{x:width/2-33,y:12,"text-anchor":"middle",class:"wr-map-number"},count));
+        wrapper.append(svg("circle",{cx:width/2-44,cy:0,r:36,class:"wr-map-count"}));
+        wrapper.append(svg("text",{x:width/2-44,y:16,"text-anchor":"middle",class:"wr-map-number"},count));
       }
       g.append(wrapper);
     };
@@ -72,7 +72,7 @@
     const hero=q(".hero-photo"), search=q(".search-top");
     if(!hero || !search) return;
     const lead=q(".hero-lead",hero);
-    setText(lead,"温泉地と、湯上がりに歩いて行けるラーメン店。");
+    setText(lead,"温泉地と、湯上がりに歩いて行けるラーメン店");
     setText(q(".ippai-lead"),"湯上がりの一杯から、泊まる宿を探す。");
     setText(q("#map .sec-sub"),"地方を選んで、温泉地へ。");
     setText(q(".map-side-title"),"地方から探す");
