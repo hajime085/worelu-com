@@ -149,8 +149,8 @@
   .navlinks a:hover{background:var(--pink-soft);}
   /* 文字の大きさの切り替え（標準・大・特大）。本文の文字だけを大きくし、枠や並びは変えない */
   .fs-btn{
-    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 9px;margin-left:6px;
-    border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
+    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;margin-left:6px;
+    border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
     box-shadow:0 2px 0 var(--ink);cursor:pointer;white-space:nowrap;
   }
   .fs-btn:active{transform:translateY(2px);box-shadow:none;}
@@ -521,7 +521,7 @@
   @media(min-width:760px){.cpn-panel{padding:22px 24px;}}
   .cpn-grid{display:grid;gap:10px;margin:12px 0 0;}
   @media(min-width:760px){.cpn-grid{grid-template-columns:repeat(3,1fr);}}
-  .cpn-card{display:block;padding:12px 14px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
+  .cpn-card{display:block;padding:14px 16px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
@@ -583,25 +583,6 @@
   .yz-l3 .yz-bar i.on{background:#5AA9D6;} .yz-l4 .yz-bar i.on{background:#2F6FA8;}
   .yz-say{grid-column:1 / -1;font-size:calc(15px * var(--fs));font-weight:800;color:var(--ink);}
   .yz-why{grid-column:1 / -1;font-size:calc(12px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.55;}
-  /* 近い順ランキング */
-  .rank-panel{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px 14px;}
-  @media(min-width:760px){.rank-panel{padding:22px 24px;}}
-  .rank-panel .filter-row{margin:0;}
-  .rank-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;}
-  @media(min-width:760px){.rank-list{grid-template-columns:1fr 1fr;}}
-  .rank-row{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font:inherit;color:var(--ink);text-align:left;cursor:pointer;}
-  .rank-row:active{transform:translateY(2px);box-shadow:none;}
-  .rank-no{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--sun-soft);border:2px solid var(--ink);font-weight:800;font-size:calc(16px * var(--fs));}
-  .rank-list li:nth-child(-n+3) .rank-no{background:var(--pink);color:#fff;}
-  .rank-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-  .rank-area{font-size:calc(12px * var(--fs));font-weight:800;color:var(--sky);}
-  .rank-pair{font-size:calc(14px * var(--fs));line-height:1.5;}
-  .rank-pair b{font-weight:800;display:inline-block;max-width:100%;overflow-wrap:anywhere;}
-  .rank-to{margin:0 4px;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:700;}
-  .rank-walk{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
-  .rank-walk b{font-size:calc(15px * var(--fs));font-weight:800;color:var(--pink);white-space:nowrap;}
-  .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
-  .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
@@ -671,7 +652,7 @@
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
   .area-card img{aspect-ratio:3/2;object-fit:cover;width:100%;}
-  .area-card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .area-card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
   .area-name{font-size:calc(20px * var(--fs));font-weight:800;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .pref{font-size:calc(12px * var(--fs));font-weight:800;background:var(--sky-soft);color:var(--sky);padding:3px 9px;border-radius:0;border:1.5px solid var(--sky);}
   .area-desc{font-size:calc(14px * var(--fs));color:var(--ink-soft);margin:0;font-weight:500;}
@@ -729,10 +710,10 @@
   }
   .guide-in{padding:20px 18px 24px;}
   @media(min-width:760px){.guide-in{padding:26px 28px 30px;}}
-  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 6px;}
+  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 10px;}
   .fact-chips{display:grid;gap:8px;margin:14px 0 4px;}
   @media(min-width:760px){.fact-chips{grid-template-columns:repeat(3,1fr);}}
-  .fact{border:2px solid var(--ink);border-radius:0;padding:10px 13px;background:var(--surface);}
+  .fact{border:2px solid var(--ink);border-radius:0;padding:12px 14px;background:var(--surface);}
   .fact .fact-label{display:block;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.06em;margin-bottom:2px;}
   .fact .fact-val{font-size:calc(14px * var(--fs));font-weight:700;line-height:1.55;display:block;}
   .fact-spring{border-color:var(--sky);background:var(--sky-soft);}
@@ -775,7 +756,7 @@
     flex:1;min-width:0;background:var(--surface);
     border:2.5px solid var(--ink);border-radius:0;
     box-shadow:4px 4px 0 var(--line);
-    padding:16px 14px 18px;
+    padding:18px 16px 20px;
   }
   @media(min-width:760px){.gtab-panels{padding:20px 20px 22px;}}
   /* Phones (<=640px): the file-spine rail becomes a horizontal tab bar at
@@ -802,7 +783,7 @@
   h3.sub.sub-goods{font-size:calc(15px * var(--fs));color:var(--ink-soft);}
   h3.sub.sub-goods::before{background:var(--line);}
   .goods-list{display:grid;gap:12px;}
-  .gcard{padding:14px 16px;}
+  .gcard{padding:16px 18px;}
   .g-cat{
     align-self:flex-start;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.05em;
     background:var(--sun-soft);border:1.5px solid var(--ink);border-radius:0;
@@ -918,7 +899,7 @@
   .cards{display:grid;gap:14px;}
   @media(min-width:760px){.cards{grid-template-columns:1fr 1fr;}}
   .card{
-    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:16px;position:relative;
+    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:18px;position:relative;
     box-shadow:4px 4px 0 var(--line);
     display:flex;flex-direction:column;height:100%;
   }
@@ -952,7 +933,8 @@
   .fp-lead{font-size:calc(15px * var(--fs));font-weight:600;color:var(--ink-soft);margin:0 0 12px;line-height:1.75;}
   .fp-why{margin:20px 0 6px;padding:16px 18px;background:var(--sun-soft);border-left:6px solid var(--sun);}
   .fp-why h3{margin:0 0 6px;font-size:calc(16px * var(--fs));font-weight:800;}
-  .fp-why p{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p{margin:0 0 10px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p:last-child{margin-bottom:0;}
   .fp-h{display:flex;align-items:center;gap:9px;margin:28px 0 12px;font-size:calc(18px * var(--fs));font-weight:800;}
   .fp-h::before{content:"";width:12px;height:12px;flex:none;border:2px solid var(--ink);background:var(--pink);}
   .fp-areas{display:grid;gap:16px;}
@@ -1024,7 +1006,8 @@
   .rc-inn dt svg{color:var(--pink);}
   .rc-info dd{margin:0;flex:1;min-width:0;font-size:calc(14px * var(--fs));font-weight:700;line-height:1.75;color:var(--ink);}
   .rc-info dd span{font-weight:500;color:var(--ink-soft);}
-  .card p.rc-text{margin:0;}
+  .card p.rc-text{margin:0 0 8px;}
+  .card p.rc-text:last-child{margin-bottom:0;}
   .fav.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft);}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
   .badge{font-size:calc(12px * var(--fs));font-weight:800;padding:4px 10px;border-radius:0;color:#fff;word-break:keep-all;}
@@ -1499,8 +1482,11 @@
   @media(prefers-reduced-motion:reduce){.wx-skel{animation:none;}}
   /* ===== 改行（2026-11-30） =====
      日本語は文節の切れ目（<wbr>・ゼロ幅スペース）と句読点でだけ折り返す。
-     入りきらないときだけ、どこでも折り返してよい */
-  body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}
+     入りきらないときだけ、どこでも折り返してよい
+     ※2026-12-23：overflow-wrap は anywhere だと text-wrap:balance／pretty が
+       単語の途中の改行を選んでしまい（例：らーめ／ん屋）、行頭禁則も効かず
+       「。」だけが行頭に落ちるため、break-word に変更した */
+  body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;}
   p,li,.rp-desc,.co-meta,.watch-note,.near-line{text-wrap:pretty;}
   h1,h2,h3,h4,.map-title,.car-slide h3,.co-name,.ap-name{text-wrap:balance;}
   /* ===== 「すべての温泉地を見る」と「おすすめ特集」の間を空ける ===== */
@@ -1737,7 +1723,7 @@ html[data-theme="dark"] .area-map .lbl{fill:#F0EBDF;stroke:#131A28}
   .gtab:nth-child(-n+4){border-bottom:2.5px solid var(--ink);}
   .gtab:last-child{font-size:calc(12px * var(--fs));letter-spacing:0;}
   .gtab.on{margin-right:0;}
-  .gtab-panels{background:var(--surface);border:2.5px solid var(--ink);border-radius:0 0 4px 4px;box-shadow:4px 4px 0 var(--line);padding:16px 14px 18px;}
+  .gtab-panels{background:var(--surface);border:2.5px solid var(--ink);border-radius:0 0 4px 4px;box-shadow:4px 4px 0 var(--line);padding:18px 16px 20px;}
 }
 </style>
 <style id="rdCss">
@@ -1851,6 +1837,12 @@ h3.sub{font-family:var(--serif);font-weight:700;background:linear-gradient(var(-
 .near-big{display:flex;align-items:center;gap:10px;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0;}
 .near-big svg{width:24px;height:24px;color:var(--accent);flex:none;}
 .near-big b{color:var(--accent);font-size:calc(15.5px * var(--fs));}
+/* 一番近いラーメン帯（2026-12-23）：アイコン＋ラベル／店名／「まで徒歩約X分」をそれぞれ独立した行に置く。
+   店名は帯の全幅を使い、単語の途中で割らない（折り返す場合も店名の中で完結させる） */
+.near-big{display:block;}
+.near-top{display:flex;align-items:center;gap:8px;}
+.near-big .near-name{display:block;font-size:calc(15px * var(--fs));word-break:keep-all;overflow-wrap:anywhere;}
+.near-dist{display:block;margin-top:2px;}
 .inn-price{font-size:calc(22px * var(--fs));font-weight:800;color:var(--ink);}
 .inn-price small{font-size:calc(11.5px * var(--fs));color:var(--ink-soft);font-weight:600;}
 .inn-foot{display:flex;flex-direction:column;margin-top:10px;}
@@ -1900,8 +1892,7 @@ h3.sub{font-family:var(--serif);font-weight:700;background:linear-gradient(var(-
 .inn-pop-bar .ipb-btn{flex:1;width:auto !important;margin-top:0 !important;justify-content:center;}
 .ipb-btn::after{content:"↗";margin-left:6px;font-weight:800;}
 
-/* ---- ranking / coupons / hiyoko / footer ---- */
-#rankWalk5.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+/* ---- coupons / hiyoko / footer ---- */
 .rank-walk b{color:var(--accent);}
 .cpn-card .cpn-ic{color:var(--accent);}
 .ht-panel{background:var(--surface);}
@@ -1979,9 +1970,6 @@ body .hc-btn .hc-btn-tx{display:block;}
 .hc-btn.hc-away{opacity:0;pointer-events:none;}
 @media(min-width:641px){body .hc-btn{bottom:18px;}}
 @media(max-width:879px){body.co-open .hc-btn{opacity:0;pointer-events:none;}}
-/* ranking section crossing the button's height: keep the button clear of the
-   right-aligned walk-time text on ranking rows (toggled from the scroll handler) */
-.hc-btn.hc-rankhide{opacity:0;pointer-events:none;}
 
 /* japan map: mobile bottom sheet + map/list toggle */
 .co-backdrop{position:fixed;inset:0;background:rgba(20,34,56,.45);z-index:84;}
@@ -2015,15 +2003,15 @@ body .hc-btn .hc-btn-tx{display:block;}
 .yz[hidden]{display:none;}
 .yz{border:1px solid var(--line);border-radius:12px;}
 
-/* feature pages + coupon / ranking panels: soften to the new system */
+/* feature pages + coupon panels: soften to the new system */
 .fp-hero,.fp-area,.fp-other,.fp-pick,.fp-cmp-wrap,.fp-coupon{border:1px solid var(--line);box-shadow:none;border-radius:16px;}
 .fp-title,.fp-h,.fp-area-name{font-family:var(--serif);font-weight:700;}
-.cpn-panel,.rank-panel{border:1px solid var(--line);box-shadow:none;border-radius:16px;}
-.cpn-card,.rank-row,.cpn-link{border:1px solid var(--line);box-shadow:none;border-radius:12px;}
+.cpn-panel{border:1px solid var(--line);box-shadow:none;border-radius:16px;}
+.cpn-card,.cpn-link{border:1px solid var(--line);box-shadow:none;border-radius:12px;}
 .tkt-card{border:1px solid var(--line);border-radius:12px;box-shadow:none;overflow:hidden;}
 .tkt{border:1px solid var(--line);box-shadow:none;border-radius:12px;overflow:hidden;}
 .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after,.tkt-l::before,.tkt-l::after{border-color:var(--line);}
-.rank-row:active,.cpn-card:active{transform:translateY(1px);box-shadow:none;}
+.cpn-card:active{transform:translateY(1px);box-shadow:none;}
 </style>
 <style id="rdCss5">
 /* ===== REDESIGN 2026 — phase 3 fixes (furu real-device review 2026-12-23) ===== */
@@ -2048,7 +2036,7 @@ body .hc-btn .hc-btn-tx{display:block;}
 }
 </style>
 
-<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=6">
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=8">
 <script defer src="/assets/worelu-design/geography.js?v=1"></script>
 <script defer src="/assets/worelu-design/editorial.js?v=5"></script>
 <style id="wr-search-safety">#search.search-top{margin-top:16px!important;}</style>
@@ -2225,21 +2213,6 @@ body .hc-btn .hc-btn-tx{display:block;}
     <p class="pr-divider"><span class="pr-tag">PR</span>楽天トラベルの広告を含みます</p>
   </section>
 
-  <section class="wrap ippai" id="ippai" aria-label="一杯から宿を探す">
-    <div class="ippai-card">
-      <div class="ippai-media"><img src="/assets/67fb15e8c5c8efd4.webp" alt="温泉通りののれんのラーメン屋のイラスト" loading="lazy" decoding="async" /></div>
-      <div class="ippai-body">
-        <h2 class="ippai-title">一杯から宿を探す</h2>
-        <p class="ippai-lead">湯上がりの一杯から、泊まる宿を逆引きできます。このサイトだけの探し方です。</p>
-        <div class="ippai-btns">
-          <button type="button" class="ippai-btn" id="ippaiWalk5" aria-pressed="false"><svg aria-hidden="true"><use href="#i-walk"/></svg>ラーメン店まで徒歩5分以内</button>
-          <button type="button" class="ippai-btn" id="ippaiNight" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg>21時以降も営業</button>
-        </div>
-        <svg class="ippai-chick" aria-hidden="true"><use href="#i-logo"/></svg>
-        <p class="ippai-note">押すと、下の「宿からラーメンまで近い順」ランキングに条件が入ります。</p>
-      </div>
-    </div>
-  </section>
 
 
 
@@ -2529,7 +2502,7 @@ body .hc-btn .hc-btn-tx{display:block;}
 
 <div class="ht-item">
         <div class="ht-phead"><span class="ht-ava"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#FFD94D" stroke="#43302A" stroke-width="2.5"/><circle cx="18" cy="24" r="2.2" fill="#43302A"/><circle cx="30" cy="24" r="2.2" fill="#43302A"/><path d="M20 30 L28 30 L24 35 Z" fill="#FF8A3D" stroke="#43302A" stroke-width="2" stroke-linejoin="round"/></svg></span><div class="ht-who"><div class="ht-dname">ひよこ｜温泉と一杯</div><div class="ht-uname">hiyoko_web ・ Threads</div></div><span class="ht-time">17:37</span></div>
-        <div class="ht-body"><p class="ht-lead">年末の下呂まで、名古屋からは宿泊者バスの往復が特急より4,400円安いよ</p><p class="ht-name">特急ひだは通常期の指定席で片道4,700円、約1時間30分で往復9,400円だよ</p></div>
+        <div class="ht-body"><p class="ht-lead">年末の下呂まで、名古屋からは宿泊者バスの往復が特急より4,400円安いよ</p><p class="ht-name">特急ひだは​通常期の​指定席で​片道4,700円、​約1時間30分で​往復9,400円だよ</p></div>
         <div class="ht-foot"><a class="ht-acts" href="https://www.threads.com/@hiyoko_web/post/DhPpJ68FXtC" target="_blank" rel="noopener" aria-label="Threadsの投稿を見る"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.1a5 5 0 1 1 7.5 6.5Z"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg><span class="ht-th">Threadsで見る</span></a><a class="ht-go" href="/onsen/gero/">下呂温泉の宿を見る →</a></div>
       </div>
 
@@ -2580,19 +2553,6 @@ body .hc-btn .hc-btn-tx{display:block;}
     </div>
   </section>
 
-  <!-- 宿からラーメンまで近い順（掲載している座標から計算） -->
-  <section class="block wrap" id="chikai">
-    <div class="sec-head">
-      <span class="sec-icon" style="background:var(--pink-soft);color:var(--pink)" aria-hidden="true"><svg><use href="#i-walk"/></svg></span>
-      <h2>宿から<wbr>ラーメンまで<wbr>近い順</h2>
-    </div>
-    <p class="sec-sub">掲載している<wbr>全部の<wbr>宿から、<wbr>一番近い<wbr>ラーメン店までの<wbr>距離を<wbr>くらべました。<wbr>湯上がりに<wbr>すぐ<wbr>行ける<wbr>宿を<wbr>探すときに。</p>
-    <div class="rank-panel">
-    <div class="filter-row"><button class="chip" type="button" id="rankNight" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も開いている店だけ</button><button class="chip" type="button" id="rankWalk5" aria-pressed="false"><svg aria-hidden="true"><use href="#i-walk"/></svg>徒歩5分以内だけ</button></div>
-    <ol class="rank-list" id="rankList"></ol>
-    <p class="rank-note">距離は宿と店の位置から計算した直線距離で、徒歩時間は80m／分で換算した目安です。実際の道のりはもう少し長くなります。宿の位置は楽天トラベル、店の位置は食べログに載っている地図の位置です。</p>
-    </div>
-  </section>
 
   <!-- ABOUT -->
   <section class="block wrap" id="about">
@@ -17057,6 +17017,25 @@ body .hc-btn .hc-btn-tx{display:block;}
   var currentItems = [], currentAreaName = "";
 
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  /* 長文の段落分け（2026-12-23）：150字超の塊テキストを文単位で2文ずつ段落に分ける。
+     入れるのは段落（<p>）だけで、文言・事実は一切変えない。静的ページ生成ツール側と同一規則。 */
+  function splitParas(text){
+    var t = String(text == null ? "" : text);
+    if(t.length <= 150) return [t];
+    var sents = t.match(/[^。！？]*[。！？]+[」』）〉】]?|[^。！？]+$/g) || [t];
+    var paras = [];
+    for(var i = 0; i < sents.length; i += 2) paras.push(sents.slice(i, i + 2).join(""));
+    if(paras.length > 2){
+      var lastSents = (paras[paras.length - 1].match(/。|！|？/g) || []).length;
+      if(lastSents === 1) paras[paras.length - 2] += paras.pop();
+    }
+    return paras;
+  }
+  function parasHtml(text, cls){
+    return splitParas(text).map(function(p){
+      return cls ? '<p class="'+cls+'">'+esc(p)+'</p>' : '<p>'+esc(p)+'</p>';
+    }).join("");
+  }
   /* Areas whose food listings are not ramen (e.g. 黒川温泉: izakaya /
      local-food / tonkatsu only) carry foodName, and every count label,
      heading and pin for their food section uses it instead of ラーメン,
@@ -17102,51 +17081,13 @@ body .hc-btn .hc-btn-tx{display:block;}
     var nr = nearestPlace(inn, a.ramens);
     if(!nr) return "";
     var far = nr.dist > 2000;
-    return '<p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>'+(a.foodName ? '一番近い夜の一杯：' : '一番近いラーメン：')+'<b>'+esc(nr.item.name)+'</b>まで'+(far ? '車で約'+carMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・車換算の目安）' : '徒歩約'+walkMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・徒歩換算の目安）')+'</span></p>';
+    return '<p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">'+(a.foodName ? '一番近い夜の一杯：' : '一番近いラーメン：')+'</span></span><b class="near-name">'+esc(nr.item.name.replace(/[\u200b\u00ad]/g, ""))+'</b><span class="near-dist">まで'+(far ? '車で約'+carMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・車換算の目安）' : '徒歩約'+walkMin(nr.dist)+'分（直線距離'+fmtDist(nr.dist)+'・徒歩換算の目安）')+'</span></p>';
   }
   function nearInnRow(a, ramen){
     var ni = nearestPlace(ramen, a.inns);
     if(!ni) return "";
     return '<div class="rc-inn"><dt><svg aria-hidden="true"><use href="#i-house"/></svg>近くの宿</dt><dd>'+esc(ni.item.name)+'<span>（直線'+fmtDist(ni.dist)+'）</span></dd></div>';
   }
-
-  /* ===== 宿からラーメンまで近い順（2026-12-01） ===== */
-  var rankNightOnly = false;
-  function renderRank(){
-    var el = document.getElementById("rankList");
-    if(!el) return;
-    var rows = [];
-    AREAS.forEach(function(a){
-      if(a.foodName) return;
-      var shops = a.ramens.filter(function(r){ return !rankNightOnly || r.night; });
-      a.inns.forEach(function(i){
-        if(typeof i.lat !== "number" || typeof i.lng !== "number") return;
-        var nr = nearestPlace(i, shops);
-        if(nr) rows.push({ a:a, inn:i, shop:nr.item, dist:nr.dist });
-      });
-    });
-    rows.sort(function(x, y){ return x.dist - y.dist; });
-    el.innerHTML = rows.slice(0, 10).map(function(r, k){
-      return '<li><button type="button" class="rank-row" data-rank-area="' + r.a.id + '">'
-        + '<span class="rank-no">' + (k + 1) + '</span>'
-        + '<span class="rank-body"><span class="rank-area">' + esc(r.a.name) + '（' + esc(r.a.pref) + '）</span>'
-        + '<span class="rank-pair"><b>' + esc(r.inn.name) + '</b><span class="rank-to">から</span><b>' + esc(r.shop.name) + '</b></span></span>'
-        + '<span class="rank-walk"><b>徒歩約' + walkMin(r.dist) + '分</b><small>直線' + fmtDist(r.dist) + '</small></span>'
-        + '</button></li>';
-    }).join("");
-  }
-  (function(){
-    var nb = document.getElementById("rankNight"), list = document.getElementById("rankList");
-    if(!nb || !list) return;
-    nb.addEventListener("click", function(){
-      rankNightOnly = !rankNightOnly; nb.setAttribute("aria-pressed", String(rankNightOnly)); renderRank();
-    });
-    list.addEventListener("click", function(e){
-      var b = e.target.closest("[data-rank-area]");
-      if(b){ selectArea(b.getAttribute("data-rank-area")); scrollToGuidePanel(); }
-    });
-    renderRank();
-  })();
 
   /* ===== 夜のちょうちんモード（2026-12-01）：日本時間の21時〜翌4時 ===== */
   (function(){
@@ -17411,7 +17352,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       + '<h2 id="fpTitle">'+esc(f.title)+'</h2><p class="fp-lead">'+esc(f.lead)+'</p>'
       + '<div class="car-tags">'+f.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+'</div></div>'
       + '</header>'
-      + '<section class="fp-why"><h3>今の季節に行く理由</h3><p>'+esc(f.why)+'</p></section>'
+      + '<section class="fp-why"><h3>今の季節に行く理由</h3>'+parasHtml(f.why, "")+'</section>'
       + (f.picks && f.picks.length ? '<h3 class="fp-h">迷ったら、この3つ</h3><div class="fp-picks">'+f.picks.map(fpPickCard).join("")+'</div>' : '')
       + fpCompare(f)
       + '<h3 class="fp-h">この特集の温泉地（'+f.areas.length+'か所）</h3>'
@@ -19197,7 +19138,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       '<div class="guide-hero"><img src="'+a.img+'" alt="'+esc(a.imgAlt)+'" />'
       + '<span class="cap">'+icon("i-onsen")+' '+esc(a.name)+'（'+esc(a.pref)+'）</span></div>'
       + '<div class="guide-in">'
-      + '<p class="guide-about">'+esc(a.about)+'</p>'
+      + parasHtml(a.about, "guide-about")
       + '<div class="fact-chips">'+a.facts.map(function(f){
           return '<div class="fact '+f.cls+'"><span class="fact-label">'+esc(f.label)+'</span><span class="fact-val">'+esc(f.val)+'</span></div>';
         }).join("")+'</div>'
@@ -19383,7 +19324,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       cards += svcCard("遊び", "観光体験・アクティビティ", "", [["探せること", s.exp.use]], SVC_EXP_URL, "楽天トラベル観光体験で探す");
     }
     return '<h3 class="sub c-mint">移動と遊びの予約</h3>'
-      + '<p class="sec-sub">この温泉地への行き方と、着いてからの移動に使えるものを置いています。料金と空きは楽天トラベルの各ページで確かめてください。</p>'
+      + '<p class="sec-sub">この温泉地への​行き方と、​着いてからの​移動に​使えるものを​置いています。​料金と​空きは​楽天トラベルの​各ページで​確かめてください。</p>'
       + '<div class="goods-list">'+cards+'</div>';
   }
   function goodsCard(g){
@@ -19414,7 +19355,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       + '<div class="card-top"><h4>'+esc(s.name)+'</h4></div>'
       + (s.threads ? '<div class="badges"><span class="badge threads">Threadsで紹介</span></div>' : '')
       + '<p class="spot-meta">'+esc(s.meta + (s.addr ? ' ・ ' + s.addr : ''))+'</p>'
-      + '<p>'+esc(s.text)+'</p>'
+      + parasHtml(s.text, "")
       + '</article>';
   }
   function spotsHtml(a){
@@ -19472,7 +19413,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       + '<div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>'+esc(r.late)+'</dd></div>'
       + nearInnRow(a, r)
       + '</dl>'
-      + '<p class="rc-text">'+esc(r.text)+'</p>'
+      + parasHtml(r.text, "rc-text")
       + '</article>';
   }
 
@@ -19657,7 +19598,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       + '<div class="itab-panel" data-ipanel="feat">'
       + '<div class="badges">'+badges.map(badgeHtml).join("")+'</div>'
       + (inn.rating ? '<p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>'+esc(inn.rating)+' <span>口コミ '+esc(inn.reviews)+'件（楽天トラベル・2026年11月確認）</span></p>' : '')
-      + '<p class="d-text">'+esc(inn.text)+'</p>'
+      + parasHtml(inn.text, "d-text")
       + '<div class="price-row"><span class="price">'+esc(inn.price)+'<small> 〜／1名（2名1室・目安）</small></span></div>'
       + '<span class="watch-note">'+icon("i-search")+' '+inn.note+'<br />'+esc(inn.state)+'</span>'
       + (inn.rt ? '<p class="pr-line">楽天トラベルの予約ページへ移動します</p>' + '<a class="btn btn-rakuten" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">空室・宿泊プランを確認する</a>' : '')
@@ -19955,50 +19896,6 @@ body .hc-btn .hc-btn-tx{display:block;}
     });
   })();
 
-  /* 「一杯から宿を探す」→ ランキングの条件に接続 */
-  var rankWalk5 = false;
-  var renderRankBase = renderRank;
-  renderRank = function(){
-    if(!rankWalk5){ renderRankBase(); return; }
-    var el = document.getElementById("rankList");
-    if(!el) return;
-    var rows = [];
-    AREAS.forEach(function(a){
-      if(a.foodName) return;
-      var shops = a.ramens.filter(function(r){ return !rankNightOnly || r.night; });
-      a.inns.forEach(function(i){
-        if(typeof i.lat !== "number" || typeof i.lng !== "number") return;
-        var nr = nearestPlace(i, shops);
-        if(nr && nr.dist <= 400) rows.push({ a: a, inn: i, shop: nr.item, dist: nr.dist });
-      });
-    });
-    rows.sort(function(x, y){ return x.dist - y.dist; });
-    el.innerHTML = rows.length ? rows.slice(0, 10).map(function(r, k){
-      return '<li><button type="button" class="rank-row" data-rank-area="' + r.a.id + '">'
-        + '<span class="rank-no">' + (k + 1) + '</span>'
-        + '<span class="rank-body"><span class="rank-area">' + esc(r.a.name) + '（' + esc(r.a.pref) + '）</span>'
-        + '<span class="rank-pair"><b>' + esc(r.inn.name) + '</b><span class="rank-to">から</span><b>' + esc(r.shop.name) + '</b></span></span>'
-        + '<span class="rank-walk"><b>徒歩約' + walkMin(r.dist) + '分</b><small>直線' + fmtDist(r.dist) + '</small></span>'
-        + '</button></li>';
-    }).join("") : '<li class="rank-empty">徒歩5分以内の宿は、条件に合うものが見つかりませんでした</li>';
-  };
-  (function(){
-    var chip = document.getElementById("rankWalk5");
-    var ipW = document.getElementById("ippaiWalk5"), ipN = document.getElementById("ippaiNight");
-    var nightChip = document.getElementById("rankNight");
-    function syncWalk(){
-      if(chip) chip.setAttribute("aria-pressed", String(rankWalk5));
-      if(ipW) ipW.setAttribute("aria-pressed", String(rankWalk5));
-    }
-    function goRank(){ document.getElementById("chikai").scrollIntoView({ behavior: "smooth" }); }
-    if(chip) chip.addEventListener("click", function(){ rankWalk5 = !rankWalk5; syncWalk(); renderRank(); });
-    if(ipW) ipW.addEventListener("click", function(){ rankWalk5 = !rankWalk5; syncWalk(); renderRank(); goRank(); });
-    if(ipN) ipN.addEventListener("click", function(){
-      if(nightChip){ nightChip.click(); ipN.setAttribute("aria-pressed", nightChip.getAttribute("aria-pressed")); }
-      goRank();
-    });
-  })();
-
   /* 日本地図：地方ごとの掲載温泉地数 */
   (function(){
     var counts = {};
@@ -20148,24 +20045,11 @@ body .hc-btn .hc-btn-tx{display:block;}
   var btn = document.getElementById('hcOpen');
   if(!btn) return;
   var t = null;
-  /* while the "closest ramen" ranking crosses the button's height, keep the
-     button hidden even after scrolling stops: ranking rows carry right-aligned
-     walk-time text that would otherwise sit under it. State is a pure function
-     of scroll position, checked in the scroll handler below. */
-  var rankSec = document.getElementById('chikai');
-  function rankCheck(){
-    if(!rankSec) return;
-    var r = rankSec.getBoundingClientRect();
-    var y = window.innerHeight * 0.82;
-    btn.classList.toggle('hc-rankhide', r.top < y && r.bottom > y);
-  }
   window.addEventListener('scroll', function(){
     btn.classList.add('hc-away');
     if(t) clearTimeout(t);
     t = setTimeout(function(){ btn.classList.remove('hc-away'); }, 700);
-    rankCheck();
   }, {passive:true});
-  rankCheck();
 })();
 </script>
 <script>

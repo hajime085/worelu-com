@@ -134,8 +134,8 @@
   .navlinks a:hover{background:var(--pink-soft);}
   /* 文字の大きさの切り替え（標準・大・特大）。本文の文字だけを大きくし、枠や並びは変えない */
   .fs-btn{
-    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 9px;margin-left:6px;
-    border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
+    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;margin-left:6px;
+    border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
     box-shadow:0 2px 0 var(--ink);cursor:pointer;white-space:nowrap;
   }
   .fs-btn:active{transform:translateY(2px);box-shadow:none;}
@@ -506,7 +506,7 @@
   @media(min-width:760px){.cpn-panel{padding:22px 24px;}}
   .cpn-grid{display:grid;gap:10px;margin:12px 0 0;}
   @media(min-width:760px){.cpn-grid{grid-template-columns:repeat(3,1fr);}}
-  .cpn-card{display:block;padding:12px 14px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
+  .cpn-card{display:block;padding:14px 16px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
@@ -568,25 +568,6 @@
   .yz-l3 .yz-bar i.on{background:#5AA9D6;} .yz-l4 .yz-bar i.on{background:#2F6FA8;}
   .yz-say{grid-column:1 / -1;font-size:calc(15px * var(--fs));font-weight:800;color:var(--ink);}
   .yz-why{grid-column:1 / -1;font-size:calc(12px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.55;}
-  /* 近い順ランキング */
-  .rank-panel{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px 14px;}
-  @media(min-width:760px){.rank-panel{padding:22px 24px;}}
-  .rank-panel .filter-row{margin:0;}
-  .rank-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;}
-  @media(min-width:760px){.rank-list{grid-template-columns:1fr 1fr;}}
-  .rank-row{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font:inherit;color:var(--ink);text-align:left;cursor:pointer;}
-  .rank-row:active{transform:translateY(2px);box-shadow:none;}
-  .rank-no{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--sun-soft);border:2px solid var(--ink);font-weight:800;font-size:calc(16px * var(--fs));}
-  .rank-list li:nth-child(-n+3) .rank-no{background:var(--pink);color:#fff;}
-  .rank-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-  .rank-area{font-size:calc(12px * var(--fs));font-weight:800;color:var(--sky);}
-  .rank-pair{font-size:calc(14px * var(--fs));line-height:1.5;}
-  .rank-pair b{font-weight:800;display:inline-block;max-width:100%;overflow-wrap:anywhere;}
-  .rank-to{margin:0 4px;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:700;}
-  .rank-walk{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
-  .rank-walk b{font-size:calc(15px * var(--fs));font-weight:800;color:var(--pink);white-space:nowrap;}
-  .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
-  .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
@@ -656,7 +637,7 @@
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
   .area-card img{aspect-ratio:3/2;object-fit:cover;width:100%;}
-  .area-card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .area-card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
   .area-name{font-size:calc(20px * var(--fs));font-weight:800;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .pref{font-size:calc(12px * var(--fs));font-weight:800;background:var(--sky-soft);color:var(--sky);padding:3px 9px;border-radius:0;border:1.5px solid var(--sky);}
   .area-desc{font-size:calc(14px * var(--fs));color:var(--ink-soft);margin:0;font-weight:500;}
@@ -714,10 +695,10 @@
   }
   .guide-in{padding:20px 18px 24px;}
   @media(min-width:760px){.guide-in{padding:26px 28px 30px;}}
-  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 6px;}
+  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 10px;}
   .fact-chips{display:grid;gap:8px;margin:14px 0 4px;}
   @media(min-width:760px){.fact-chips{grid-template-columns:repeat(3,1fr);}}
-  .fact{border:2px solid var(--ink);border-radius:0;padding:10px 13px;background:var(--surface);}
+  .fact{border:2px solid var(--ink);border-radius:0;padding:12px 14px;background:var(--surface);}
   .fact .fact-label{display:block;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.06em;margin-bottom:2px;}
   .fact .fact-val{font-size:calc(14px * var(--fs));font-weight:700;line-height:1.55;display:block;}
   .fact-spring{border-color:var(--sky);background:var(--sky-soft);}
@@ -760,7 +741,7 @@
     flex:1;min-width:0;background:var(--surface);
     border:2.5px solid var(--ink);border-radius:0;
     box-shadow:4px 4px 0 var(--line);
-    padding:16px 14px 18px;
+    padding:18px 16px 20px;
   }
   @media(min-width:760px){.gtab-panels{padding:20px 20px 22px;}}
   /* Phones (<=640px): the file-spine rail becomes a horizontal tab bar at
@@ -787,7 +768,7 @@
   h3.sub.sub-goods{font-size:calc(15px * var(--fs));color:var(--ink-soft);}
   h3.sub.sub-goods::before{background:var(--line);}
   .goods-list{display:grid;gap:12px;}
-  .gcard{padding:14px 16px;}
+  .gcard{padding:16px 18px;}
   .g-cat{
     align-self:flex-start;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.05em;
     background:var(--sun-soft);border:1.5px solid var(--ink);border-radius:0;
@@ -903,7 +884,7 @@
   .cards{display:grid;gap:14px;}
   @media(min-width:760px){.cards{grid-template-columns:1fr 1fr;}}
   .card{
-    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:16px;position:relative;
+    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:18px;position:relative;
     box-shadow:4px 4px 0 var(--line);
     display:flex;flex-direction:column;height:100%;
   }
@@ -937,7 +918,8 @@
   .fp-lead{font-size:calc(15px * var(--fs));font-weight:600;color:var(--ink-soft);margin:0 0 12px;line-height:1.75;}
   .fp-why{margin:20px 0 6px;padding:16px 18px;background:var(--sun-soft);border-left:6px solid var(--sun);}
   .fp-why h3{margin:0 0 6px;font-size:calc(16px * var(--fs));font-weight:800;}
-  .fp-why p{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p{margin:0 0 10px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p:last-child{margin-bottom:0;}
   .fp-h{display:flex;align-items:center;gap:9px;margin:28px 0 12px;font-size:calc(18px * var(--fs));font-weight:800;}
   .fp-h::before{content:"";width:12px;height:12px;flex:none;border:2px solid var(--ink);background:var(--pink);}
   .fp-areas{display:grid;gap:16px;}
@@ -1009,7 +991,8 @@
   .rc-inn dt svg{color:var(--pink);}
   .rc-info dd{margin:0;flex:1;min-width:0;font-size:calc(14px * var(--fs));font-weight:700;line-height:1.75;color:var(--ink);}
   .rc-info dd span{font-weight:500;color:var(--ink-soft);}
-  .card p.rc-text{margin:0;}
+  .card p.rc-text{margin:0 0 8px;}
+  .card p.rc-text:last-child{margin-bottom:0;}
   .fav.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft);}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
   .badge{font-size:calc(12px * var(--fs));font-weight:800;padding:4px 10px;border-radius:0;color:#fff;word-break:keep-all;}
@@ -1484,8 +1467,11 @@
   @media(prefers-reduced-motion:reduce){.wx-skel{animation:none;}}
   /* ===== 改行（2026-11-30） =====
      日本語は文節の切れ目（<wbr>・ゼロ幅スペース）と句読点でだけ折り返す。
-     入りきらないときだけ、どこでも折り返してよい */
-  body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}
+     入りきらないときだけ、どこでも折り返してよい
+     ※2026-12-23：overflow-wrap は anywhere だと text-wrap:balance／pretty が
+       単語の途中の改行を選んでしまい（例：らーめ／ん屋）、行頭禁則も効かず
+       「。」だけが行頭に落ちるため、break-word に変更した */
+  body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;}
   p,li,.rp-desc,.co-meta,.watch-note,.near-line{text-wrap:pretty;}
   h1,h2,h3,h4,.map-title,.car-slide h3,.co-name,.ap-name{text-wrap:balance;}
   /* ===== 「すべての温泉地を見る」と「おすすめ特集」の間を空ける ===== */
@@ -1631,7 +1617,7 @@
 .crumbs{max-width:1200px;margin:0 auto;padding:12px 16px 0;font-size:calc(12.5px * var(--fs));color:var(--ink-soft)}
 .crumbs a{color:var(--ink-soft);text-decoration:none}
 .crumbs b{color:var(--ink)}
-.area-main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+.area-main{max-width:1200px;margin:0 auto;padding:0 18px 40px}
 .area-h1{font-size:calc(22px * var(--fs));font-weight:800;line-height:1.5;margin:10px 0 12px}
 .area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:1px solid var(--pink);box-shadow:none;padding:14px;border-radius:12px;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
 .area-cta:active{transform:translateY(1px);box-shadow:none}
@@ -1665,9 +1651,12 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .inn-head .rate-line svg{color:var(--gold)}
 .inn-head .rate-line span{display:block;font-size:calc(11px * var(--fs))}
 .inn-state{font-size:calc(13.5px * var(--fs));color:var(--ink-soft);margin:2px 0 0}
-.near-big{display:flex;align-items:center;gap:10px;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.near-big{display:block;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
 .near-big svg{width:24px;height:24px;color:var(--pink);flex:none}
 .near-big b{color:var(--pink)}
+.near-top{display:flex;align-items:center;gap:8px}
+.near-big .near-name{display:block;font-size:calc(15px * var(--fs));word-break:keep-all;overflow-wrap:anywhere}
+.near-dist{display:block;margin-top:2px}
 .inn-foot{display:flex;flex-direction:column;margin-top:10px}
 .inn-cta{width:100%;justify-content:center}
 .inn-cta::after{content:"↗";margin-left:6px;font-weight:800}
@@ -1679,7 +1668,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-h1{letter-spacing:.02em}
 </style>
-<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=6"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=8"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1794,21 +1783,22 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <h1 class="area-h1">京都 四条河原町の宿と、湯上がりに歩いて行けるラーメン</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-kawaramachi.webp?v=2" alt="夜の鴨川と先斗町の灯り、湯気の立つ背脂の醤油ラーメンのイラスト">
 <span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 京都 四条河原町（京都府）</span></div>
-<p class="guide-about">京都の繁華街、四条河原町のまわりです。最上階に露天風呂「八坂の湯」がある空庭テラス京都は京都河原町駅から歩いて1分、「河原町唯一の天然温泉」をうたうスーパーホテルも歩いて3分です。お寺と一体になった三井ガーデンホテルや、鴨川を望む大浴場のホテルもあります。四条河原町の交差点のまわりには夜0時半まで開くラーメン店が並び、木屋町には夜9時から朝6時まで開く店もあります。錦市場・先斗町・八坂神社へは、どの宿からも歩いて行けます。</p>
+<p class="guide-about">京都の繁華街、四条河原町のまわりです。最上階に露天風呂「八坂の湯」がある空庭テラス京都は京都河原町駅から歩いて1分、「河原町唯一の天然温泉」をうたうスーパーホテルも歩いて3分です。</p>
+<p class="guide-about">お寺と一体になった三井ガーデンホテルや、鴨川を望む大浴場のホテルもあります。四条河原町の交差点のまわりには夜0時半まで開くラーメン店が並び、木屋町には夜9時から朝6時まで開く店もあります。錦市場・先斗町・八坂神社へは、どの宿からも歩いて行けます。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">お風呂</span><span class="fact-val">空庭テラス京都の露天風呂・スーパーホテルの天然温泉（ほかのホテルは大浴場）</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">通年</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">阪急の京都河原町駅・京阪の祇園四条駅から歩いて1〜7分（掲載した宿の多く）</span></div></div>
 
 <a class="area-cta" href="https://worelu.com/#kawaramachi">地図・絞り込みつきのガイドで見る</a>
 
 <h3 class="sub c-pink">泊まる宿<span class="h3-note">8軒</span></h3>
 <div class="cards">
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener" aria-label="四条河原町温泉 空庭テラス京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/183584/183584.jpg" alt="四条河原町温泉 空庭テラス京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>四条河原町温泉 空庭テラス京都</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.49 <span>口コミ 322件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">最上階の露天風呂「八坂の湯」 ・ 京都河原町駅から徒歩1分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約1分（直線距離58m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥15,725<small> 〜／1名（2名1室・目安）</small></span></div><p>最上階に露天風呂と展望風呂がある、全102室のホテルです。阪急の京都河原町駅2番出口から歩いて1分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 御所の湯 スーパーホテル京都・四条河原町を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/75325/75325.jpg" alt="天然温泉 御所の湯 スーパーホテル京都・四条河原町の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 御所の湯 スーパーホテル京都・四条河原町</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.35 <span>口コミ 3,976件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">河原町唯一の天然温泉 ・ 朝食ビュッフェ無料</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 かがり 木屋町店</b>まで徒歩約2分（直線距離179m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,770<small> 〜／1名（2名1室・目安）</small></span></div><p>「河原町唯一の天然温泉」をうたうホテルで、健康朝食のビュッフェは無料です。京都河原町駅から歩いて約3分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener" aria-label="三井ガーデンホテル京都河原町浄教寺を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/180045/180045.jpg" alt="三井ガーデンホテル京都河原町浄教寺の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>三井ガーデンホテル京都河原町浄教寺</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.50 <span>口コミ 432件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">寺院と一体の「寺のホテル」 ・ 大浴場</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約2分（直線距離186m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,379<small> 〜／1名（2名1室・目安）</small></span></div><p>浄教寺というお寺と一体になった「寺のホテル」です。先斗町や祇園へも歩いて行けます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener" aria-label="ソラリア西鉄ホテル京都プレミア 三条鴨川を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/158845/158845.jpg" alt="ソラリア西鉄ホテル京都プレミア 三条鴨川の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ソラリア西鉄ホテル京都プレミア 三条鴨川</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.43 <span>口コミ 772件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">鴨川を望む客室と大浴場 ・ 京都市役所前駅から徒歩約1分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>京都ラーメンたかばし 四条河原町店</b>まで徒歩約6分（直線距離462m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥11,600<small> 〜／1名（2名1室・目安）</small></span></div><p>鴨川を望む客室と大浴場がある、和モダンなホテルです。京料理の朝食が楽しめます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener" aria-label="ホテルグランバッハ京都セレクトを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/145279/145279.jpg" alt="ホテルグランバッハ京都セレクトの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルグランバッハ京都セレクト</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.32 <span>口コミ 811件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2024年9月リニューアル ・ 京都河原町駅から徒歩5分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約4分（直線距離328m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,524<small> 〜／1名（2名1室・目安）</small></span></div><p>2024年9月にリニューアルしたホテルで、バー＆ラウンジでアルコールが1杯無料です。入口は四条通ではなく麩屋町通の側です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener" aria-label="京都グランベルホテルを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/162930/162930.jpg" alt="京都グランベルホテルの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>京都グランベルホテル</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.80 <span>口コミ 306件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場 ・ 祇園四条駅から徒歩2分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>らーめん ふく井</b>まで徒歩約3分（直線距離264m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥11,000<small> 〜／1名（2名1室・目安）</small></span></div><p>祇園四条駅から歩いて2分のホテルです。八坂神社まで歩いて約8分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener" aria-label="ホテル ザ セレスティン京都祇園を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/160991/160991.jpg" alt="ホテル ザ セレスティン京都祇園の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテル ザ セレスティン京都祇園</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.71 <span>口コミ 237件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場 ・ 祇園四条駅から徒歩約9分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺屋 優光 河原町</b>まで徒歩約7分（直線距離597m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥18,673<small> 〜／1名（2名1室・目安）</small></span></div><p>建仁寺の向かい、八坂の塔を望む祇園の一角にあるホテルです。宿泊者専用の大浴場があり、京都駅からは無料シャトルバスが出ています。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener" aria-label="ホテルモントレ京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/55347/55347.jpg" alt="ホテルモントレ京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルモントレ京都</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.49 <span>口コミ 5,423件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">最上階の天然温泉スパ「トリニテ」 ・ 烏丸御池駅から徒歩2分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>京都ラーメンたかばし 四条河原町店</b>まで徒歩約10分（直線距離838m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,240<small> 〜／1名（2名1室・目安）</small></span></div><p>烏丸三条の英国調ホテルで、最上階に天然温泉スパ「トリニテ」があります。地下鉄の烏丸御池駅から歩いて約2分です。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener" aria-label="四条河原町温泉 空庭テラス京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/183584/183584.jpg" alt="四条河原町温泉 空庭テラス京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>四条河原町温泉 空庭テラス京都</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.49 <span>口コミ 322件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">最上階の露天風呂「八坂の湯」 ・ 京都河原町駅から徒歩1分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺屋 優光 河原町</b><span class="near-dist">まで徒歩約1分（直線距離58m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥15,725<small> 〜／1名（2名1室・目安）</small></span></div><p>最上階に露天風呂と展望風呂がある、全102室のホテルです。阪急の京都河原町駅2番出口から歩いて1分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F183584%2F183584.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 御所の湯 スーパーホテル京都・四条河原町を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/75325/75325.jpg" alt="天然温泉 御所の湯 スーパーホテル京都・四条河原町の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 御所の湯 スーパーホテル京都・四条河原町</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.35 <span>口コミ 3,976件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">河原町唯一の天然温泉 ・ 朝食ビュッフェ無料</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺屋 かがり 木屋町店</b><span class="near-dist">まで徒歩約2分（直線距離179m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,770<small> 〜／1名（2名1室・目安）</small></span></div><p>「河原町唯一の天然温泉」をうたうホテルで、健康朝食のビュッフェは無料です。京都河原町駅から歩いて約3分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75325%2F75325.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener" aria-label="三井ガーデンホテル京都河原町浄教寺を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/180045/180045.jpg" alt="三井ガーデンホテル京都河原町浄教寺の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>三井ガーデンホテル京都河原町浄教寺</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.50 <span>口コミ 432件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">寺院と一体の「寺のホテル」 ・ 大浴場</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺屋 優光 河原町</b><span class="near-dist">まで徒歩約2分（直線距離186m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,379<small> 〜／1名（2名1室・目安）</small></span></div><p>浄教寺というお寺と一体になった「寺のホテル」です。先斗町や祇園へも歩いて行けます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180045%2F180045.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener" aria-label="ソラリア西鉄ホテル京都プレミア 三条鴨川を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/158845/158845.jpg" alt="ソラリア西鉄ホテル京都プレミア 三条鴨川の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ソラリア西鉄ホテル京都プレミア 三条鴨川</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.43 <span>口コミ 772件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">鴨川を望む客室と大浴場 ・ 京都市役所前駅から徒歩約1分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">京都ラーメンたかばし 四条河原町店</b><span class="near-dist">まで徒歩約6分（直線距離462m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥11,600<small> 〜／1名（2名1室・目安）</small></span></div><p>鴨川を望む客室と大浴場がある、和モダンなホテルです。京料理の朝食が楽しめます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F158845%2F158845.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener" aria-label="ホテルグランバッハ京都セレクトを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/145279/145279.jpg" alt="ホテルグランバッハ京都セレクトの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルグランバッハ京都セレクト</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.32 <span>口コミ 811件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2024年9月リニューアル ・ 京都河原町駅から徒歩5分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺屋 優光 河原町</b><span class="near-dist">まで徒歩約4分（直線距離328m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,524<small> 〜／1名（2名1室・目安）</small></span></div><p>2024年9月にリニューアルしたホテルで、バー＆ラウンジでアルコールが1杯無料です。入口は四条通ではなく麩屋町通の側です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F145279%2F145279.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener" aria-label="京都グランベルホテルを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/162930/162930.jpg" alt="京都グランベルホテルの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>京都グランベルホテル</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.80 <span>口コミ 306件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場 ・ 祇園四条駅から徒歩2分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">らーめん ふく井</b><span class="near-dist">まで徒歩約3分（直線距離264m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥11,000<small> 〜／1名（2名1室・目安）</small></span></div><p>祇園四条駅から歩いて2分のホテルです。八坂神社まで歩いて約8分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162930%2F162930.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener" aria-label="ホテル ザ セレスティン京都祇園を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/160991/160991.jpg" alt="ホテル ザ セレスティン京都祇園の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテル ザ セレスティン京都祇園</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.71 <span>口コミ 237件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場 ・ 祇園四条駅から徒歩約9分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺屋 優光 河原町</b><span class="near-dist">まで徒歩約7分（直線距離597m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥18,673<small> 〜／1名（2名1室・目安）</small></span></div><p>建仁寺の向かい、八坂の塔を望む祇園の一角にあるホテルです。宿泊者専用の大浴場があり、京都駅からは無料シャトルバスが出ています。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F160991%2F160991.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener" aria-label="ホテルモントレ京都を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/55347/55347.jpg" alt="ホテルモントレ京都の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルモントレ京都</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.49 <span>口コミ 5,423件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">最上階の天然温泉スパ「トリニテ」 ・ 烏丸御池駅から徒歩2分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">京都ラーメンたかばし 四条河原町店</b><span class="near-dist">まで徒歩約10分（直線距離838m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,240<small> 〜／1名（2名1室・目安）</small></span></div><p>烏丸三条の英国調ホテルで、最上階に天然温泉スパ「トリニテ」があります。地下鉄の烏丸御池駅から歩いて約2分です。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F55347%2F55347.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#kawaramachi">宿の詳細・周辺情報を見る</a></div></article>
 </div>
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">ラーメン 5店</span></h3>

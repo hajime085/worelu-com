@@ -134,8 +134,8 @@
   .navlinks a:hover{background:var(--pink-soft);}
   /* 文字の大きさの切り替え（標準・大・特大）。本文の文字だけを大きくし、枠や並びは変えない */
   .fs-btn{
-    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 9px;margin-left:6px;
-    border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
+    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;margin-left:6px;
+    border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
     box-shadow:0 2px 0 var(--ink);cursor:pointer;white-space:nowrap;
   }
   .fs-btn:active{transform:translateY(2px);box-shadow:none;}
@@ -506,7 +506,7 @@
   @media(min-width:760px){.cpn-panel{padding:22px 24px;}}
   .cpn-grid{display:grid;gap:10px;margin:12px 0 0;}
   @media(min-width:760px){.cpn-grid{grid-template-columns:repeat(3,1fr);}}
-  .cpn-card{display:block;padding:12px 14px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
+  .cpn-card{display:block;padding:14px 16px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
@@ -568,25 +568,6 @@
   .yz-l3 .yz-bar i.on{background:#5AA9D6;} .yz-l4 .yz-bar i.on{background:#2F6FA8;}
   .yz-say{grid-column:1 / -1;font-size:calc(15px * var(--fs));font-weight:800;color:var(--ink);}
   .yz-why{grid-column:1 / -1;font-size:calc(12px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.55;}
-  /* 近い順ランキング */
-  .rank-panel{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px 14px;}
-  @media(min-width:760px){.rank-panel{padding:22px 24px;}}
-  .rank-panel .filter-row{margin:0;}
-  .rank-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;}
-  @media(min-width:760px){.rank-list{grid-template-columns:1fr 1fr;}}
-  .rank-row{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font:inherit;color:var(--ink);text-align:left;cursor:pointer;}
-  .rank-row:active{transform:translateY(2px);box-shadow:none;}
-  .rank-no{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--sun-soft);border:2px solid var(--ink);font-weight:800;font-size:calc(16px * var(--fs));}
-  .rank-list li:nth-child(-n+3) .rank-no{background:var(--pink);color:#fff;}
-  .rank-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-  .rank-area{font-size:calc(12px * var(--fs));font-weight:800;color:var(--sky);}
-  .rank-pair{font-size:calc(14px * var(--fs));line-height:1.5;}
-  .rank-pair b{font-weight:800;display:inline-block;max-width:100%;overflow-wrap:anywhere;}
-  .rank-to{margin:0 4px;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:700;}
-  .rank-walk{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
-  .rank-walk b{font-size:calc(15px * var(--fs));font-weight:800;color:var(--pink);white-space:nowrap;}
-  .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
-  .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
@@ -656,7 +637,7 @@
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
   .area-card img{aspect-ratio:3/2;object-fit:cover;width:100%;}
-  .area-card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .area-card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
   .area-name{font-size:calc(20px * var(--fs));font-weight:800;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .pref{font-size:calc(12px * var(--fs));font-weight:800;background:var(--sky-soft);color:var(--sky);padding:3px 9px;border-radius:0;border:1.5px solid var(--sky);}
   .area-desc{font-size:calc(14px * var(--fs));color:var(--ink-soft);margin:0;font-weight:500;}
@@ -714,10 +695,10 @@
   }
   .guide-in{padding:20px 18px 24px;}
   @media(min-width:760px){.guide-in{padding:26px 28px 30px;}}
-  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 6px;}
+  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 10px;}
   .fact-chips{display:grid;gap:8px;margin:14px 0 4px;}
   @media(min-width:760px){.fact-chips{grid-template-columns:repeat(3,1fr);}}
-  .fact{border:2px solid var(--ink);border-radius:0;padding:10px 13px;background:var(--surface);}
+  .fact{border:2px solid var(--ink);border-radius:0;padding:12px 14px;background:var(--surface);}
   .fact .fact-label{display:block;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.06em;margin-bottom:2px;}
   .fact .fact-val{font-size:calc(14px * var(--fs));font-weight:700;line-height:1.55;display:block;}
   .fact-spring{border-color:var(--sky);background:var(--sky-soft);}
@@ -760,7 +741,7 @@
     flex:1;min-width:0;background:var(--surface);
     border:2.5px solid var(--ink);border-radius:0;
     box-shadow:4px 4px 0 var(--line);
-    padding:16px 14px 18px;
+    padding:18px 16px 20px;
   }
   @media(min-width:760px){.gtab-panels{padding:20px 20px 22px;}}
   /* Phones (<=640px): the file-spine rail becomes a horizontal tab bar at
@@ -787,7 +768,7 @@
   h3.sub.sub-goods{font-size:calc(15px * var(--fs));color:var(--ink-soft);}
   h3.sub.sub-goods::before{background:var(--line);}
   .goods-list{display:grid;gap:12px;}
-  .gcard{padding:14px 16px;}
+  .gcard{padding:16px 18px;}
   .g-cat{
     align-self:flex-start;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.05em;
     background:var(--sun-soft);border:1.5px solid var(--ink);border-radius:0;
@@ -903,7 +884,7 @@
   .cards{display:grid;gap:14px;}
   @media(min-width:760px){.cards{grid-template-columns:1fr 1fr;}}
   .card{
-    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:16px;position:relative;
+    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:18px;position:relative;
     box-shadow:4px 4px 0 var(--line);
     display:flex;flex-direction:column;height:100%;
   }
@@ -937,7 +918,8 @@
   .fp-lead{font-size:calc(15px * var(--fs));font-weight:600;color:var(--ink-soft);margin:0 0 12px;line-height:1.75;}
   .fp-why{margin:20px 0 6px;padding:16px 18px;background:var(--sun-soft);border-left:6px solid var(--sun);}
   .fp-why h3{margin:0 0 6px;font-size:calc(16px * var(--fs));font-weight:800;}
-  .fp-why p{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p{margin:0 0 10px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p:last-child{margin-bottom:0;}
   .fp-h{display:flex;align-items:center;gap:9px;margin:28px 0 12px;font-size:calc(18px * var(--fs));font-weight:800;}
   .fp-h::before{content:"";width:12px;height:12px;flex:none;border:2px solid var(--ink);background:var(--pink);}
   .fp-areas{display:grid;gap:16px;}
@@ -1009,7 +991,8 @@
   .rc-inn dt svg{color:var(--pink);}
   .rc-info dd{margin:0;flex:1;min-width:0;font-size:calc(14px * var(--fs));font-weight:700;line-height:1.75;color:var(--ink);}
   .rc-info dd span{font-weight:500;color:var(--ink-soft);}
-  .card p.rc-text{margin:0;}
+  .card p.rc-text{margin:0 0 8px;}
+  .card p.rc-text:last-child{margin-bottom:0;}
   .fav.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft);}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
   .badge{font-size:calc(12px * var(--fs));font-weight:800;padding:4px 10px;border-radius:0;color:#fff;word-break:keep-all;}
@@ -1484,8 +1467,11 @@
   @media(prefers-reduced-motion:reduce){.wx-skel{animation:none;}}
   /* ===== 改行（2026-11-30） =====
      日本語は文節の切れ目（<wbr>・ゼロ幅スペース）と句読点でだけ折り返す。
-     入りきらないときだけ、どこでも折り返してよい */
-  body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}
+     入りきらないときだけ、どこでも折り返してよい
+     ※2026-12-23：overflow-wrap は anywhere だと text-wrap:balance／pretty が
+       単語の途中の改行を選んでしまい（例：らーめ／ん屋）、行頭禁則も効かず
+       「。」だけが行頭に落ちるため、break-word に変更した */
+  body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;}
   p,li,.rp-desc,.co-meta,.watch-note,.near-line{text-wrap:pretty;}
   h1,h2,h3,h4,.map-title,.car-slide h3,.co-name,.ap-name{text-wrap:balance;}
   /* ===== 「すべての温泉地を見る」と「おすすめ特集」の間を空ける ===== */
@@ -1631,7 +1617,7 @@
 .crumbs{max-width:1200px;margin:0 auto;padding:12px 16px 0;font-size:calc(12.5px * var(--fs));color:var(--ink-soft)}
 .crumbs a{color:var(--ink-soft);text-decoration:none}
 .crumbs b{color:var(--ink)}
-.area-main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+.area-main{max-width:1200px;margin:0 auto;padding:0 18px 40px}
 .area-h1{font-size:calc(22px * var(--fs));font-weight:800;line-height:1.5;margin:10px 0 12px}
 .area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:1px solid var(--pink);box-shadow:none;padding:14px;border-radius:12px;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
 .area-cta:active{transform:translateY(1px);box-shadow:none}
@@ -1665,9 +1651,12 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .inn-head .rate-line svg{color:var(--gold)}
 .inn-head .rate-line span{display:block;font-size:calc(11px * var(--fs))}
 .inn-state{font-size:calc(13.5px * var(--fs));color:var(--ink-soft);margin:2px 0 0}
-.near-big{display:flex;align-items:center;gap:10px;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.near-big{display:block;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
 .near-big svg{width:24px;height:24px;color:var(--pink);flex:none}
 .near-big b{color:var(--pink)}
+.near-top{display:flex;align-items:center;gap:8px}
+.near-big .near-name{display:block;font-size:calc(15px * var(--fs));word-break:keep-all;overflow-wrap:anywhere}
+.near-dist{display:block;margin-top:2px}
 .inn-foot{display:flex;flex-direction:column;margin-top:10px}
 .inn-cta{width:100%;justify-content:center}
 .inn-cta::after{content:"↗";margin-left:6px;font-weight:800}
@@ -1679,7 +1668,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-h1{letter-spacing:.02em}
 </style>
-<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=6"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=8"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1794,21 +1783,22 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <h1 class="area-h1">浅草の宿と、湯上がりに歩いて行けるラーメン</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-asakusa.webp?v=2" alt="雷門の大きな提灯と仲見世、遠くの東京スカイツリー、湯気の立つ醤油ラーメンのイラスト">
 <span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 浅草（東京都）</span></div>
-<p class="guide-about">東京の浅草、雷門と浅草寺のまわりです。全館畳敷きの御宿 野乃浅草と野乃浅草別邸は、天然の黒湯の温泉が自慢で、浅草寺まで歩いて数分です。隅田川を一望する露天風呂のあるドーミーインEXPRESS浅草や、大浴場のあるホテルもあります。雷門の近くには24時間開くラーメン店や、夜遅くまで開く担々麺の店が並びます。628年に開かれた都内最古の寺・浅草寺へは、どの宿からも歩いて行けます。</p>
+<p class="guide-about">東京の浅草、雷門と浅草寺のまわりです。全館畳敷きの御宿 野乃浅草と野乃浅草別邸は、天然の黒湯の温泉が自慢で、浅草寺まで歩いて数分です。</p>
+<p class="guide-about">隅田川を一望する露天風呂のあるドーミーインEXPRESS浅草や、大浴場のあるホテルもあります。雷門の近くには24時間開くラーメン店や、夜遅くまで開く担々麺の店が並びます。628年に開かれた都内最古の寺・浅草寺へは、どの宿からも歩いて行けます。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">お風呂</span><span class="fact-val">御宿 野乃浅草・野乃浅草別邸は天然の黒湯温泉（ほかの宿は大浴場や客室の露天風呂など）</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">通年</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">東京メトロ銀座線・都営浅草線・東武線・つくばエクスプレスの浅草駅から徒歩1〜8分</span></div></div>
 
 <a class="area-cta" href="https://worelu.com/#asakusa">地図・絞り込みつきのガイドで見る</a>
 
 <h3 class="sub c-pink">泊まる宿<span class="h3-note">8軒</span></h3>
 <div class="cards">
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F176643%2F176643.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 凌雲の湯 御宿 野乃浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/176643/176643.jpg" alt="天然温泉 凌雲の湯 御宿 野乃浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 凌雲の湯 御宿 野乃浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.48 <span>口コミ 952件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">全館畳敷き ・ 天然の黒湯温泉 ・ 浅草寺まで徒歩3分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>来集軒（らいしゅうけん）</b>まで徒歩約3分（直線距離279m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥13,570<small> 〜／1名（2名1室・目安）</small></span></div><p>全館が畳敷きの和風のホテルで、天然の黒湯の温泉とサウナがあります。浅草寺まで歩いて3分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F176643%2F176643.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187462%2F187462.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 凌天の湯 御宿 野乃浅草別邸を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/187462/187462.jpg" alt="天然温泉 凌天の湯 御宿 野乃浅草別邸の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 凌天の湯 御宿 野乃浅草別邸</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.61 <span>口コミ 178件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">浅草観音温泉の黒湯 ・ セルフロウリュサウナ</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺処 一龍 浅草本店</b>まで徒歩約4分（直線距離295m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,305<small> 〜／1名（2名1室・目安）</small></span></div><p>浅草観音温泉の黒湯を使った天然温泉の大浴場と、セルフロウリュのサウナがあるホテルです。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187462%2F187462.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F819%2F819.html" target="_blank" rel="sponsored noopener" aria-label="展望大浴場あさひ湯 ドーミーインEXPRESS浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/819/819.jpg" alt="展望大浴場あさひ湯 ドーミーインEXPRESS浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>展望大浴場あさひ湯 ドーミーインEXPRESS浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.18 <span>口コミ 3,992件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">隅田川を一望する露天風呂 ・ 浅草駅から徒歩1分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>らーめん渡邉</b>まで徒歩約2分（直線距離124m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥9,085<small> 〜／1名（2名1室・目安）</small></span></div><p>隅田川の川面を一望する露天風呂があるホテルです。浅草駅の5番出口から歩いて1分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F819%2F819.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162808%2F162808.html" target="_blank" rel="sponsored noopener" aria-label="アパホテル〈浅草 田原町駅前〉を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/162808/162808.jpg" alt="アパホテル〈浅草 田原町駅前〉の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>アパホテル〈浅草 田原町駅前〉</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.28 <span>口コミ 1,268件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場と露天風呂 ・ 全465室</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>浅草坦坦亭</b>まで徒歩約4分（直線距離351m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,580<small> 〜／1名（2名1室・目安）</small></span></div><p>大浴場と露天風呂がある、全465室のホテルです。銀座線の田原町駅の前です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162808%2F162808.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F129965%2F129965.html" target="_blank" rel="sponsored noopener" aria-label="アパホテル〈浅草 蔵前〉を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/129965/129965.jpg" alt="アパホテル〈浅草 蔵前〉の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>アパホテル〈浅草 蔵前〉</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.14 <span>口コミ 3,863件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場と露天風呂 ・ 全301室</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>らーめん 鴨to葱 浅草店</b>まで徒歩約7分（直線距離582m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,670<small> 〜／1名（2名1室・目安）</small></span></div><p>大浴場と露天風呂がある、全301室のホテルです。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F129965%2F129965.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F179101%2F179101.html" target="_blank" rel="sponsored noopener" aria-label="トーセイホテルココネ浅草蔵前を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/179101/179101.jpg" alt="トーセイホテルココネ浅草蔵前の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>トーセイホテルココネ浅草蔵前</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.25 <span>口コミ 516件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2020年7月開業 ・ 男女別の大浴場</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>らーめん 鴨to葱 浅草店</b>まで徒歩約8分（直線距離644m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,150<small> 〜／1名（2名1室・目安）</small></span></div><p>2020年7月に開業した、男女別の大浴場があるホテルです。浅草駅から歩いて約6分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F179101%2F179101.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F177547%2F177547.html" target="_blank" rel="sponsored noopener" aria-label="プロスタイル旅館 東京浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/177547/177547.jpg" alt="プロスタイル旅館 東京浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>プロスタイル旅館 東京浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.46 <span>口コミ 166件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">半露天風呂付きの客室 ・ 全室畳敷き ・ 浅草寺まで徒歩6分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>麺処 一龍 浅草本店</b>まで徒歩約4分（直線距離290m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥23,000<small> 〜／1名（2名1室・目安）</small></span></div><p>全室が畳敷きで、半数以上の部屋に半露天風呂がある旅館です。浅草寺まで歩いて6分、隅田川のそばです。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F177547%2F177547.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F149160%2F149160.html" target="_blank" rel="sponsored noopener" aria-label="リッチモンドホテルプレミア浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/149160/149160.jpg" alt="リッチモンドホテルプレミア浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>リッチモンドホテルプレミア浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.54 <span>口コミ 1,683件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2026年11月にリニューアル ・ つくばエクスプレス浅草駅から徒歩3分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近いラーメン：<b>来集軒（らいしゅうけん）</b>まで徒歩約2分（直線距離192m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,650<small> 〜／1名（2名1室・目安）</small></span></div><p>2026年11月にリニューアルしたホテルで、浅草寺やスカイツリーを望める部屋があります。つくばエクスプレス浅草駅から歩いて3分です。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F149160%2F149160.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F176643%2F176643.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 凌雲の湯 御宿 野乃浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/176643/176643.jpg" alt="天然温泉 凌雲の湯 御宿 野乃浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 凌雲の湯 御宿 野乃浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.48 <span>口コミ 952件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">全館畳敷き ・ 天然の黒湯温泉 ・ 浅草寺まで徒歩3分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">来集軒（らいしゅうけん）</b><span class="near-dist">まで徒歩約3分（直線距離279m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥13,570<small> 〜／1名（2名1室・目安）</small></span></div><p>全館が畳敷きの和風のホテルで、天然の黒湯の温泉とサウナがあります。浅草寺まで歩いて3分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F176643%2F176643.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187462%2F187462.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉 凌天の湯 御宿 野乃浅草別邸を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/187462/187462.jpg" alt="天然温泉 凌天の湯 御宿 野乃浅草別邸の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉 凌天の湯 御宿 野乃浅草別邸</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.61 <span>口コミ 178件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">浅草観音温泉の黒湯 ・ セルフロウリュサウナ</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺処 一龍 浅草本店</b><span class="near-dist">まで徒歩約4分（直線距離295m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,305<small> 〜／1名（2名1室・目安）</small></span></div><p>浅草観音温泉の黒湯を使った天然温泉の大浴場と、セルフロウリュのサウナがあるホテルです。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187462%2F187462.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F819%2F819.html" target="_blank" rel="sponsored noopener" aria-label="展望大浴場あさひ湯 ドーミーインEXPRESS浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/819/819.jpg" alt="展望大浴場あさひ湯 ドーミーインEXPRESS浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>展望大浴場あさひ湯 ドーミーインEXPRESS浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.18 <span>口コミ 3,992件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">隅田川を一望する露天風呂 ・ 浅草駅から徒歩1分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">らーめん渡邉</b><span class="near-dist">まで徒歩約2分（直線距離124m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥9,085<small> 〜／1名（2名1室・目安）</small></span></div><p>隅田川の川面を一望する露天風呂があるホテルです。浅草駅の5番出口から歩いて1分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F819%2F819.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162808%2F162808.html" target="_blank" rel="sponsored noopener" aria-label="アパホテル〈浅草 田原町駅前〉を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/162808/162808.jpg" alt="アパホテル〈浅草 田原町駅前〉の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>アパホテル〈浅草 田原町駅前〉</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.28 <span>口コミ 1,268件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場と露天風呂 ・ 全465室</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">浅草坦坦亭</b><span class="near-dist">まで徒歩約4分（直線距離351m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,580<small> 〜／1名（2名1室・目安）</small></span></div><p>大浴場と露天風呂がある、全465室のホテルです。銀座線の田原町駅の前です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F162808%2F162808.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F129965%2F129965.html" target="_blank" rel="sponsored noopener" aria-label="アパホテル〈浅草 蔵前〉を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/129965/129965.jpg" alt="アパホテル〈浅草 蔵前〉の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>アパホテル〈浅草 蔵前〉</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.14 <span>口コミ 3,863件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">大浴場と露天風呂 ・ 全301室</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">らーめん 鴨to葱 浅草店</b><span class="near-dist">まで徒歩約7分（直線距離582m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,670<small> 〜／1名（2名1室・目安）</small></span></div><p>大浴場と露天風呂がある、全301室のホテルです。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F129965%2F129965.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F179101%2F179101.html" target="_blank" rel="sponsored noopener" aria-label="トーセイホテルココネ浅草蔵前を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/179101/179101.jpg" alt="トーセイホテルココネ浅草蔵前の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>トーセイホテルココネ浅草蔵前</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.25 <span>口コミ 516件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2020年7月開業 ・ 男女別の大浴場</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">らーめん 鴨to葱 浅草店</b><span class="near-dist">まで徒歩約8分（直線距離644m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,150<small> 〜／1名（2名1室・目安）</small></span></div><p>2020年7月に開業した、男女別の大浴場があるホテルです。浅草駅から歩いて約6分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F179101%2F179101.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F177547%2F177547.html" target="_blank" rel="sponsored noopener" aria-label="プロスタイル旅館 東京浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/177547/177547.jpg" alt="プロスタイル旅館 東京浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>プロスタイル旅館 東京浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.46 <span>口コミ 166件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">半露天風呂付きの客室 ・ 全室畳敷き ・ 浅草寺まで徒歩6分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">麺処 一龍 浅草本店</b><span class="near-dist">まで徒歩約4分（直線距離290m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥23,000<small> 〜／1名（2名1室・目安）</small></span></div><p>全室が畳敷きで、半数以上の部屋に半露天風呂がある旅館です。浅草寺まで歩いて6分、隅田川のそばです。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F177547%2F177547.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F149160%2F149160.html" target="_blank" rel="sponsored noopener" aria-label="リッチモンドホテルプレミア浅草を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/149160/149160.jpg" alt="リッチモンドホテルプレミア浅草の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>リッチモンドホテルプレミア浅草</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.54 <span>口コミ 1,683件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">2026年11月にリニューアル ・ つくばエクスプレス浅草駅から徒歩3分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近いラーメン：</span></span><b class="near-name">来集軒（らいしゅうけん）</b><span class="near-dist">まで徒歩約2分（直線距離192m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,650<small> 〜／1名（2名1室・目安）</small></span></div><p>2026年11月にリニューアルしたホテルで、浅草寺やスカイツリーを望める部屋があります。つくばエクスプレス浅草駅から歩いて3分です。</p><span class="watch-note">料金は最安プランの目安（2026年12月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F149160%2F149160.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#asakusa">宿の詳細・周辺情報を見る</a></div></article>
 </div>
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">ラーメン 6店</span></h3>

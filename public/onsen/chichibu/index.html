@@ -134,8 +134,8 @@
   .navlinks a:hover{background:var(--pink-soft);}
   /* 文字の大きさの切り替え（標準・大・特大）。本文の文字だけを大きくし、枠や並びは変えない */
   .fs-btn{
-    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 9px;margin-left:6px;
-    border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
+    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;margin-left:6px;
+    border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:12px;
     box-shadow:0 2px 0 var(--ink);cursor:pointer;white-space:nowrap;
   }
   .fs-btn:active{transform:translateY(2px);box-shadow:none;}
@@ -506,7 +506,7 @@
   @media(min-width:760px){.cpn-panel{padding:22px 24px;}}
   .cpn-grid{display:grid;gap:10px;margin:12px 0 0;}
   @media(min-width:760px){.cpn-grid{grid-template-columns:repeat(3,1fr);}}
-  .cpn-card{display:block;padding:12px 14px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
+  .cpn-card{display:block;padding:14px 16px;border:2px solid var(--ink);background:var(--surface);box-shadow:0 2px 0 var(--ink);color:var(--ink);text-decoration:none;}
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
@@ -568,25 +568,6 @@
   .yz-l3 .yz-bar i.on{background:#5AA9D6;} .yz-l4 .yz-bar i.on{background:#2F6FA8;}
   .yz-say{grid-column:1 / -1;font-size:calc(15px * var(--fs));font-weight:800;color:var(--ink);}
   .yz-why{grid-column:1 / -1;font-size:calc(12px * var(--fs));font-weight:600;color:var(--ink-soft);line-height:1.55;}
-  /* 近い順ランキング */
-  .rank-panel{background:var(--surface);border:3px solid var(--ink);box-shadow:var(--shadow);padding:16px 14px;}
-  @media(min-width:760px){.rank-panel{padding:22px 24px;}}
-  .rank-panel .filter-row{margin:0;}
-  .rank-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;}
-  @media(min-width:760px){.rank-list{grid-template-columns:1fr 1fr;}}
-  .rank-row{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font:inherit;color:var(--ink);text-align:left;cursor:pointer;}
-  .rank-row:active{transform:translateY(2px);box-shadow:none;}
-  .rank-no{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--sun-soft);border:2px solid var(--ink);font-weight:800;font-size:calc(16px * var(--fs));}
-  .rank-list li:nth-child(-n+3) .rank-no{background:var(--pink);color:#fff;}
-  .rank-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
-  .rank-area{font-size:calc(12px * var(--fs));font-weight:800;color:var(--sky);}
-  .rank-pair{font-size:calc(14px * var(--fs));line-height:1.5;}
-  .rank-pair b{font-weight:800;display:inline-block;max-width:100%;overflow-wrap:anywhere;}
-  .rank-to{margin:0 4px;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:700;}
-  .rank-walk{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;}
-  .rank-walk b{font-size:calc(15px * var(--fs));font-weight:800;color:var(--pink);white-space:nowrap;}
-  .rank-walk small{font-size:calc(11px * var(--fs));color:var(--ink-soft);font-weight:700;white-space:nowrap;}
-  .rank-note{margin:10px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);}
   /* 夜のちょうちんモード */
   .yoru .brand .chick svg{animation:chochin 2.8s ease-in-out infinite;}
   @keyframes chochin{0%,100%{filter:drop-shadow(0 0 3px rgba(255,170,60,.75));}50%{filter:drop-shadow(0 0 9px rgba(255,190,80,1)) brightness(1.08);}}
@@ -656,7 +637,7 @@
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
   .area-card img{aspect-ratio:3/2;object-fit:cover;width:100%;}
-  .area-card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .area-card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1;}
   .area-name{font-size:calc(20px * var(--fs));font-weight:800;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .pref{font-size:calc(12px * var(--fs));font-weight:800;background:var(--sky-soft);color:var(--sky);padding:3px 9px;border-radius:0;border:1.5px solid var(--sky);}
   .area-desc{font-size:calc(14px * var(--fs));color:var(--ink-soft);margin:0;font-weight:500;}
@@ -714,10 +695,10 @@
   }
   .guide-in{padding:20px 18px 24px;}
   @media(min-width:760px){.guide-in{padding:26px 28px 30px;}}
-  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 6px;}
+  .guide-about{font-size:calc(15px * var(--fs));font-weight:500;margin:0 0 10px;}
   .fact-chips{display:grid;gap:8px;margin:14px 0 4px;}
   @media(min-width:760px){.fact-chips{grid-template-columns:repeat(3,1fr);}}
-  .fact{border:2px solid var(--ink);border-radius:0;padding:10px 13px;background:var(--surface);}
+  .fact{border:2px solid var(--ink);border-radius:0;padding:12px 14px;background:var(--surface);}
   .fact .fact-label{display:block;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.06em;margin-bottom:2px;}
   .fact .fact-val{font-size:calc(14px * var(--fs));font-weight:700;line-height:1.55;display:block;}
   .fact-spring{border-color:var(--sky);background:var(--sky-soft);}
@@ -760,7 +741,7 @@
     flex:1;min-width:0;background:var(--surface);
     border:2.5px solid var(--ink);border-radius:0;
     box-shadow:4px 4px 0 var(--line);
-    padding:16px 14px 18px;
+    padding:18px 16px 20px;
   }
   @media(min-width:760px){.gtab-panels{padding:20px 20px 22px;}}
   /* Phones (<=640px): the file-spine rail becomes a horizontal tab bar at
@@ -787,7 +768,7 @@
   h3.sub.sub-goods{font-size:calc(15px * var(--fs));color:var(--ink-soft);}
   h3.sub.sub-goods::before{background:var(--line);}
   .goods-list{display:grid;gap:12px;}
-  .gcard{padding:14px 16px;}
+  .gcard{padding:16px 18px;}
   .g-cat{
     align-self:flex-start;font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.05em;
     background:var(--sun-soft);border:1.5px solid var(--ink);border-radius:0;
@@ -903,7 +884,7 @@
   .cards{display:grid;gap:14px;}
   @media(min-width:760px){.cards{grid-template-columns:1fr 1fr;}}
   .card{
-    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:16px;position:relative;
+    background:var(--surface);border:2.5px solid var(--ink);border-radius:0;padding:18px;position:relative;
     box-shadow:4px 4px 0 var(--line);
     display:flex;flex-direction:column;height:100%;
   }
@@ -937,7 +918,8 @@
   .fp-lead{font-size:calc(15px * var(--fs));font-weight:600;color:var(--ink-soft);margin:0 0 12px;line-height:1.75;}
   .fp-why{margin:20px 0 6px;padding:16px 18px;background:var(--sun-soft);border-left:6px solid var(--sun);}
   .fp-why h3{margin:0 0 6px;font-size:calc(16px * var(--fs));font-weight:800;}
-  .fp-why p{margin:0;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p{margin:0 0 10px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
+  .fp-why p:last-child{margin-bottom:0;}
   .fp-h{display:flex;align-items:center;gap:9px;margin:28px 0 12px;font-size:calc(18px * var(--fs));font-weight:800;}
   .fp-h::before{content:"";width:12px;height:12px;flex:none;border:2px solid var(--ink);background:var(--pink);}
   .fp-areas{display:grid;gap:16px;}
@@ -1009,7 +991,8 @@
   .rc-inn dt svg{color:var(--pink);}
   .rc-info dd{margin:0;flex:1;min-width:0;font-size:calc(14px * var(--fs));font-weight:700;line-height:1.75;color:var(--ink);}
   .rc-info dd span{font-weight:500;color:var(--ink-soft);}
-  .card p.rc-text{margin:0;}
+  .card p.rc-text{margin:0 0 8px;}
+  .card p.rc-text:last-child{margin-bottom:0;}
   .fav.on{border-color:var(--pink);color:var(--pink);background:var(--pink-soft);}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
   .badge{font-size:calc(12px * var(--fs));font-weight:800;padding:4px 10px;border-radius:0;color:#fff;word-break:keep-all;}
@@ -1484,8 +1467,11 @@
   @media(prefers-reduced-motion:reduce){.wx-skel{animation:none;}}
   /* ===== 改行（2026-11-30） =====
      日本語は文節の切れ目（<wbr>・ゼロ幅スペース）と句読点でだけ折り返す。
-     入りきらないときだけ、どこでも折り返してよい */
-  body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;}
+     入りきらないときだけ、どこでも折り返してよい
+     ※2026-12-23：overflow-wrap は anywhere だと text-wrap:balance／pretty が
+       単語の途中の改行を選んでしまい（例：らーめ／ん屋）、行頭禁則も効かず
+       「。」だけが行頭に落ちるため、break-word に変更した */
+  body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;}
   p,li,.rp-desc,.co-meta,.watch-note,.near-line{text-wrap:pretty;}
   h1,h2,h3,h4,.map-title,.car-slide h3,.co-name,.ap-name{text-wrap:balance;}
   /* ===== 「すべての温泉地を見る」と「おすすめ特集」の間を空ける ===== */
@@ -1631,7 +1617,7 @@
 .crumbs{max-width:1200px;margin:0 auto;padding:12px 16px 0;font-size:calc(12.5px * var(--fs));color:var(--ink-soft)}
 .crumbs a{color:var(--ink-soft);text-decoration:none}
 .crumbs b{color:var(--ink)}
-.area-main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+.area-main{max-width:1200px;margin:0 auto;padding:0 18px 40px}
 .area-h1{font-size:calc(22px * var(--fs));font-weight:800;line-height:1.5;margin:10px 0 12px}
 .area-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;border:1px solid var(--pink);box-shadow:none;padding:14px;border-radius:12px;text-decoration:none;font-size:calc(16px * var(--fs));margin:18px 0 6px}
 .area-cta:active{transform:translateY(1px);box-shadow:none}
@@ -1665,9 +1651,12 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .inn-head .rate-line svg{color:var(--gold)}
 .inn-head .rate-line span{display:block;font-size:calc(11px * var(--fs))}
 .inn-state{font-size:calc(13.5px * var(--fs));color:var(--ink-soft);margin:2px 0 0}
-.near-big{display:flex;align-items:center;gap:10px;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.near-big{display:block;background:var(--cream-band);border:1px solid var(--cream-line);border-radius:12px;padding:10px 12px;margin:10px 0}
 .near-big svg{width:24px;height:24px;color:var(--pink);flex:none}
 .near-big b{color:var(--pink)}
+.near-top{display:flex;align-items:center;gap:8px}
+.near-big .near-name{display:block;font-size:calc(15px * var(--fs));word-break:keep-all;overflow-wrap:anywhere}
+.near-dist{display:block;margin-top:2px}
 .inn-foot{display:flex;flex-direction:column;margin-top:10px}
 .inn-cta{width:100%;justify-content:center}
 .inn-cta::after{content:"↗";margin-left:6px;font-weight:800}
@@ -1679,7 +1668,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 .share-btn{border:1px solid var(--line);box-shadow:none;border-radius:12px}
 .area-h1{letter-spacing:.02em}
 </style>
-<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=6"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=8"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1794,21 +1783,22 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <h1 class="area-h1">秩父の宿と、湯上がりに歩いて行ける夜の一杯</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-chichibu.webp?v=2" alt="秩父神社と番場通りの町並み、西武秩父駅前の温泉施設のイラスト">
 <span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 秩父（埼玉県）</span></div>
-<p class="guide-about">埼玉県秩父市の、西武秩父駅と秩父駅の周りを拠点にした回り方です。楽天トラベルで「秩父温泉」とされる宿の多くは山あいに散らばっているため、このページでは駅から歩ける宿を集め、湯は駅直結の西武秩父駅前温泉「祭の湯」や、宿の大浴場で楽しむ形にしています。秩父神社の例大祭「秩父夜祭」は毎年12月2日・3日で、提灯で飾った屋台と冬の花火で知られます。春は羊山公園の芝桜が見頃です。駅前のラーメン店は夜が早いので、夜は「麺屋 武嶋屋」（21時まで）か、日付が変わるまで開く酒場を使います。</p>
+<p class="guide-about">埼玉県秩父市の、西武秩父駅と秩父駅の周りを拠点にした回り方です。楽天トラベルで「秩父温泉」とされる宿の多くは山あいに散らばっているため、このページでは駅から歩ける宿を集め、湯は駅直結の西武秩父駅前温泉「祭の湯」や、宿の大浴場で楽しむ形にしています。</p>
+<p class="guide-about">秩父神社の例大祭「秩父夜祭」は毎年12月2日・3日で、提灯で飾った屋台と冬の花火で知られます。春は羊山公園の芝桜が見頃です。駅前のラーメン店は夜が早いので、夜は「麺屋 武嶋屋」（21時まで）か、日付が変わるまで開く酒場を使います。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">泉質</span><span class="fact-val">祭の湯・宿の大浴場ごとに異なる</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">12月2・3日の秩父夜祭、4月中旬〜5月上旬の羊山公園の芝桜</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">池袋から西武特急で約80分、西武秩父駅下車</span></div></div>
 
 <a class="area-cta" href="https://worelu.com/#chichibu">地図・絞り込みつきのガイドで見る</a>
 
 <h3 class="sub c-pink">泊まる宿<span class="h3-note">8軒</span></h3>
 <div class="cards">
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187585%2F187585.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉「旅人の湯」ホテルルートインGrand秩父を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/187585/187585.jpg" alt="天然温泉「旅人の湯」ホテルルートインGrand秩父の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉「旅人の湯」ホテルルートインGrand秩父</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.54 <span>口コミ 678件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">天然温泉の大浴場とサウナ ・ 秩父駅から徒歩約6分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>秩父の酒場 ぶぶすけ</b>まで徒歩約6分（直線距離455m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,900<small> 〜／1名（2名1室・目安）</small></span></div><p>天然温泉「旅人の湯」の大浴場とサウナがあるホテルです。秩父駅から徒歩約6分で、秩父神社や番場通りへも歩けます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187585%2F187585.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196057%2F196057.html" target="_blank" rel="sponsored noopener" aria-label="ちちぶステイ 秩父神社前を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/196057/196057.jpg" alt="ちちぶステイ 秩父神社前の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ちちぶステイ 秩父神社前</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.59 <span>口コミ 41件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">全室露天風呂付き ・ 全3室</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>秩父の酒場 ぶぶすけ</b>まで徒歩約4分（直線距離360m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,800<small> 〜／1名（2名1室・目安）</small></span></div><p>秩父神社の前にある全3室の宿で、全室に露天風呂が付いています。西武秩父駅から徒歩8分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196057%2F196057.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180506%2F180506.html" target="_blank" rel="sponsored noopener" aria-label="町住客室 秩父宿を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/180506/180506.jpg" alt="町住客室 秩父宿の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>町住客室 秩父宿</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.68 <span>口コミ 86件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">サウナ付きの貸切風呂 ・ 古民家の客室</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>麺屋 武嶋屋</b>まで徒歩約5分（直線距離401m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥10,900<small> 〜／1名（2名1室・目安）</small></span></div><p>町に暮らすように泊まる、古民家の造りの宿です。サウナ付きの貸切風呂があり、フロントは西武秩父駅から徒歩8分のカフェにあります。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180506%2F180506.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196820%2F196820.html" target="_blank" rel="sponsored noopener" aria-label="湯宿 やえがきを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/196820/196820.jpg" alt="湯宿 やえがきの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>湯宿 やえがき</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.25 <span>口コミ 100件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">全10室の湯宿 ・ 秩父駅から徒歩5分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>秩父の酒場 ぶぶすけ</b>まで徒歩約4分（直線距離311m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,100<small> 〜／1名（2名1室・目安）</small></span></div><p>秩父駅から徒歩5分の全10室の湯宿です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196820%2F196820.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184475%2F184475.html" target="_blank" rel="sponsored noopener" aria-label="番場おおそねを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/184475/184475.jpg" alt="番場おおそねの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>番場おおそね</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.89 <span>口コミ 80件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">古民家のセルフスタイルホテル ・ 西武秩父駅から徒歩5分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>麺屋 武嶋屋</b>まで徒歩約4分（直線距離329m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,700<small> 〜／1名（2名1室・目安）</small></span></div><p>2022年7月にオープンした、古民家を生かしたセルフスタイルのホテルです。番場通りに近く、町歩きの拠点にしやすい場所です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184475%2F184475.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31646%2F31646.html" target="_blank" rel="sponsored noopener" aria-label="旅館 比与志を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/31646/31646.jpg" alt="旅館 比与志の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>旅館 比与志</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.81 <span>口コミ 293件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">二十四節気の朝ごはん ・ 西武秩父駅から徒歩7分</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>秩父祭拉麺</b>まで徒歩約8分（直線距離616m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥6,528<small> 〜／1名（2名1室・目安）</small></span></div><p>季節の「二十四節気のあさごはん」が評判の旅館で、楽天トラベルの食事部門で埼玉県1位になったと案内しています。西武秩父駅から徒歩7分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31646%2F31646.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184759%2F184759.html" target="_blank" rel="sponsored noopener" aria-label="ベーシックホテル秩父を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/184759/184759.jpg" alt="ベーシックホテル秩父の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ベーシックホテル秩父</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.36 <span>口コミ 194件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">秩父駅から徒歩1分 ・ 全11室</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>秩父の酒場 ぶぶすけ</b>まで徒歩約2分（直線距離137m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,500<small> 〜／1名（2名1室・目安）</small></span></div><p>秩父駅から徒歩1分の全11室のホテルです。夜の酒場が集まる秩父駅周辺に泊まりたいときに便利です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184759%2F184759.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
-<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F13452%2F13452.html" target="_blank" rel="sponsored noopener" aria-label="ホテルルートイン西武秩父駅前を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/13452/13452.jpg" alt="ホテルルートイン西武秩父駅前の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルルートイン西武秩父駅前</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.04 <span>口コミ 1,020件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">西武秩父駅から徒歩約3分 ・ 朝食無料</p><p class="near-line near-big"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>一番近い夜の一杯：<b>秩父祭拉麺</b>まで徒歩約3分（直線距離267m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥6,900<small> 〜／1名（2名1室・目安）</small></span></div><p>西武秩父駅から徒歩約3分のホテルで、朝食のバイキングが無料です。駅直結の祭の湯へもすぐです。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F13452%2F13452.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187585%2F187585.html" target="_blank" rel="sponsored noopener" aria-label="天然温泉「旅人の湯」ホテルルートインGrand秩父を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/187585/187585.jpg" alt="天然温泉「旅人の湯」ホテルルートインGrand秩父の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>天然温泉「旅人の湯」ホテルルートインGrand秩父</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.54 <span>口コミ 678件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">天然温泉の大浴場とサウナ ・ 秩父駅から徒歩約6分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">秩父の酒場 ぶぶすけ</b><span class="near-dist">まで徒歩約6分（直線距離455m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,900<small> 〜／1名（2名1室・目安）</small></span></div><p>天然温泉「旅人の湯」の大浴場とサウナがあるホテルです。秩父駅から徒歩約6分で、秩父神社や番場通りへも歩けます。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F187585%2F187585.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196057%2F196057.html" target="_blank" rel="sponsored noopener" aria-label="ちちぶステイ 秩父神社前を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/196057/196057.jpg" alt="ちちぶステイ 秩父神社前の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ちちぶステイ 秩父神社前</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.59 <span>口コミ 41件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">全室露天風呂付き ・ 全3室</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">秩父の酒場 ぶぶすけ</b><span class="near-dist">まで徒歩約4分（直線距離360m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥8,800<small> 〜／1名（2名1室・目安）</small></span></div><p>秩父神社の前にある全3室の宿で、全室に露天風呂が付いています。西武秩父駅から徒歩8分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196057%2F196057.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180506%2F180506.html" target="_blank" rel="sponsored noopener" aria-label="町住客室 秩父宿を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/180506/180506.jpg" alt="町住客室 秩父宿の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>町住客室 秩父宿</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.68 <span>口コミ 86件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">サウナ付きの貸切風呂 ・ 古民家の客室</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">麺屋 武嶋屋</b><span class="near-dist">まで徒歩約5分（直線距離401m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥10,900<small> 〜／1名（2名1室・目安）</small></span></div><p>町に暮らすように泊まる、古民家の造りの宿です。サウナ付きの貸切風呂があり、フロントは西武秩父駅から徒歩8分のカフェにあります。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F180506%2F180506.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196820%2F196820.html" target="_blank" rel="sponsored noopener" aria-label="湯宿 やえがきを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/196820/196820.jpg" alt="湯宿 やえがきの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>湯宿 やえがき</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.25 <span>口コミ 100件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">全10室の湯宿 ・ 秩父駅から徒歩5分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">秩父の酒場 ぶぶすけ</b><span class="near-dist">まで徒歩約4分（直線距離311m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥12,100<small> 〜／1名（2名1室・目安）</small></span></div><p>秩父駅から徒歩5分の全10室の湯宿です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F196820%2F196820.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184475%2F184475.html" target="_blank" rel="sponsored noopener" aria-label="番場おおそねを楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/184475/184475.jpg" alt="番場おおそねの写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>番場おおそね</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.89 <span>口コミ 80件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">古民家のセルフスタイルホテル ・ 西武秩父駅から徒歩5分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">麺屋 武嶋屋</b><span class="near-dist">まで徒歩約4分（直線距離329m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥7,700<small> 〜／1名（2名1室・目安）</small></span></div><p>2022年7月にオープンした、古民家を生かしたセルフスタイルのホテルです。番場通りに近く、町歩きの拠点にしやすい場所です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184475%2F184475.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31646%2F31646.html" target="_blank" rel="sponsored noopener" aria-label="旅館 比与志を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/31646/31646.jpg" alt="旅館 比与志の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>旅館 比与志</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.81 <span>口コミ 293件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">二十四節気の朝ごはん ・ 西武秩父駅から徒歩7分</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">秩父祭拉麺</b><span class="near-dist">まで徒歩約8分（直線距離616m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥6,528<small> 〜／1名（2名1室・目安）</small></span></div><p>季節の「二十四節気のあさごはん」が評判の旅館で、楽天トラベルの食事部門で埼玉県1位になったと案内しています。西武秩父駅から徒歩7分です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F31646%2F31646.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184759%2F184759.html" target="_blank" rel="sponsored noopener" aria-label="ベーシックホテル秩父を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/184759/184759.jpg" alt="ベーシックホテル秩父の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ベーシックホテル秩父</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.36 <span>口コミ 194件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">秩父駅から徒歩1分 ・ 全11室</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">秩父の酒場 ぶぶすけ</b><span class="near-dist">まで徒歩約2分（直線距離137m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥5,500<small> 〜／1名（2名1室・目安）</small></span></div><p>秩父駅から徒歩1分の全11室のホテルです。夜の酒場が集まる秩父駅周辺に泊まりたいときに便利です。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F184759%2F184759.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
+<article class="card"><a class="iphoto" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F13452%2F13452.html" target="_blank" rel="sponsored noopener" aria-label="ホテルルートイン西武秩父駅前を楽天トラベルで見る"><img src="https://img.travel.rakuten.co.jp/share/HOTEL/13452/13452.jpg" alt="ホテルルートイン西武秩父駅前の写真" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="iphoto-src">写真：楽天トラベル</span></a><div class="inn-head"><div class="inn-head-main"><div class="card-top"><h4>ホテルルートイン西武秩父駅前</h4></div></div><p class="rate-line"><span class="rate-star" aria-hidden="true">★</span>4.04 <span>口コミ 1,020件（楽天トラベル・2026年11月確認）</span></p></div><p class="inn-state">西武秩父駅から徒歩約3分 ・ 朝食無料</p><p class="near-line near-big"><span class="near-top"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span class="near-label">一番近い夜の一杯：</span></span><b class="near-name">秩父祭拉麺</b><span class="near-dist">まで徒歩約3分（直線距離267m・徒歩換算の目安）</span></p><div class="price-row"><span class="price">¥6,900<small> 〜／1名（2名1室・目安）</small></span></div><p>西武秩父駅から徒歩約3分のホテルで、朝食のバイキングが無料です。駅直結の祭の湯へもすぐです。</p><span class="watch-note">料金は最安プランの目安（2026年11月確認）</span><div class="card-foot inn-foot"><a class="btn btn-pink inn-cta" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F13452%2F13452.html" target="_blank" rel="sponsored noopener">楽天トラベルで空室を見る</a><a class="inn-detail-link" href="https://worelu.com/#chichibu">宿の詳細・周辺情報を見る</a></div></article>
 </div>
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">夜の一杯 3店</span></h3>
