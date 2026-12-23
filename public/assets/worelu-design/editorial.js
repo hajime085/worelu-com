@@ -50,7 +50,8 @@
     // Follow the site's font-size setting (html[data-fs]): scale each label chip around its anchor.
     const applyLabelScale=()=>{
       const fs=parseFloat(getComputedStyle(doc.documentElement).getPropertyValue("--fs")) || 1;
-      qa(".wr-map-label-in",map).forEach(el=>el.setAttribute("transform",`scale(${fs})`));
+      const s=Math.min(fs*1.25,1.5);
+      qa(".wr-map-label-in",map).forEach(el=>el.setAttribute("transform",`scale(${s})`));
     };
     applyLabelScale();
     new MutationObserver(applyLabelScale).observe(doc.documentElement,{attributes:true,attributeFilter:["data-fs"]});
