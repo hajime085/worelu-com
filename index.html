@@ -19901,6 +19901,18 @@ body .hc-btn .hc-btn-tx{display:block;}
     if(panelEl) panelEl.scrollIntoView();
   }
 
+  /* in-page jumps to an area hash (the hiyoko chat's 「エリアのガイド」
+     link only rewrites the hash) open that area's guide as well.
+     syncAreaHash uses replaceState, so this never loops. */
+  function areaFromHashChange(){
+    var id = areaFromHash();
+    if(!id) return;
+    if(id !== state.area) selectArea(id);
+    scrollToGuidePanel();
+  }
+  window.addEventListener("hashchange", areaFromHashChange);
+  window.addEventListener("popstate", areaFromHashChange);
+
 
   /* ===== リニューアル フェーズ1（2026-12-22）：メニュー／人気エリア／一杯から探す／草津の並び替え ===== */
   function innPriceNum(i){ var n = parseInt(String(i.price || "").replace(/[^0-9]/g, ""), 10); return isNaN(n) ? 1e12 : n; }
