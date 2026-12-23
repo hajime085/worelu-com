@@ -943,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1197,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1224,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1235,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1772,17 +1775,17 @@ a.fp-go{text-decoration:none}
 </div>
 
 <h3 class="fp-h">4か所を比べる</h3>
-<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">城崎温泉<span>兵庫県</span></td><td class="fp-cmp-n">10軒</td><td>城崎温泉 西村屋本館<span class="fp-sub"> ¥43,700〜 ・ ★5.00（口コミ338件）</span></td><td>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></td></tr>
-<tr><td class="fp-cmp-area">あわら温泉<span>福井県</span></td><td class="fp-cmp-n">12軒</td><td>あわら温泉 光風湯圃 べにや<span class="fp-sub"> ¥104,800〜 ・ ★4.84（口コミ260件）</span></td><td>拉麺 みやび（湯けむり横丁）<span class="fp-sub"> 23:30まで（18:15〜・火曜定休）</span></td></tr>
-<tr><td class="fp-cmp-area">山代温泉<span>石川県</span></td><td class="fp-cmp-n">12軒</td><td>山代温泉 たちばな四季亭<span class="fp-sub"> ¥22,325〜 ・ ★4.63（口コミ289件）</span></td><td>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></td></tr>
-<tr><td class="fp-cmp-area">皆生温泉<span>鳥取県</span></td><td class="fp-cmp-n">9軒</td><td>皆生游月<span class="fp-sub"> ¥14,300〜 ・ ★4.72（口コミ1,697件）</span></td><td>ラーメンいちばん<span class="fp-sub"> 18:00〜23:30（昼11:30〜14:30・月曜休）</span></td></tr></tbody></table></div>
+<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">城崎温泉<span>兵庫県</span></td><td class="fp-cmp-n">10軒</td><td>城崎温泉 西村屋本館<span class="fp-sub"> <span class="nw">¥43,700〜</span> ・ <span class="nw">★5.00</span> <span class="nw">口コミ338件</span></span></td><td>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></td></tr>
+<tr><td class="fp-cmp-area">あわら温泉<span>福井県</span></td><td class="fp-cmp-n">12軒</td><td>あわら温泉 光風湯圃 べにや<span class="fp-sub"> <span class="nw">¥104,800〜</span> ・ <span class="nw">★4.84</span> <span class="nw">口コミ260件</span></span></td><td>拉麺 みやび（湯けむり横丁）<span class="fp-sub"> 23:30まで（18:15〜・火曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area">山代温泉<span>石川県</span></td><td class="fp-cmp-n">12軒</td><td>山代温泉 たちばな四季亭<span class="fp-sub"> <span class="nw">¥22,325〜</span> ・ <span class="nw">★4.63</span> <span class="nw">口コミ289件</span></span></td><td>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></td></tr>
+<tr><td class="fp-cmp-area">皆生温泉<span>鳥取県</span></td><td class="fp-cmp-n">9軒</td><td>皆生游月<span class="fp-sub"> <span class="nw">¥14,300〜</span> ・ <span class="nw">★4.72</span> <span class="nw">口コミ1,697件</span></span></td><td>ラーメンいちばん<span class="fp-sub"> 18:00〜23:30（昼11:30〜14:30・月曜休）</span></td></tr></tbody></table></div>
 
 <h3 class="fp-h">この特集の温泉地（4か所）</h3>
 <div class="fp-areas">
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kinosaki.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">城崎温泉<span>兵庫県</span></h3><p class="fp-area-point">兵庫の松葉ガニの季節に、浴衣で外湯をめぐれる温泉街です。柳並木の大谿川沿いに宿と店が集まります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>城崎温泉 西村屋本館<span class="fp-sub"> ★5.00（口コミ338件）・ ¥43,700〜</span></dd></div><div><dt>夜の一杯</dt><dd>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kinosaki/">城崎温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/196309f0a5c74f03.webp" alt="あわら温泉の足湯「芦湯」と屋台の並ぶ湯けむり横丁、湯けむりの旅館と田園、えちぜん鉄道のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">あわら温泉<span>福井県</span></h3><p class="fp-area-point">越前がにで知られる福井県の温泉地です。湯けむり横丁には夜遅くまで開く店が並びます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>あわら温泉 光風湯圃 べにや<span class="fp-sub"> ★4.84（口コミ260件）・ ¥104,800〜</span></dd></div><div><dt>夜の一杯</dt><dd>拉麺 みやび（湯けむり横丁）<span class="fp-sub"> 23:30まで（18:15〜・火曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿12軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/awara/">あわら温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">山代温泉<span>石川県</span></h3><p class="fp-area-point">石川県の加能ガニの季節に。総湯と古総湯のある温泉通りに、深夜まで開くラーメン店があります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>山代温泉 たちばな四季亭<span class="fp-sub"> ★4.63（口コミ289件）・ ¥22,325〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></dd></div><div><dt>掲載</dt><dd>宿12軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/yamashiro/">山代温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kaike.webp?v=2" alt="日本海に面した皆生温泉の海辺の宿と、遠くの大山のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">皆生温泉<span>鳥取県</span></h3><p class="fp-area-point">鳥取の松葉がにの季節に。日本海の目の前の宿で、海の底から湧く塩の湯に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>皆生游月<span class="fp-sub"> ★4.72（口コミ1,697件）・ ¥14,300〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメンいちばん<span class="fp-sub"> 18:00〜23:30（昼11:30〜14:30・月曜休）</span></dd></div><div><dt>掲載</dt><dd>宿9軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kaike/">皆生温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kinosaki.webp" alt="雪の城崎温泉で大谿川の柳並木と石橋、浴衣で歩く人とカニのイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">城崎温泉<span>兵庫県</span></h3><p class="fp-area-point">兵庫の松葉ガニの季節に、浴衣で外湯をめぐれる温泉街です。柳並木の大谿川沿いに宿と店が集まります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>城崎温泉 西村屋本館<span class="fp-sub"> <span class="nw">★5.00</span> <span class="nw">口コミ338件</span> ・ <span class="nw">¥43,700〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>あきみかん -淳心寛-<span class="fp-sub"> 23:30まで（夜の部17:00〜・L.O.23:00）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kinosaki/">城崎温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/196309f0a5c74f03.webp" alt="あわら温泉の足湯「芦湯」と屋台の並ぶ湯けむり横丁、湯けむりの旅館と田園、えちぜん鉄道のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">あわら温泉<span>福井県</span></h3><p class="fp-area-point">越前がにで知られる福井県の温泉地です。湯けむり横丁には夜遅くまで開く店が並びます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>あわら温泉 光風湯圃 べにや<span class="fp-sub"> <span class="nw">★4.84</span> <span class="nw">口コミ260件</span> ・ <span class="nw">¥104,800〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>拉麺 みやび（湯けむり横丁）<span class="fp-sub"> 23:30まで（18:15〜・火曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿12軒 ・ 夜の一杯3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/awara/">あわら温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/67fb15e8c5c8efd4.webp" alt="山代温泉の総湯と温泉通り、のれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">山代温泉<span>石川県</span></h3><p class="fp-area-point">石川県の加能ガニの季節に。総湯と古総湯のある温泉通りに、深夜まで開くラーメン店があります。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>山代温泉 たちばな四季亭<span class="fp-sub"> <span class="nw">★4.63</span> <span class="nw">口コミ289件</span> ・ <span class="nw">¥22,325〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></dd></div><div><dt>掲載</dt><dd>宿12軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/yamashiro/">山代温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/area-kaike.webp?v=2" alt="日本海に面した皆生温泉の海辺の宿と、遠くの大山のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">皆生温泉<span>鳥取県</span></h3><p class="fp-area-point">鳥取の松葉がにの季節に。日本海の目の前の宿で、海の底から湧く塩の湯に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>皆生游月<span class="fp-sub"> <span class="nw">★4.72</span> <span class="nw">口コミ1,697件</span> ・ <span class="nw">¥14,300〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>ラーメンいちばん<span class="fp-sub"> 18:00〜23:30（昼11:30〜14:30・月曜休）</span></dd></div><div><dt>掲載</dt><dd>宿9軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/kaike/">皆生温泉のページを見る</a></div></article>
 </div>
 
 <section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3><div class="cpn-grid"><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>最大20</b><small>％OFF</small></span><span class="tkt-body"><h3>毎月5と0のつく日</h3><p>5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>毎月</b><small>開催</small></span><span class="tkt-body"><h3>クーポン祭</h3><p>毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>宿</b><small>限定</small></span><span class="tkt-body"><h3>宿クーポン</h3><p>宿が独自に出している割引クーポン。高額割引や枚数限定のものも。</p><span class="cpn-go">楽天トラベルで見る</span></span></a></div><p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>

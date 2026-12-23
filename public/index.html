@@ -958,10 +958,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1212,7 +1215,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1239,7 +1242,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1250,7 +1253,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -17295,7 +17298,8 @@ body .hc-btn .hc-btn-tx{display:block;}
         + fa.inns.map(function(p){
             var inn = fpInnByNo(a, p.no);
             if(!inn) return "";
-            return '<div class="fp-inn"><div class="fp-inn-main"><span class="tag">'+esc(p.tag)+'</span><b>'+esc(inn.name)+'</b><span class="fp-sub"> ★'+fpRating(inn.rating)+'（口コミ'+esc(inn.reviews)+'件）・ '+esc(inn.price)+'〜</span></div>'
+            return '<div class="fp-inn"><div class="fp-inn-main"><div class="fp-inn-head"><span class="tag">'+esc(p.tag)+'</span><b>'+esc(inn.name)+'</b></div>'
+              + '<div class="fp-inn-meta"><span class="nw">★'+fpRating(inn.rating)+'</span><span class="nw">口コミ'+esc(inn.reviews)+'件</span><span class="nw">'+esc(inn.price)+'〜</span></div></div>'
               + '<a class="fp-inn-btn" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">楽天で見る</a></div>';
           }).join("")
         + '</div>';
@@ -17332,7 +17336,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       return '<tr>'
         + '<td class="fp-cmp-area">'+esc(a.name)+'<span>'+esc(a.pref)+'</span></td>'
         + '<td class="fp-cmp-n">'+a.innCount+'軒</td>'
-        + '<td>'+(inn ? '<a class="fp-cmp-link" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">'+esc(inn.name)+'</a><span class="fp-sub"> '+esc(inn.price)+'〜 ・ ★'+esc(inn.rating)+'（口コミ'+esc(inn.reviews)+'件）</span>' : '')+'</td>'
+        + '<td>'+(inn ? '<a class="fp-cmp-link" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">'+esc(inn.name)+'</a><span class="fp-sub"> <span class="nw">'+esc(inn.price)+'〜</span> ・ <span class="nw">★'+esc(inn.rating)+'</span> <span class="nw">口コミ'+esc(inn.reviews)+'件</span></span>' : '')+'</td>'
         + '<td>'+(rm ? esc(rm.name)+'<span class="fp-sub"> '+esc(rm.late)+'</span>' : '')+'</td>'
         + '</tr>';
     }).join("");
@@ -17621,7 +17625,7 @@ body .hc-btn .hc-btn-tx{display:block;}
     return '<button type="button" class="co-row" data-area="'+a.id+'">'
       + '<img src="'+a.img+'" alt="" loading="lazy" />'
       + '<span class="co-main"><span class="co-name">'+esc(a.name)+'</span>'
-      + '<span class="co-meta">'+esc(a.pref)+' ・ 宿'+a.innCount+'軒 ・ '+foodWord(a)+a.ramenCount+'軒</span></span>'
+      + '<span class="co-meta"><span class="nw">'+esc(a.pref)+'</span>・<span class="nw">宿'+a.innCount+'軒</span>・<span class="nw">'+foodWord(a)+a.ramenCount+'軒</span></span></span>'
       + icon("i-arrow-r")+'</button>';
   }
   function renderCallout(region){
@@ -19431,7 +19435,7 @@ body .hc-btn .hc-btn-tx{display:block;}
           + (r.threads ? '<span class="badge threads">Threadsで紹介</span>' : '') + '</div>' : '')
       + '<div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">'+esc(r.signature)+'</span></div>'
       + '<dl class="rc-info">'
-      + '<div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>'+esc(r.walk)+'</dd></div>'
+      + '<div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>'+esc(r.walk).replace(/(徒歩約?[0-9]+分)/g, '<span class="nw">$1</span>')+'</dd></div>'
       + '<div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>'+esc(r.late)+'</dd></div>'
       + nearInnRow(a, r)
       + '</dl>'

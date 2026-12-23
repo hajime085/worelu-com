@@ -943,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1197,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1224,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1235,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1771,17 +1774,17 @@ a.fp-go{text-decoration:none}
 </div>
 
 <h3 class="fp-h">4か所を比べる</h3>
-<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">指宿温泉<span>鹿児島県</span></td><td class="fp-cmp-n">10軒</td><td>指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵<span class="fp-sub"> ¥19,250〜 ・ ★4.67（口コミ267件）</span></td><td>麺屋二郎 指宿駅前店<span class="fp-sub"> 翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）</span></td></tr>
-<tr><td class="fp-cmp-area">白浜温泉<span>和歌山県</span></td><td class="fp-cmp-n">11軒</td><td>白浜温泉 湯処むろべ<span class="fp-sub"> ¥10,890〜 ・ ★4.63（口コミ631件）</span></td><td>SHIRAHAMA KEY NOODLE だきしめ鯛<span class="fp-sub"> 21:30まで（火曜定休）</span></td></tr>
-<tr><td class="fp-cmp-area">那覇・国際通り<span>沖縄県</span></td><td class="fp-cmp-n">10軒</td><td>ホテルコレクティブ<span class="fp-sub"> ¥12,300〜 ・ ★4.63（口コミ212件）</span></td><td>一蘭 那覇国際通り店<span class="fp-sub"> 24時間営業</span></td></tr>
-<tr><td class="fp-cmp-area">熱海温泉<span>静岡県</span></td><td class="fp-cmp-n">10軒</td><td>熱海温泉 古屋旅館<span class="fp-sub"> ¥53,020〜 ・ ★4.82（口コミ578件）</span></td><td>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></td></tr></tbody></table></div>
+<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">指宿温泉<span>鹿児島県</span></td><td class="fp-cmp-n">10軒</td><td>指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵<span class="fp-sub"> <span class="nw">¥19,250〜</span> ・ <span class="nw">★4.67</span> <span class="nw">口コミ267件</span></span></td><td>麺屋二郎 指宿駅前店<span class="fp-sub"> 翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area">白浜温泉<span>和歌山県</span></td><td class="fp-cmp-n">11軒</td><td>白浜温泉 湯処むろべ<span class="fp-sub"> <span class="nw">¥10,890〜</span> ・ <span class="nw">★4.63</span> <span class="nw">口コミ631件</span></span></td><td>SHIRAHAMA KEY NOODLE だきしめ鯛<span class="fp-sub"> 21:30まで（火曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area">那覇・国際通り<span>沖縄県</span></td><td class="fp-cmp-n">10軒</td><td>ホテルコレクティブ<span class="fp-sub"> <span class="nw">¥12,300〜</span> ・ <span class="nw">★4.63</span> <span class="nw">口コミ212件</span></span></td><td>一蘭 那覇国際通り店<span class="fp-sub"> 24時間営業</span></td></tr>
+<tr><td class="fp-cmp-area">熱海温泉<span>静岡県</span></td><td class="fp-cmp-n">10軒</td><td>熱海温泉 古屋旅館<span class="fp-sub"> <span class="nw">¥53,020〜</span> ・ <span class="nw">★4.82</span> <span class="nw">口コミ578件</span></span></td><td>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></td></tr></tbody></table></div>
 
 <h3 class="fp-h">この特集の温泉地（4か所）</h3>
 <div class="fp-areas">
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="錦江湾の砂浜でパラソルの下で砂むし温泉を楽しむ浴衣姿の人たちと、ヤシの木、湯けむりの温泉旅館、開聞岳のイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">指宿温泉<span>鹿児島県</span></h3><p class="fp-area-point">砂むし会館「砂楽」で、温泉の熱で温まった砂に埋まる砂むし風呂に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵<span class="fp-sub"> ★4.67（口コミ267件）・ ¥19,250〜</span></dd></div><div><dt>夜の一杯</dt><dd>麺屋二郎 指宿駅前店<span class="fp-sub"> 翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ibusuki/">指宿温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/695799d9a7d3cfa7.webp" alt="白良浜の白い砂浜と円月島、断崖の海岸、湯けむりの温泉旅館とヤシの木のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">白浜温泉<span>和歌山県</span></h3><p class="fp-area-point">白い砂の白良浜と、海辺の露天風呂「崎の湯」。冬でも海を眺めながら湯に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>白浜温泉 湯処むろべ<span class="fp-sub"> ★4.63（口コミ631件）・ ¥10,890〜</span></dd></div><div><dt>夜の一杯</dt><dd>SHIRAHAMA KEY NOODLE だきしめ鯛<span class="fp-sub"> 21:30まで（火曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿11軒 ・ ラーメン2軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/shirahama/">白浜温泉のページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/35ddc6756eb4ee61.webp" alt="那覇の国際通りの街並み、ゆいレールとヤシの木、市場のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">那覇・国際通り<span>沖縄県</span></h3><p class="fp-area-point">国際通りのまわりに宿が集まり、24時間開くラーメン店まで歩いて行けます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>ホテルコレクティブ<span class="fp-sub"> ★4.63（口コミ212件）・ ¥12,300〜</span></dd></div><div><dt>夜の一杯</dt><dd>一蘭 那覇国際通り店<span class="fp-sub"> 24時間営業</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/naha/">那覇・国際通りのページを見る</a></div></article>
-<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/ad4c2e105c0897bb.webp" alt="熱海温泉のサンビーチと相模湾、丘の上の熱海城、湯けむりの温泉街とのれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">熱海温泉<span>静岡県</span></h3><p class="fp-area-point">1月からは熱海梅園の梅が咲き始めます。駅前の商店街から海辺まで歩いて回れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>熱海温泉 古屋旅館<span class="fp-sub"> ★4.82（口コミ578件）・ ¥53,020〜</span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/atami/">熱海温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="錦江湾の砂浜でパラソルの下で砂むし温泉を楽しむ浴衣姿の人たちと、ヤシの木、湯けむりの温泉旅館、開聞岳のイラスト" loading="lazy"><span class="fp-area-n">1</span></div><div class="fp-area-body"><h3 class="fp-area-name">指宿温泉<span>鹿児島県</span></h3><p class="fp-area-point">砂むし会館「砂楽」で、温泉の熱で温まった砂に埋まる砂むし風呂に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>指宿温泉 温泉水プール＆夫婦露天風呂の離れ宿 悠離庵<span class="fp-sub"> <span class="nw">★4.67</span> <span class="nw">口コミ267件</span> ・ <span class="nw">¥19,250〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>麺屋二郎 指宿駅前店<span class="fp-sub"> 翌1:45まで（火〜土の夜の部18:00〜翌1:45／日曜は21:30まで・月曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/ibusuki/">指宿温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/695799d9a7d3cfa7.webp" alt="白良浜の白い砂浜と円月島、断崖の海岸、湯けむりの温泉旅館とヤシの木のイラスト" loading="lazy"><span class="fp-area-n">2</span></div><div class="fp-area-body"><h3 class="fp-area-name">白浜温泉<span>和歌山県</span></h3><p class="fp-area-point">白い砂の白良浜と、海辺の露天風呂「崎の湯」。冬でも海を眺めながら湯に入れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>白浜温泉 湯処むろべ<span class="fp-sub"> <span class="nw">★4.63</span> <span class="nw">口コミ631件</span> ・ <span class="nw">¥10,890〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>SHIRAHAMA KEY NOODLE だきしめ鯛<span class="fp-sub"> 21:30まで（火曜定休）</span></dd></div><div><dt>掲載</dt><dd>宿11軒 ・ ラーメン2軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/shirahama/">白浜温泉のページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/35ddc6756eb4ee61.webp" alt="那覇の国際通りの街並み、ゆいレールとヤシの木、市場のイラスト" loading="lazy"><span class="fp-area-n">3</span></div><div class="fp-area-body"><h3 class="fp-area-name">那覇・国際通り<span>沖縄県</span></h3><p class="fp-area-point">国際通りのまわりに宿が集まり、24時間開くラーメン店まで歩いて行けます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>ホテルコレクティブ<span class="fp-sub"> <span class="nw">★4.63</span> <span class="nw">口コミ212件</span> ・ <span class="nw">¥12,300〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>一蘭 那覇国際通り店<span class="fp-sub"> 24時間営業</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン4軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/naha/">那覇・国際通りのページを見る</a></div></article>
+<article class="fp-area"><div class="fp-area-media"><img src="https://worelu.com/assets/ad4c2e105c0897bb.webp" alt="熱海温泉のサンビーチと相模湾、丘の上の熱海城、湯けむりの温泉街とのれんのラーメン屋のイラスト" loading="lazy"><span class="fp-area-n">4</span></div><div class="fp-area-body"><h3 class="fp-area-name">熱海温泉<span>静岡県</span></h3><p class="fp-area-point">1月からは熱海梅園の梅が咲き始めます。駅前の商店街から海辺まで歩いて回れます。</p><dl class="svc-dl"><div><dt>評価の高い宿</dt><dd>熱海温泉 古屋旅館<span class="fp-sub"> <span class="nw">★4.82</span> <span class="nw">口コミ578件</span> ・ <span class="nw">¥53,020〜</span></span></dd></div><div><dt>夜の一杯</dt><dd>ラーメン餃子 一番軒<span class="fp-sub"> 22:30まで（夜の部17:30〜）</span></dd></div><div><dt>掲載</dt><dd>宿10軒 ・ ラーメン3軒</dd></div></dl><a class="btn btn-pink fp-go" href="https://worelu.com/onsen/atami/">熱海温泉のページを見る</a></div></article>
 </div>
 
 <section class="fp-coupon"><h3 class="fp-h">予約の前に、クーポンを確認</h3><div class="cpn-grid"><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcamp%2F50luxday%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>最大20</b><small>％OFF</small></span><span class="tkt-body"><h3>毎月5と0のつく日</h3><p>5と0のつく日から48時間、ホテル・温泉宿が最大20％OFFになるクーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fspecial%2Fmatsuri%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>毎月</b><small>開催</small></span><span class="tkt-body"><h3>クーポン祭</h3><p>毎月開催。国内宿泊・楽パック・レンタカー・バスなどに使える割引クーポン。</p><span class="cpn-go">楽天トラベルで見る</span></span></a><a class="cpn-card tkt-card" href="https://hb.afl.rakuten.co.jp/hgc/59fe7f69.29c8fc8a.59fe7f6a.57c752a6/_RTLink162011?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2Fcoupon%2Fyado%2F" target="_blank" rel="sponsored noopener"><span class="tkt-tag"><b>宿</b><small>限定</small></span><span class="tkt-body"><h3>宿クーポン</h3><p>宿が独自に出している割引クーポン。高額割引や枚数限定のものも。</p><span class="cpn-go">楽天トラベルで見る</span></span></a></div><p class="fp-coupon-note">宿ごとのクーポンは各宿のカードに自動で出ます。クーポンには枚数の制限や利用の条件があり、内容や期間は変わることがあります。くわしくは楽天トラベルでご確認ください。</p></section>

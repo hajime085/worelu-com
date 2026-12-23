@@ -510,7 +510,7 @@
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
-  .tkt-card .tkt-tag small{font-size:calc(12px * var(--fs));font-weight:800;}
+  .tkt-card .tkt-tag small{font-size:calc(13px * var(--fs));font-weight:900;color:#fff;}
   .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-card .tkt-tag::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-card .tkt-tag::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -534,7 +534,7 @@
   .tkt{--notch:var(--pink-soft);position:relative;display:flex;align-items:stretch;background:#FFFBEF;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);min-height:74px;}
   .tkt-l{flex:none;width:calc(84px + 12px * var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;padding:6px 4px;border-right:2px dashed rgba(255,255,255,.9);position:relative;}
   .tkt-l b{font-size:calc(19px * var(--fs));font-weight:900;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;}
-  .tkt-l small{font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.04em;margin-top:2px;}
+  .tkt .tkt-l small{font-size:calc(13px * var(--fs));font-weight:900;letter-spacing:.04em;margin-top:2px;color:#fff;}
   .tkt-l::before,.tkt-l::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-l::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-l::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -542,7 +542,16 @@
   .tkt-r p{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:normal;overflow-wrap:anywhere;}
   .tkt-r .tkt-stay{font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);}
   .cpn-link{display:block;text-align:center;padding:9px 10px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:800;font-size:calc(14px * var(--fs));color:var(--ink);text-decoration:none;}
-  .cpn small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  .cpn-body>small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  /* 宿のクーポンのアコーディオン（2026-12-23）：既定は閉じて見出しだけ。タップで券面を開く */
+  summary.cpn-h{cursor:pointer;list-style:none;min-height:44px;margin:0;}
+  summary.cpn-h::-webkit-details-marker{display:none;}
+  .cpn-acc[open ] summary.cpn-h{margin-bottom:6px;}
+  .cpn-max{background:#B73920;color:#fff;font-weight:900;font-size:calc(12.5px * var(--fs));line-height:1;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .cpn-cnt{color:var(--ink-soft);font-weight:800;font-size:calc(12px * var(--fs));white-space:nowrap;}
+  .cpn-chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--pink);transition:transform .2s;}
+  .cpn-acc[open ] .cpn-chev{transform:rotate(180deg);}
+  .cpn-more{margin:0 0 8px;font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);}
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
@@ -934,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1188,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1215,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1226,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1624,6 +1636,7 @@
 .course-list{list-style:none;margin:0;padding:0}
 .course-list li{display:flex;gap:10px;padding:8px 2px;border-bottom:2px dashed var(--line)}
 .course-list time{font-weight:800;color:var(--pink);flex:none;min-width:52px}
+.course-list li>span{flex:1;min-width:0}
 .photo-cap{font-size:calc(11px * var(--fs));color:var(--ink-soft);margin:4px 0 0;text-align:right}
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
@@ -1782,7 +1795,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <main class="area-main">
 <h1 class="area-h1">神戸 元町・三宮の宿と、湯上がりに歩いて行けるラーメン</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-kobe.webp?v=2" alt="神戸ポートタワーと港の夜景、南京町の門、湯気の立つ白湯ラーメンのイラスト">
-<span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 神戸 元町・三宮（兵庫県）</span></div>
+<span class="cap"><svg class="ic" aria-hidden="true"><use href="#i-onsen"/></svg> 神戸 元町・三宮（兵庫県）</span></div>
 <p class="guide-about">兵庫県の神戸、元町駅から三宮駅にかけてです。南京町のすぐそばのドーミーイン神戸元町には最上階に天然温泉があり、港の新港町には270度を海に囲まれた天然温泉の旅館「神戸みなと温泉 蓮」があります。</p>
 <p class="guide-about">最上階に露天風呂付きの大浴場があるカンデオホテルズや、ポートタワーのそばの大浴場のホテルもあります。三宮の高架下やセンタープラザには夜0時前後まで開くラーメン店が多く、北長狭通には夜中3時まで開く中華そばの店もあります。南京町へは元町駅から歩いて約5分です。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">お風呂</span><span class="fact-val">ドーミーイン神戸元町・神戸みなと温泉 蓮は天然温泉（ほかのホテルは大浴場）</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">通年</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">JR・阪神の元町駅、各線の三宮駅から歩いて3〜10分（蓮は三宮駅からシャトルバスで5分）</span></div></div>
@@ -1802,12 +1815,12 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">ラーメン 6店</span></h3>
 <div class="cards">
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>神戸牛らーめん 八坐和</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">神戸牛ラーメン 八坐和セット（1,980円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から徒歩約6分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜15:00・16:30〜翌0:00</dd></div></dl><p class="rc-text">センタープラザ西館にある、神戸牛の白湯ラーメンの店です。ステーキ丼とのセットもあります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>中華そば そなん</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">塩中華そば・チャーシュー麺</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から徒歩約7分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>19:00〜翌3:00（日月火休）</dd></div></dl><p class="rc-text">夜だけ開く中華そばの店で、夜中3時まで開きます。口コミでは〆の塩中華そばが挙がります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>みなと軒 三宮高架下店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">とんこつ王ラーメン（950円）・油そば（920円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から徒歩約8分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌0:00</dd></div></dl><p class="rc-text">阪急の高架下にある、ポタージュのようなとんこつラーメンと油そばの店です。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>梨子麺堂（リコメンドウ）</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">醤油らーめん（850円）・魚介らーめん</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から徒歩約8分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:30〜23:45（金土祝前日は翌0:15まで）</dd></div></dl><p class="rc-text">三宮の高架下で夜0時前後まで開く、醤油らーめんとつけ麺の店です。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>麺屋 天孫降臨 三宮本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">黒天降（にんにく焦がし油・930円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から徒歩約6分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜22:00（スープがなくなり次第終了）</dd></div></dl><p class="rc-text">三宮と元町の間にあるラーメン店です。にんにく焦がし油の黒、麻辣の赤など色で分かれた一杯があります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>あがらっしゃい 三ノ宮店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">とんこつラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から徒歩約7分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>19:00〜翌1:00（日月休）</dd></div></dl><p class="rc-text">2026年4月に開いた、夜だけのとんこつラーメンの店です。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>神戸牛らーめん 八坐和</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">神戸牛ラーメン 八坐和セット（1,980円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から<span class="nw">徒歩約6分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜15:00・16:30〜翌0:00</dd></div></dl><p class="rc-text">センタープラザ西館にある、神戸牛の白湯ラーメンの店です。ステーキ丼とのセットもあります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>中華そば そなん</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">塩中華そば・チャーシュー麺</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から<span class="nw">徒歩約7分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>19:00〜翌3:00（日月火休）</dd></div></dl><p class="rc-text">夜だけ開く中華そばの店で、夜中3時まで開きます。口コミでは〆の塩中華そばが挙がります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>みなと軒 三宮高架下店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">とんこつ王ラーメン（950円）・油そば（920円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から<span class="nw">徒歩約8分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌0:00</dd></div></dl><p class="rc-text">阪急の高架下にある、ポタージュのようなとんこつラーメンと油そばの店です。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>梨子麺堂（リコメンドウ）</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">醤油らーめん（850円）・魚介らーめん</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から<span class="nw">徒歩約8分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:30〜23:45（金土祝前日は翌0:15まで）</dd></div></dl><p class="rc-text">三宮の高架下で夜0時前後まで開く、醤油らーめんとつけ麺の店です。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>麺屋 天孫降臨 三宮本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">黒天降（にんにく焦がし油・930円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から<span class="nw">徒歩約6分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜22:00（スープがなくなり次第終了）</dd></div></dl><p class="rc-text">三宮と元町の間にあるラーメン店です。にんにく焦がし油の黒、麻辣の赤など色で分かれた一杯があります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>あがらっしゃい 三ノ宮店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">とんこつラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>元町駅から<span class="nw">徒歩約7分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>19:00〜翌1:00（日月休）</dd></div></dl><p class="rc-text">2026年4月に開いた、夜だけのとんこつラーメンの店です。</p></article>
 </div>
 
 <h3 class="sub c-sky">見どころ<span class="h3-note">3件</span></h3>

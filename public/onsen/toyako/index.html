@@ -510,7 +510,7 @@
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
-  .tkt-card .tkt-tag small{font-size:calc(12px * var(--fs));font-weight:800;}
+  .tkt-card .tkt-tag small{font-size:calc(13px * var(--fs));font-weight:900;color:#fff;}
   .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-card .tkt-tag::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-card .tkt-tag::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -534,7 +534,7 @@
   .tkt{--notch:var(--pink-soft);position:relative;display:flex;align-items:stretch;background:#FFFBEF;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);min-height:74px;}
   .tkt-l{flex:none;width:calc(84px + 12px * var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;padding:6px 4px;border-right:2px dashed rgba(255,255,255,.9);position:relative;}
   .tkt-l b{font-size:calc(19px * var(--fs));font-weight:900;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;}
-  .tkt-l small{font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.04em;margin-top:2px;}
+  .tkt .tkt-l small{font-size:calc(13px * var(--fs));font-weight:900;letter-spacing:.04em;margin-top:2px;color:#fff;}
   .tkt-l::before,.tkt-l::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-l::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-l::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -542,7 +542,16 @@
   .tkt-r p{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:normal;overflow-wrap:anywhere;}
   .tkt-r .tkt-stay{font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);}
   .cpn-link{display:block;text-align:center;padding:9px 10px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:800;font-size:calc(14px * var(--fs));color:var(--ink);text-decoration:none;}
-  .cpn small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  .cpn-body>small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  /* 宿のクーポンのアコーディオン（2026-12-23）：既定は閉じて見出しだけ。タップで券面を開く */
+  summary.cpn-h{cursor:pointer;list-style:none;min-height:44px;margin:0;}
+  summary.cpn-h::-webkit-details-marker{display:none;}
+  .cpn-acc[open ] summary.cpn-h{margin-bottom:6px;}
+  .cpn-max{background:#B73920;color:#fff;font-weight:900;font-size:calc(12.5px * var(--fs));line-height:1;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .cpn-cnt{color:var(--ink-soft);font-weight:800;font-size:calc(12px * var(--fs));white-space:nowrap;}
+  .cpn-chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--pink);transition:transform .2s;}
+  .cpn-acc[open ] .cpn-chev{transform:rotate(180deg);}
+  .cpn-more{margin:0 0 8px;font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);}
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
@@ -934,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1188,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1215,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1226,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1624,6 +1636,7 @@
 .course-list{list-style:none;margin:0;padding:0}
 .course-list li{display:flex;gap:10px;padding:8px 2px;border-bottom:2px dashed var(--line)}
 .course-list time{font-weight:800;color:var(--pink);flex:none;min-width:52px}
+.course-list li>span{flex:1;min-width:0}
 .photo-cap{font-size:calc(11px * var(--fs));color:var(--ink-soft);margin:4px 0 0;text-align:right}
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
@@ -1782,7 +1795,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <main class="area-main">
 <h1 class="area-h1">洞爺湖の宿と、湯上がりに歩いて行ける夜の一杯</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-toyako.webp?v=4" alt="洞爺湖と中島、有珠山を望む温泉街のイラスト">
-<span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 洞爺湖（北海道）</span></div>
+<span class="cap"><svg class="ic" aria-hidden="true"><use href="#i-onsen"/></svg> 洞爺湖（北海道）</span></div>
 <p class="guide-about">北海道虻田郡洞爺湖町の洞爺湖温泉は、1910年に発見された温泉で、カルデラ湖・洞爺湖の南岸に旅館とホテルが並びます。湖には遊覧船で渡れる中島があり、南東には有珠山と昭和新山がそびえます。4月下旬から10月末までは毎夜、湖上でロングラン花火が打ち上げられます。JR洞爺駅からはバスで約15分です。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">泉質</span><span class="fact-val">ナトリウム・カルシウム塩化物泉など。源泉かけ流しの宿もある</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">4月下旬〜10月末の毎夜のロングラン花火。冬は雪景色の湖</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">JR洞爺駅からバスで約15分。札幌から特急で約1時間45分</span></div></div>
 

@@ -510,7 +510,7 @@
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
-  .tkt-card .tkt-tag small{font-size:calc(12px * var(--fs));font-weight:800;}
+  .tkt-card .tkt-tag small{font-size:calc(13px * var(--fs));font-weight:900;color:#fff;}
   .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-card .tkt-tag::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-card .tkt-tag::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -534,7 +534,7 @@
   .tkt{--notch:var(--pink-soft);position:relative;display:flex;align-items:stretch;background:#FFFBEF;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);min-height:74px;}
   .tkt-l{flex:none;width:calc(84px + 12px * var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;padding:6px 4px;border-right:2px dashed rgba(255,255,255,.9);position:relative;}
   .tkt-l b{font-size:calc(19px * var(--fs));font-weight:900;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;}
-  .tkt-l small{font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.04em;margin-top:2px;}
+  .tkt .tkt-l small{font-size:calc(13px * var(--fs));font-weight:900;letter-spacing:.04em;margin-top:2px;color:#fff;}
   .tkt-l::before,.tkt-l::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-l::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-l::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -542,7 +542,16 @@
   .tkt-r p{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:normal;overflow-wrap:anywhere;}
   .tkt-r .tkt-stay{font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);}
   .cpn-link{display:block;text-align:center;padding:9px 10px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:800;font-size:calc(14px * var(--fs));color:var(--ink);text-decoration:none;}
-  .cpn small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  .cpn-body>small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  /* 宿のクーポンのアコーディオン（2026-12-23）：既定は閉じて見出しだけ。タップで券面を開く */
+  summary.cpn-h{cursor:pointer;list-style:none;min-height:44px;margin:0;}
+  summary.cpn-h::-webkit-details-marker{display:none;}
+  .cpn-acc[open ] summary.cpn-h{margin-bottom:6px;}
+  .cpn-max{background:#B73920;color:#fff;font-weight:900;font-size:calc(12.5px * var(--fs));line-height:1;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .cpn-cnt{color:var(--ink-soft);font-weight:800;font-size:calc(12px * var(--fs));white-space:nowrap;}
+  .cpn-chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--pink);transition:transform .2s;}
+  .cpn-acc[open ] .cpn-chev{transform:rotate(180deg);}
+  .cpn-more{margin:0 0 8px;font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);}
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
@@ -934,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1188,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1215,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1226,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1624,6 +1636,7 @@
 .course-list{list-style:none;margin:0;padding:0}
 .course-list li{display:flex;gap:10px;padding:8px 2px;border-bottom:2px dashed var(--line)}
 .course-list time{font-weight:800;color:var(--pink);flex:none;min-width:52px}
+.course-list li>span{flex:1;min-width:0}
 .photo-cap{font-size:calc(11px * var(--fs));color:var(--ink-soft);margin:4px 0 0;text-align:right}
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
@@ -1782,7 +1795,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <main class="area-main">
 <h1 class="area-h1">札幌すすきのの宿と、湯上がりに歩いて行けるラーメン</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-sapporo.webp?v=2" alt="すすきののネオンとラーメン横丁、湯気の立つ札幌味噌ラーメンのイラスト">
-<span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 札幌すすきの（北海道）</span></div>
+<span class="cap"><svg class="ic" aria-hidden="true"><use href="#i-onsen"/></svg> 札幌すすきの（北海道）</span></div>
 <p class="guide-about">札幌いちばんの繁華街・すすきのです。天然温泉の大浴場があるスーパーホテルや、ドーミーインなど、温泉や大浴場のあるホテルが歩ける範囲に集まります。</p>
 <p class="guide-about">すすきのは札幌ラーメンの本場で、味噌ラーメン発祥の地としても知られる「元祖さっぽろラーメン横丁」のまわりには、深夜や明け方まで開く店が並びます。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">お風呂</span><span class="fact-val">スーパーホテル札幌・すすきの・プレミアホテルCABIN札幌は天然温泉（ほかのホテルは大浴場・露天風呂）</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">通年。2月はさっぽろ雪まつり</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">地下鉄南北線すすきの駅・東豊線豊水すすきの駅から徒歩1〜7分（掲載した宿）</span></div></div>
@@ -1803,11 +1816,11 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">ラーメン 5店</span></h3>
 <div class="cards">
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>けやき すすきの本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">味噌ラーメン（870円・味噌の専門店）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から徒歩約1分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>10:30〜16:00・17:00〜翌2:00（土日祝は通し）</dd></div></dl><p class="rc-text">味噌ラーメンの専門店で、塩と醤油はありません。口コミでは、野菜たっぷりの王道の札幌味噌ラーメンが多く挙がります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>みそ吟 札幌本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">味噌ラーメン 彩（1,150円）・味噌バターラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から徒歩約1分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌1:00（金土祝前日は翌2:00まで・日祝は0:00まで）</dd></div></dl><p class="rc-text">元祖さっぽろラーメン横丁にある味噌ラーメンの店です。口コミでは味噌バターコーンや「みそ吟ホワイト」が挙がります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>ひぐま 横丁本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">味噌バターコーンラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から徒歩約1分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜15:00・18:00〜翌0:00（金土は翌1:00まで）</dd></div></dl><p class="rc-text">ラーメン横丁にある、口コミで昭和47年創業と紹介される店です。濃厚な味噌バターコーンや辛味噌が挙がります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>倍煎舎（ばいせんしゃ）</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">コク旨味噌らーめん（1,100円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から徒歩約1分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>8:00〜翌3:00（L.O. 2:30）</dd></div></dl><p class="rc-text">ラーメン横丁の近くで、朝8時から夜中3時まで開く店です。魚介の味噌や、蟹とホタテをのせた一杯があります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>札幌らーめん輝風 すすきの店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">元祖味噌らーめん（1,190円）・札幌こく味噌らーめん</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から徒歩約1分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌5:00（金土祝前日は翌6:00まで）</dd></div></dl><p class="rc-text">昼から明け方5時まで通しで開く、すすきのの味噌ラーメンの店です。飲んだあとの〆に使われます。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>けやき すすきの本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">味噌ラーメン（870円・味噌の専門店）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から<span class="nw">徒歩約1分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>10:30〜16:00・17:00〜翌2:00（土日祝は通し）</dd></div></dl><p class="rc-text">味噌ラーメンの専門店で、塩と醤油はありません。口コミでは、野菜たっぷりの王道の札幌味噌ラーメンが多く挙がります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>みそ吟 札幌本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">味噌ラーメン 彩（1,150円）・味噌バターラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から<span class="nw">徒歩約1分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌1:00（金土祝前日は翌2:00まで・日祝は0:00まで）</dd></div></dl><p class="rc-text">元祖さっぽろラーメン横丁にある味噌ラーメンの店です。口コミでは味噌バターコーンや「みそ吟ホワイト」が挙がります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>ひぐま 横丁本店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">味噌バターコーンラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から<span class="nw">徒歩約1分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜15:00・18:00〜翌0:00（金土は翌1:00まで）</dd></div></dl><p class="rc-text">ラーメン横丁にある、口コミで昭和47年創業と紹介される店です。濃厚な味噌バターコーンや辛味噌が挙がります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>倍煎舎（ばいせんしゃ）</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">コク旨味噌らーめん（1,100円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から<span class="nw">徒歩約1分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>8:00〜翌3:00（L.O. 2:30）</dd></div></dl><p class="rc-text">ラーメン横丁の近くで、朝8時から夜中3時まで開く店です。魚介の味噌や、蟹とホタテをのせた一杯があります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>札幌らーめん輝風 すすきの店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">元祖味噌らーめん（1,190円）・札幌こく味噌らーめん</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>すすきの（ラーメン横丁）から<span class="nw">徒歩約1分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌5:00（金土祝前日は翌6:00まで）</dd></div></dl><p class="rc-text">昼から明け方5時まで通しで開く、すすきのの味噌ラーメンの店です。飲んだあとの〆に使われます。</p></article>
 </div>
 
 <h3 class="sub c-sky">見どころ<span class="h3-note">3件</span></h3>

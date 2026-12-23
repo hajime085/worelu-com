@@ -510,7 +510,7 @@
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
-  .tkt-card .tkt-tag small{font-size:calc(12px * var(--fs));font-weight:800;}
+  .tkt-card .tkt-tag small{font-size:calc(13px * var(--fs));font-weight:900;color:#fff;}
   .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-card .tkt-tag::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-card .tkt-tag::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -534,7 +534,7 @@
   .tkt{--notch:var(--pink-soft);position:relative;display:flex;align-items:stretch;background:#FFFBEF;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);min-height:74px;}
   .tkt-l{flex:none;width:calc(84px + 12px * var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;padding:6px 4px;border-right:2px dashed rgba(255,255,255,.9);position:relative;}
   .tkt-l b{font-size:calc(19px * var(--fs));font-weight:900;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;}
-  .tkt-l small{font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.04em;margin-top:2px;}
+  .tkt .tkt-l small{font-size:calc(13px * var(--fs));font-weight:900;letter-spacing:.04em;margin-top:2px;color:#fff;}
   .tkt-l::before,.tkt-l::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-l::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-l::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -542,7 +542,16 @@
   .tkt-r p{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:normal;overflow-wrap:anywhere;}
   .tkt-r .tkt-stay{font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);}
   .cpn-link{display:block;text-align:center;padding:9px 10px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:800;font-size:calc(14px * var(--fs));color:var(--ink);text-decoration:none;}
-  .cpn small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  .cpn-body>small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  /* 宿のクーポンのアコーディオン（2026-12-23）：既定は閉じて見出しだけ。タップで券面を開く */
+  summary.cpn-h{cursor:pointer;list-style:none;min-height:44px;margin:0;}
+  summary.cpn-h::-webkit-details-marker{display:none;}
+  .cpn-acc[open ] summary.cpn-h{margin-bottom:6px;}
+  .cpn-max{background:#B73920;color:#fff;font-weight:900;font-size:calc(12.5px * var(--fs));line-height:1;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .cpn-cnt{color:var(--ink-soft);font-weight:800;font-size:calc(12px * var(--fs));white-space:nowrap;}
+  .cpn-chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--pink);transition:transform .2s;}
+  .cpn-acc[open ] .cpn-chev{transform:rotate(180deg);}
+  .cpn-more{margin:0 0 8px;font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);}
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
@@ -934,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1188,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1215,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1226,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1624,6 +1636,7 @@
 .course-list{list-style:none;margin:0;padding:0}
 .course-list li{display:flex;gap:10px;padding:8px 2px;border-bottom:2px dashed var(--line)}
 .course-list time{font-weight:800;color:var(--pink);flex:none;min-width:52px}
+.course-list li>span{flex:1;min-width:0}
 .photo-cap{font-size:calc(11px * var(--fs));color:var(--ink-soft);margin:4px 0 0;text-align:right}
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
@@ -1782,7 +1795,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <main class="area-main">
 <h1 class="area-h1">名古屋・栄の宿と、湯上がりに歩いて行けるラーメン</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-nagoya.webp?v=2" alt="名古屋テレビ塔とオアシス21のある栄の夜景、台湾ラーメンのイラスト">
-<span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 名古屋・栄（愛知県）</span></div>
+<span class="cap"><svg class="ic" aria-hidden="true"><use href="#i-onsen"/></svg> 名古屋・栄（愛知県）</span></div>
 <p class="guide-about">名古屋いちばんの繁華街・栄です。ドーミーインPREMIUM名古屋栄や名古屋クラウンホテルなど、都心で天然温泉に入れるホテルがあります。</p>
 <p class="guide-about">栄は夜遅くまで開くラーメン店が多い町で、名古屋名物の台湾ラーメンの店も歩いて行ける距離にあります。テレビ塔やオアシス21の夜景を見てから、湯上がりの一杯へ出かけられます。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">泉質</span><span class="fact-val">天然温泉のホテルあり（泉質は施設により異なる）</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">通年</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">名古屋駅から地下鉄東山線で栄駅まで約5分</span></div></div>
@@ -1803,11 +1816,11 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">ラーメン 5店</span></h3>
 <div class="cards">
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>台湾まぜそば はなび 栄店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">台湾まぜそば（締めの追い飯まで）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から徒歩約4分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜23:00</dd></div></dl><p class="rc-text">名古屋名物「台湾まぜそば」の元祖として知られる「はなび」の栄店です。辛いミンチと卵黄を混ぜて食べ、最後にご飯（追い飯）で締めます。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>矢場味仙 松坂屋名古屋店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">台湾ラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から徒歩約7分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>17:00〜22:00（L.O. 21:30・土日は通し営業）</dd></div></dl><p class="rc-text">名古屋名物・台湾ラーメンの「味仙」の店で、松坂屋名古屋店の北館地下1階にあります。口コミでは、辛くて旨いスープがくせになると挙がります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>スガキヤ セントラルパーク店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">スガキヤラーメンとソフトクリーム</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から徒歩約5分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>8:00〜21:30（日曜は20:30まで）</dd></div></dl><p class="rc-text">名古屋のソウルフード「スガキヤ」の店です。和風とんこつのラーメンと、甘味のソフトクリームを一緒に楽しめます。久屋大通駅のすぐそばです。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>藤一番 錦店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">ラーメンと唐揚げ</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から徒歩約6分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌5:00（土日は翌6:00まで）</dd></div></dl><p class="rc-text">名古屋のラーメンチェーンの錦店で、明け方まで開いています。口コミでは「栄飲みの締めはやっぱり藤一番」と挙がり、唐揚げも人気です。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>鶏そば 唆る 栄店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">濃厚な鶏白湯の鶏そば</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から徒歩約5分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>18:00〜23:30（金・土は翌5:30まで）</dd></div></dl><p class="rc-text">クリーミーな濃厚鶏白湯の鶏そばの店です。金曜と土曜は明け方まで開いています。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>台湾まぜそば はなび 栄店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">台湾まぜそば（締めの追い飯まで）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から<span class="nw">徒歩約4分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜23:00</dd></div></dl><p class="rc-text">名古屋名物「台湾まぜそば」の元祖として知られる「はなび」の栄店です。辛いミンチと卵黄を混ぜて食べ、最後にご飯（追い飯）で締めます。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>矢場味仙 松坂屋名古屋店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">台湾ラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から<span class="nw">徒歩約7分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>17:00〜22:00（L.O. 21:30・土日は通し営業）</dd></div></dl><p class="rc-text">名古屋名物・台湾ラーメンの「味仙」の店で、松坂屋名古屋店の北館地下1階にあります。口コミでは、辛くて旨いスープがくせになると挙がります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>スガキヤ セントラルパーク店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">スガキヤラーメンとソフトクリーム</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から<span class="nw">徒歩約5分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>8:00〜21:30（日曜は20:30まで）</dd></div></dl><p class="rc-text">名古屋のソウルフード「スガキヤ」の店です。和風とんこつのラーメンと、甘味のソフトクリームを一緒に楽しめます。久屋大通駅のすぐそばです。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>藤一番 錦店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">ラーメンと唐揚げ</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から<span class="nw">徒歩約6分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>11:00〜翌5:00（土日は翌6:00まで）</dd></div></dl><p class="rc-text">名古屋のラーメンチェーンの錦店で、明け方まで開いています。口コミでは「栄飲みの締めはやっぱり藤一番」と挙がり、唐揚げも人気です。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>鶏そば 唆る 栄店</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">濃厚な鶏白湯の鶏そば</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>地下鉄 栄駅から<span class="nw">徒歩約5分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>18:00〜23:30（金・土は翌5:30まで）</dd></div></dl><p class="rc-text">クリーミーな濃厚鶏白湯の鶏そばの店です。金曜と土曜は明け方まで開いています。</p></article>
 </div>
 
 <h3 class="sub c-sky">見どころ<span class="h3-note">4件</span></h3>

@@ -510,7 +510,7 @@
   .tkt-card{--notch:var(--surface);display:flex;padding:0;background:#FFFBEF;}
   .tkt-card .tkt-tag{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-right:2px dashed rgba(255,255,255,.9);position:relative;padding:8px 4px;}
   .tkt-card .tkt-tag b{font-size:calc(20px * var(--fs));font-weight:900;line-height:1.1;}
-  .tkt-card .tkt-tag small{font-size:calc(12px * var(--fs));font-weight:800;}
+  .tkt-card .tkt-tag small{font-size:calc(13px * var(--fs));font-weight:900;color:#fff;}
   .tkt-card .tkt-tag::before,.tkt-card .tkt-tag::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-card .tkt-tag::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-card .tkt-tag::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -534,7 +534,7 @@
   .tkt{--notch:var(--pink-soft);position:relative;display:flex;align-items:stretch;background:#FFFBEF;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);min-height:74px;}
   .tkt-l{flex:none;width:calc(84px + 12px * var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pink);color:#fff;padding:6px 4px;border-right:2px dashed rgba(255,255,255,.9);position:relative;}
   .tkt-l b{font-size:calc(19px * var(--fs));font-weight:900;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;}
-  .tkt-l small{font-size:calc(12px * var(--fs));font-weight:800;letter-spacing:.04em;margin-top:2px;}
+  .tkt .tkt-l small{font-size:calc(13px * var(--fs));font-weight:900;letter-spacing:.04em;margin-top:2px;color:#fff;}
   .tkt-l::before,.tkt-l::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--notch);border:2px solid var(--ink);}
   .tkt-l::before{top:-10px;clip-path:inset(50% 0 0 0);}
   .tkt-l::after{bottom:-10px;clip-path:inset(0 0 50% 0);}
@@ -542,7 +542,16 @@
   .tkt-r p{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:normal;overflow-wrap:anywhere;}
   .tkt-r .tkt-stay{font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink);}
   .cpn-link{display:block;text-align:center;padding:9px 10px;background:var(--surface);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:800;font-size:calc(14px * var(--fs));color:var(--ink);text-decoration:none;}
-  .cpn small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  .cpn-body>small{display:block;margin-top:6px;font-size:calc(11px * var(--fs));color:var(--ink-soft);line-height:1.5;}
+  /* 宿のクーポンのアコーディオン（2026-12-23）：既定は閉じて見出しだけ。タップで券面を開く */
+  summary.cpn-h{cursor:pointer;list-style:none;min-height:44px;margin:0;}
+  summary.cpn-h::-webkit-details-marker{display:none;}
+  .cpn-acc[open ] summary.cpn-h{margin-bottom:6px;}
+  .cpn-max{background:#B73920;color:#fff;font-weight:900;font-size:calc(12.5px * var(--fs));line-height:1;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .cpn-cnt{color:var(--ink-soft);font-weight:800;font-size:calc(12px * var(--fs));white-space:nowrap;}
+  .cpn-chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--pink);transition:transform .2s;}
+  .cpn-acc[open ] .cpn-chev{transform:rotate(180deg);}
+  .cpn-more{margin:0 0 8px;font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);}
   /* シェアボタン */
   .share{margin:14px 0 4px;}
   .share-l{margin:0 0 8px;font-size:calc(13px * var(--fs));font-weight:800;color:var(--ink-soft);}
@@ -934,10 +943,13 @@
   .fp-area-name span{font-size:calc(13px * var(--fs));color:var(--sky);font-weight:800;}
   .fp-area-point{margin:0 0 8px;font-size:calc(14.5px * var(--fs));line-height:1.8;font-weight:600;}
 .fp-inns{margin:10px 0 4px;}
-.fp-inn{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
-.fp-inn-main{font-size:calc(14px * var(--fs));line-height:1.7;}
-.fp-inn-main .tag{margin-right:6px;}
-.fp-inn-btn{flex:none;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
+.nw{white-space:nowrap;}
+.fp-inn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;border-top:1px solid #eee;padding:10px 0;}
+.fp-inn-main{flex:1 1 170px;min-width:0;font-size:calc(14px * var(--fs));line-height:1.65;}
+.fp-inn-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+.fp-inn-head b{font-weight:800;}
+.fp-inn-meta{display:flex;flex-wrap:wrap;gap:1px 7px;font-weight:500;color:var(--ink-soft);font-size:calc(13px * var(--fs));}
+.fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
@@ -1188,7 +1200,7 @@
   .co-line line{stroke:var(--pink);stroke-width:3;stroke-linecap:round;}
   .co-line circle{fill:var(--pink);stroke:#fff;stroke-width:2.5;}
   .callout{
-    position:absolute;z-index:5;width:320px;max-width:calc(100% - 16px);
+    position:absolute;z-index:5;width:360px;max-width:calc(100% - 16px);
     background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:var(--shadow);
     padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;
   }
@@ -1215,7 +1227,7 @@
   .co-chip span{font-size:calc(12px * var(--fs));color:var(--mint);}
   .co-chip[aria-pressed="true"]{background:var(--pink);border-color:var(--ink);color:#fff;}
   .co-chip[aria-pressed="true"] span{color:#fff;}
-  .co-list{display:grid;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
+  .co-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow:auto;overscroll-behavior:contain;padding:1px;}
   .co-below .co-list{max-height:min(560px, 62vh);}
   .co-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:var(--ink);
@@ -1226,7 +1238,7 @@
   .co-row img{width:64px;height:44px;flex:none;object-fit:cover;border-radius:0;border:1.5px solid var(--ink);background:var(--surface-2);}
   .co-main{display:flex;flex-direction:column;min-width:0;line-height:1.35;flex:1;}
   .co-name{font-size:calc(15px * var(--fs));font-weight:800;}
-  .co-meta{font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
+  .co-meta{font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ink-soft);line-height:1.45;}
   .co-row svg{width:18px;height:18px;flex:none;color:var(--pink);}
   .co-soon{margin:0;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-soft);}
   .co-soon[hidden]{display:none;}
@@ -1624,6 +1636,7 @@
 .course-list{list-style:none;margin:0;padding:0}
 .course-list li{display:flex;gap:10px;padding:8px 2px;border-bottom:2px dashed var(--line)}
 .course-list time{font-weight:800;color:var(--pink);flex:none;min-width:52px}
+.course-list li>span{flex:1;min-width:0}
 .photo-cap{font-size:calc(11px * var(--fs));color:var(--ink-soft);margin:4px 0 0;text-align:right}
 .area-foot{max-width:1200px;margin:0 auto;padding:18px 16px 40px;border-top:2px solid var(--line);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
 .share a.share-btn{text-decoration:none}
@@ -1782,7 +1795,7 @@ h3.sub{font-family:var(--serif);font-weight:700}
 <main class="area-main">
 <h1 class="area-h1">秩父の宿と、湯上がりに歩いて行ける夜の一杯</h1>
 <div class="guide-hero"><img src="https://worelu.com/assets/area-chichibu.webp?v=2" alt="秩父神社と番場通りの町並み、西武秩父駅前の温泉施設のイラスト">
-<span class="cap"><svg aria-hidden="true"><use href="#i-onsen"/></svg> 秩父（埼玉県）</span></div>
+<span class="cap"><svg class="ic" aria-hidden="true"><use href="#i-onsen"/></svg> 秩父（埼玉県）</span></div>
 <p class="guide-about">埼玉県秩父市の、西武秩父駅と秩父駅の周りを拠点にした回り方です。楽天トラベルで「秩父温泉」とされる宿の多くは山あいに散らばっているため、このページでは駅から歩ける宿を集め、湯は駅直結の西武秩父駅前温泉「祭の湯」や、宿の大浴場で楽しむ形にしています。</p>
 <p class="guide-about">秩父神社の例大祭「秩父夜祭」は毎年12月2日・3日で、提灯で飾った屋台と冬の花火で知られます。春は羊山公園の芝桜が見頃です。駅前のラーメン店は夜が早いので、夜は「麺屋 武嶋屋」（21時まで）か、日付が変わるまで開く酒場を使います。</p>
 <div class="fact-chips"><div class="fact fact-spring"><span class="fact-label">泉質</span><span class="fact-val">祭の湯・宿の大浴場ごとに異なる</span></div><div class="fact fact-season"><span class="fact-label">ベストシーズン</span><span class="fact-val">12月2・3日の秩父夜祭、4月中旬〜5月上旬の羊山公園の芝桜</span></div><div class="fact fact-access"><span class="fact-label">アクセス</span><span class="fact-val">池袋から西武特急で約80分、西武秩父駅下車</span></div></div>
@@ -1803,9 +1816,9 @@ h3.sub{font-family:var(--serif);font-weight:700}
 
 <h3 class="sub c-sun">湯上がりの一杯<span class="h3-note">夜の一杯 3店</span></h3>
 <div class="cards">
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>麺屋 武嶋屋</h4></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">醤油ラーメン（750円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>西武秩父駅から徒歩約2分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>18:00〜21:00（昼は11:30〜14:30・火曜定休）</dd></div></dl><p class="rc-text">西武秩父駅のすぐ近くのラーメン店です。口コミでは醤油ラーメン（750円）といなり寿司が挙がります。夜の部は18時から21時までです。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>秩父の酒場 ぶぶすけ</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">秩父の名物料理と地酒</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>西武秩父駅から徒歩約15分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>16:00〜24:00（金・土は翌1:00まで・火曜定休）</dd></div></dl><p class="rc-text">秩父駅前の酒場で、夕方4時から日付が変わるまで開いています。口コミでは秩父の名物料理を一度に頼める店として挙がります。</p></article>
-<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>秩父祭拉麺</h4></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">ホルモン入りの味噌ラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>西武秩父駅から徒歩約1分</dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>平日18:30まで・土日祝19:30まで</dd></div></dl><p class="rc-text">駅直結の祭の湯のフードコートにあるラーメン店です。口コミでは秩父名物のホルモンをのせた味噌ラーメンが挙がります。夕方で閉まるので、湯上がりの夕食向きです。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>麺屋 武嶋屋</h4></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">醤油ラーメン（750円）</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>西武秩父駅から<span class="nw">徒歩約2分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>18:00〜21:00（昼は11:30〜14:30・火曜定休）</dd></div></dl><p class="rc-text">西武秩父駅のすぐ近くのラーメン店です。口コミでは醤油ラーメン（750円）といなり寿司が挙がります。夜の部は18時から21時までです。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>秩父の酒場 ぶぶすけ</h4></div><div class="rc-tags"><span class="rc-night"><svg aria-hidden="true"><use href="#i-moon"/></svg>夜21時以降も営業</span></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">秩父の名物料理と地酒</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>西武秩父駅から<span class="nw">徒歩約15分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>16:00〜24:00（金・土は翌1:00まで・火曜定休）</dd></div></dl><p class="rc-text">秩父駅前の酒場で、夕方4時から日付が変わるまで開いています。口コミでは秩父の名物料理を一度に頼める店として挙がります。</p></article>
+<article class="card"><div class="card-top"><h4><svg style="color:var(--coral)" aria-hidden="true"><use href="#i-bowl"/></svg>秩父祭拉麺</h4></div><div class="rc-sig"><span class="rc-sig-l">看板の一杯</span><span class="rc-sig-v">ホルモン入りの味噌ラーメン</span></div><dl class="rc-info"><div class="rc-walk"><dt><svg aria-hidden="true"><use href="#i-walk"/></svg>歩いて</dt><dd>西武秩父駅から<span class="nw">徒歩約1分</span></dd></div><div class="rc-time"><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>営業</dt><dd>平日18:30まで・土日祝19:30まで</dd></div></dl><p class="rc-text">駅直結の祭の湯のフードコートにあるラーメン店です。口コミでは秩父名物のホルモンをのせた味噌ラーメンが挙がります。夕方で閉まるので、湯上がりの夕食向きです。</p></article>
 </div>
 
 <h3 class="sub c-sky">見どころ<span class="h3-note">5件</span></h3>
