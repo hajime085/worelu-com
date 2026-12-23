@@ -36,6 +36,8 @@
       g.append(wrapper);
     };
     const c=counts();
+    // Label chips were enlarged (see applyLabelScale): move the crowded ones into open sea space so they never overlap.
+    const LABEL_POS={tokai:[905,1090],kinki:[700,1270],shikoku:[280,1230],kyushu:[350,1445]};
     for(const g of groups){
       const region=g.dataset.region, cfg=data[region];
       const fragment=doc.createDocumentFragment();
@@ -43,7 +45,8 @@
         fragment.append(svg("path",{class:"wr-land",d:path.d, transform:path.inset ?
           "translate(-455,-770)" : "translate(-542.3661,-311.44048)"}));
       }
-      buildLabel(fragment,cfg.label,c[region]);
+      const pos=LABEL_POS[region];
+      buildLabel(fragment,pos ? [pos[0],pos[1],cfg.label[2],cfg.label[3],cfg.label[4]] : cfg.label,c[region]);
       g.replaceChildren(fragment);
       g.classList.add("wr-geo-region");
     }
