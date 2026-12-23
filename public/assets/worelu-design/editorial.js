@@ -50,6 +50,9 @@
       g.replaceChildren(fragment);
       g.classList.add("wr-geo-region");
     }
+    // Shikoku's label sits over Kyushu's landmass: draw Shikoku's group last so its label stays on top.
+    const shikokuGroup=groups.find(g=>g.dataset.region==="shikoku");
+    if(shikokuGroup && shikokuGroup.parentNode) shikokuGroup.parentNode.append(shikokuGroup);
     // Follow the site's font-size setting (html[data-fs]): scale each label chip around its anchor.
     const applyLabelScale=()=>{
       const fs=parseFloat(getComputedStyle(doc.documentElement).getPropertyValue("--fs")) || 1;
