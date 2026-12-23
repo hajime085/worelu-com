@@ -37,7 +37,7 @@
     };
     const c=counts();
     // Label chips were enlarged (see applyLabelScale): move the crowded ones into open sea space so they never overlap.
-    const LABEL_POS={tokai:[905,1090],kinki:[700,1270],shikoku:[280,1230],kyushu:[350,1445]};
+    const LABEL_POS={tokai:[905,1090],kinki:[700,1270],shikoku:[200,1100],kyushu:[350,1445]};
     for(const g of groups){
       const region=g.dataset.region, cfg=data[region];
       const fragment=doc.createDocumentFragment();
