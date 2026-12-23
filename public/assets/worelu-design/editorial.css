@@ -177,8 +177,10 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .price-row{min-width:0;margin:8px 0;}
 .price,.inn-price{font-weight:800;color:var(--wr-navy);font-size:calc(23px*var(--fs,1));}
 .price small,.watch-note{font-size:calc(11px*var(--fs,1));color:var(--wr-sub);line-height:1.6;}
+.price small,.inn-price small{white-space:nowrap;}
 .inn-foot{gap:5px;padding-top:2px;}
-.btn.inn-cta,.btn-rakuten,.btn-pink,.area-cta{background:var(--wr-red-btn)!important;border-color:var(--wr-red-btn)!important;color:white!important;box-shadow:none!important;min-height:49px;border-radius:8px;}
+.btn.inn-cta,.btn-rakuten,.btn-pink,.area-cta{background:linear-gradient(180deg,#CD3B26,var(--wr-red-btn))!important;border:1px solid #8E2413!important;color:white!important;box-shadow:0 3px 0 #8E2413,0 8px 16px rgba(142,36,19,.20)!important;min-height:49px;border-radius:8px;}
+.btn.inn-cta:active,.btn-rakuten:active,.btn-pink:active,.area-cta:active{transform:translateY(2px);box-shadow:0 1px 0 #8E2413,0 4px 8px rgba(142,36,19,.18)!important;}
 .inn-detail-link{color:var(--wr-navy);font-weight:700;min-height:40px;padding:9px 6px;}
 .sort-row,.filter-row{min-width:0;gap:6px;flex-wrap:wrap;}
 .sort-chip,.chip{font-size:calc(13px*var(--fs,1));min-height:42px;border:1px solid var(--wr-rule);box-shadow:none!important;background:var(--wr-paper-raised);}
@@ -195,8 +197,7 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .inn-pop-box .inn-tabs{position:sticky;top:0;background:var(--wr-paper-raised);z-index:2;}
 .inn-pop-box .itab{font-size:calc(13px*var(--fs,1));}
 .inn-pop-box .itab.on{color:var(--wr-red);border-color:var(--wr-red);}
-.inn-pop-bar{border-color:var(--wr-rule);background:var(--wr-paper-raised);display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px;margin-top:18px;}
-.ipb-price{font-size:calc(20px*var(--fs,1));white-space:normal;line-height:1.35;}
+.inn-pop-bar{border-color:var(--wr-rule);background:var(--wr-paper-raised);display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:18px;}
 .wr-booking-disclosure{grid-column:1/-1;text-align:right;font-size:10px;color:var(--wr-sub);}
 .inn-pop-bar .ipb-btn{line-height:1.4;min-width:0;font-size:calc(14px*var(--fs,1));}
 .bottomnav{background:var(--wr-paper-raised);border-top:1px solid var(--wr-rule);box-shadow:none!important;}
