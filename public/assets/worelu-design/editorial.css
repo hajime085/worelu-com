@@ -156,7 +156,8 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .cpn-card{border:1px solid var(--wr-rule);min-width:0;}
 /* Hotel list: clean, full photos, clearly aligned facts and a single primary CTA. */
 .guide-panel,.gtab-panels,.area-main,.fact-chips{min-width:0;}
-.guide-panel{background:var(--wr-paper-raised);border-color:var(--wr-rule)!important;border-radius:12px!important;}
+.guide-panel{background:transparent;border:none!important;border-radius:0!important;box-shadow:none!important;}
+.guide-panel .gtab-panels{background:transparent;border:none!important;border-radius:0!important;box-shadow:none!important;padding:10px 0 2px;}
 .guide-hero{overflow:hidden;border-radius:10px;}
 .guide-hero img{max-width:100%;object-fit:cover;}
 .gtab-rail{min-width:0;max-width:100%;}
@@ -230,7 +231,7 @@ html[data-theme="dark"] body .hc-btn{background:#2a3a55;border-color:#54678a;box
   .ippai-media img{min-height:176px;}
   .map-card{padding:10px;}
   .cards{grid-template-columns:minmax(0,1fr);}
-  .guide-panel .gtab-panels{padding:20px 20px 22px;}
+  .guide-panel .gtab-panels{padding:10px 0 2px;}
   .gtab-rail{flex-wrap:wrap;}
   .inn-head{display:block;}
   .inn-head .rate-line{display:block;margin:6px 0 0;max-width:none;}
