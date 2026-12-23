@@ -967,6 +967,13 @@
 .fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
+.fp-cmp-area a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.fp-why a{color:var(--pink);font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+.rel-box{margin-top:22px;}
+.rel-links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;}
+.rel-chip{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 12px;color:var(--ink);font-weight:800;font-size:calc(13.5px * var(--fs));line-height:1.35;cursor:pointer;text-align:left;}
+.rel-chip small{font-weight:700;color:var(--ink-soft);font-size:calc(11px * var(--fs));}
+.rel-chip:active{transform:translateY(1px);}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
   .fp-go{width:100%;margin-top:10px;}
   .fp-note{margin:14px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:600;}
@@ -17334,7 +17341,7 @@ body .hc-btn .hc-btn-tx{display:block;}
       var inn = fpTopInn(a);
       var rm = a.ramens.filter(function(r){ return r.name === fa.ramen; })[0] || a.ramens[0];
       return '<tr>'
-        + '<td class="fp-cmp-area">'+esc(a.name)+'<span>'+esc(a.pref)+'</span></td>'
+        + '<td class="fp-cmp-area"><a href="#'+a.id+'" data-fp-area="'+a.id+'">'+esc(a.name)+'</a><span>'+esc(a.pref)+'</span></td>'
         + '<td class="fp-cmp-n">'+a.innCount+'軒</td>'
         + '<td>'+(inn ? '<a class="fp-cmp-link" href="'+inn.rt+'" target="_blank" rel="sponsored noopener">'+esc(inn.name)+'</a><span class="fp-sub"> <span class="nw">'+esc(inn.price)+'〜</span> ・ <span class="nw">★'+esc(inn.rating)+'</span> <span class="nw">口コミ'+esc(inn.reviews)+'件</span></span>' : '')+'</td>'
         + '<td>'+(rm ? esc(rm.name)+'<span class="fp-sub"> '+esc(rm.late)+'</span>' : '')+'</td>'
@@ -18117,6 +18124,36 @@ body .hc-btn .hc-btn-tx{display:block;}
   function badgeHtml(b){
     if(b[2]) return '<a class="badge '+b[0]+'" href="'+b[2]+'" target="_blank" rel="noopener">'+esc(b[1])+'</a>';
     return '<span class="badge '+b[0]+'">'+esc(b[1])+'</span>';
+  }
+
+  /* ガイド末尾の回遊リンク：このエリアが載っている特集と、近くの温泉地（同県優先） */
+  function relatedHtml(a){
+    var feats = FEATURES.filter(function(f){ return (f.areas || []).some(function(fa){ return fa.id === a.id; }); });
+    var sibs = AREAS.filter(function(x){ return x.region === a.region && x.id !== a.id; })
+      .sort(function(x, y){ return (y.pref === a.pref ? 1 : 0) - (x.pref === a.pref ? 1 : 0); })
+      .slice(0, 8);
+    if(!feats.length && !sibs.length) return "";
+    var h = '<div class="rel-box">';
+    if(feats.length){
+      h += '<h3 class="sub c-pink">この温泉地が載っている特集</h3><div class="rel-links">'
+        + feats.map(function(f){ return '<button type="button" class="rel-chip" data-rel-feature="'+f.id+'">'+esc(f.title)+'<small>'+esc(f.tag)+' ・ '+esc(f.period)+'</small></button>'; }).join("")
+        + '</div>';
+    }
+    if(sibs.length){
+      h += '<h3 class="sub c-sky">近くの温泉地・同じ地域の温泉地</h3><div class="rel-links">'
+        + sibs.map(function(x){ return '<button type="button" class="rel-chip" data-rel-area="'+x.id+'">'+esc(x.name)+'<small>'+esc(x.pref)+'</small></button>'; }).join("")
+        + '</div>';
+    }
+    return h + '</div>';
+  }
+  if(!panel._relBound){
+    panel._relBound = true;
+    panel.addEventListener("click", function(e){
+      var fb = e.target.closest("[data-rel-feature]");
+      if(fb){ openFeature(fb.getAttribute("data-rel-feature")); return; }
+      var ab = e.target.closest("[data-rel-area]");
+      if(ab){ selectArea(ab.getAttribute("data-rel-area")); scrollToGuidePanel(); }
+    });
   }
 
   function mapItems(a){
@@ -19228,6 +19265,7 @@ body .hc-btn .hc-btn-tx{display:block;}
        （ページが長くならないように）。地図は隠れたまま作ると大きさが0になるので、地図のタブを開いたときに作る */
     panel.innerHTML = headHtml
       + guideTabsHtml(a, {inn:innsHtml, food:foodHtml, map:mapHtml, course:courseHtml, spot:spotsHtml(a), wx:wxHtml, access:accessHtml + servicesHtml(a), goods:goodsHtml(a)})
+      + relatedHtml(a)
       + shareBar("この温泉地をシェア", SITE_URL + "s/" + a.id + "/", a.name + "（" + a.pref + "）の宿と、湯上がりに歩いて行けるラーメン｜今夜の宿と一杯")
       + '</div>';
 

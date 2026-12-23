@@ -952,6 +952,13 @@
 .fp-inn-btn{flex:none;margin-left:auto;background:#e94f7a;color:#fff;text-decoration:none;font-weight:700;font-size:calc(13px * var(--fs));padding:9px 14px;border-radius:999px;}
 .fp-more{display:block;text-align:center;margin:16px 0;}
 .fp-cmp-link{color:inherit;text-decoration:underline;}
+.fp-cmp-area a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.fp-why a{color:var(--pink);font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+.rel-box{margin-top:22px;}
+.rel-links{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;}
+.rel-chip{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 12px;color:var(--ink);font-weight:800;font-size:calc(13.5px * var(--fs));line-height:1.35;cursor:pointer;text-align:left;}
+.rel-chip small{font-weight:700;color:var(--ink-soft);font-size:calc(11px * var(--fs));}
+.rel-chip:active{transform:translateY(1px);}
   .fp-sub{font-weight:500;color:var(--ink-soft);}
   .fp-go{width:100%;margin-top:10px;}
   .fp-note{margin:14px 0 0;font-size:calc(12px * var(--fs));color:var(--ink-soft);font-weight:600;}
@@ -1774,11 +1781,11 @@ a.fp-go{text-decoration:none}
 </div>
 
 <h3 class="fp-h">5か所を比べる</h3>
-<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area">博多・中洲<span>福岡県</span></td><td class="fp-cmp-n">8軒</td><td>ホテルリソルトリニティ博多<span class="fp-sub"> <span class="nw">¥10,920〜</span> ・ <span class="nw">★4.42</span> <span class="nw">口コミ3,017件</span></span></td><td>博多一双 中洲店<span class="fp-sub"> 19:00〜翌4:30（不定休）</span></td></tr>
-<tr><td class="fp-cmp-area">なんば・道頓堀<span>大阪府</span></td><td class="fp-cmp-n">8軒</td><td>フォーズホテル 近鉄 大阪難波<span class="fp-sub"> <span class="nw">¥7,968〜</span> ・ <span class="nw">★4.50</span> <span class="nw">口コミ192件</span></span></td><td>金龍ラーメン 御堂筋店<span class="fp-sub"> 24時間営業</span></td></tr>
-<tr><td class="fp-cmp-area">別府温泉<span>大分県</span></td><td class="fp-cmp-n">10軒</td><td>別府温泉 ホテル白菊<span class="fp-sub"> <span class="nw">¥19,250〜</span> ・ <span class="nw">★4.55</span> <span class="nw">口コミ1,537件</span></span></td><td>昭和ラーメン風<span class="fp-sub"> 翌3:00まで（19:00〜・火曜定休）</span></td></tr>
-<tr><td class="fp-cmp-area">高知市・はりまや橋<span>高知県</span></td><td class="fp-cmp-n">9軒</td><td>城西館（じょうせいかん）<span class="fp-sub"> <span class="nw">¥10,999〜</span> ・ <span class="nw">★4.64</span> <span class="nw">口コミ3,747件</span></span></td><td>谷口食堂<span class="fp-sub"> 17:30〜翌3:00（日曜は20:00まで）</span></td></tr>
-<tr><td class="fp-cmp-area">山代温泉<span>石川県</span></td><td class="fp-cmp-n">12軒</td><td>山代温泉 たちばな四季亭<span class="fp-sub"> <span class="nw">¥22,325〜</span> ・ <span class="nw">★4.63</span> <span class="nw">口コミ289件</span></span></td><td>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></td></tr></tbody></table></div>
+<div class="fp-cmp-wrap"><table class="fp-cmp"><thead><tr><th>エリア</th><th class="fp-cmp-n">宿の数</th><th>評価トップの宿・目安価格</th><th>夜の一杯</th></tr></thead><tbody><tr><td class="fp-cmp-area"><a href="https://worelu.com/onsen/hakata/">博多・中洲</a><span>福岡県</span></td><td class="fp-cmp-n">8軒</td><td>ホテルリソルトリニティ博多<span class="fp-sub"> <span class="nw">¥10,920〜</span> ・ <span class="nw">★4.42</span> <span class="nw">口コミ3,017件</span></span></td><td>博多一双 中洲店<span class="fp-sub"> 19:00〜翌4:30（不定休）</span></td></tr>
+<tr><td class="fp-cmp-area"><a href="https://worelu.com/onsen/namba/">なんば・道頓堀</a><span>大阪府</span></td><td class="fp-cmp-n">8軒</td><td>フォーズホテル 近鉄 大阪難波<span class="fp-sub"> <span class="nw">¥7,968〜</span> ・ <span class="nw">★4.50</span> <span class="nw">口コミ192件</span></span></td><td>金龍ラーメン 御堂筋店<span class="fp-sub"> 24時間営業</span></td></tr>
+<tr><td class="fp-cmp-area"><a href="https://worelu.com/onsen/beppu/">別府温泉</a><span>大分県</span></td><td class="fp-cmp-n">10軒</td><td>別府温泉 ホテル白菊<span class="fp-sub"> <span class="nw">¥19,250〜</span> ・ <span class="nw">★4.55</span> <span class="nw">口コミ1,537件</span></span></td><td>昭和ラーメン風<span class="fp-sub"> 翌3:00まで（19:00〜・火曜定休）</span></td></tr>
+<tr><td class="fp-cmp-area"><a href="https://worelu.com/onsen/kochishi/">高知市・はりまや橋</a><span>高知県</span></td><td class="fp-cmp-n">9軒</td><td>城西館（じょうせいかん）<span class="fp-sub"> <span class="nw">¥10,999〜</span> ・ <span class="nw">★4.64</span> <span class="nw">口コミ3,747件</span></span></td><td>谷口食堂<span class="fp-sub"> 17:30〜翌3:00（日曜は20:00まで）</span></td></tr>
+<tr><td class="fp-cmp-area"><a href="https://worelu.com/onsen/yamashiro/">山代温泉</a><span>石川県</span></td><td class="fp-cmp-n">12軒</td><td>山代温泉 たちばな四季亭<span class="fp-sub"> <span class="nw">¥22,325〜</span> ・ <span class="nw">★4.63</span> <span class="nw">口コミ289件</span></span></td><td>ラーメン つなぐ<span class="fp-sub"> 翌2:00まで（金・土・祝前日は翌3:00まで）</span></td></tr></tbody></table></div>
 
 <h3 class="fp-h">この特集の温泉地（5か所）</h3>
 <div class="fp-areas">
@@ -1802,7 +1809,7 @@ a.fp-go{text-decoration:none}
 </div></div>
 
 <h3 class="fp-h">ほかの特集</h3>
-<div class="fp-others"><a class="fp-other" href="https://worelu.com/feature/toshikoshi/"><img src="https://worelu.com/assets/area-matsushima.webp" alt="" loading="lazy"><span><small>大晦日〜元日</small>年越しの温泉と、初日の出</span></a><a class="fp-other" href="https://worelu.com/feature/yukimi/"><img src="https://worelu.com/assets/15e896d67ea7657a.webp" alt="" loading="lazy"><span><small>12月〜2月</small>雪見の温泉街へ。雪の夜の湯めぐりと、湯上がりの一杯</span></a><a class="fp-other" href="https://worelu.com/feature/kani/"><img src="https://worelu.com/assets/kinosaki-ichinoyu.webp" alt="" loading="lazy"><span><small>11月6日の解禁〜3月</small>冬のカニと、日本海の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/hatsumode/"><img src="https://worelu.com/assets/eaee366befa63c16.webp" alt="" loading="lazy"><span><small>年末年始</small>初詣で行く、門前の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/danki/"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="" loading="lazy"><span><small>12月〜2月</small>冬でも暖かい、南の温泉へ</span></a></div>
+<div class="fp-others"><a class="fp-other" href="https://worelu.com/feature/toshikoshi/"><img src="https://worelu.com/assets/area-matsushima.webp" alt="" loading="lazy"><span><small>大晦日〜元日</small>年越しの温泉と、初日の出</span></a><a class="fp-other" href="https://worelu.com/feature/yukimi/"><img src="https://worelu.com/assets/15e896d67ea7657a.webp" alt="" loading="lazy"><span><small>12月〜2月</small>雪見の温泉街へ。雪の夜の湯めぐりと、湯上がりの一杯</span></a><a class="fp-other" href="https://worelu.com/feature/kani/"><img src="https://worelu.com/assets/kinosaki-ichinoyu.webp" alt="" loading="lazy"><span><small>11月6日の解禁〜3月</small>冬のカニと、日本海の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/hatsumode/"><img src="https://worelu.com/assets/eaee366befa63c16.webp" alt="" loading="lazy"><span><small>年末年始</small>初詣で行く、門前の温泉</span></a><a class="fp-other" href="https://worelu.com/feature/danki/"><img src="https://worelu.com/assets/5067873779e09942.webp" alt="" loading="lazy"><span><small>12月〜2月</small>冬でも暖かい、南の温泉へ</span></a><a class="fp-other" href="https://worelu.com/feature/kaki/"><img src="https://worelu.com/assets/area-matsushima.webp" alt="" loading="lazy"><span><small>12月〜3月</small>冬の牡蠣と、湯上がりの一杯</span></a></div>
 </main>
 
 <footer class="area-foot">
