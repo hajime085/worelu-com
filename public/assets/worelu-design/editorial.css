@@ -152,9 +152,8 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .wr-feature-caption strong{font-family:var(--wr-mincho);font-size:calc(17px*var(--fs,1));min-width:0;}
 .wr-feature-arrow{white-space:nowrap;font-size:calc(12px*var(--fs,1));font-weight:700;color:var(--wr-red);}
 #carousel[hidden]{display:none;}
-.cpn-panel,.rank-panel,.ht-panel{background:var(--wr-paper-raised);border:1px solid var(--wr-rule);box-shadow:none;border-radius:10px;}
-.rank-row,.cpn-card{border:1px solid var(--wr-rule);min-width:0;}
-.rank-body,.rank-pair,.rank-area{min-width:0;overflow-wrap:anywhere;}
+.cpn-panel,.ht-panel{background:var(--wr-paper-raised);border:1px solid var(--wr-rule);box-shadow:none;border-radius:10px;}
+.cpn-card{border:1px solid var(--wr-rule);min-width:0;}
 /* Hotel list: clean, full photos, clearly aligned facts and a single primary CTA. */
 .guide-panel,.gtab-panels,.area-main,.fact-chips{min-width:0;}
 .guide-panel{background:var(--wr-paper-raised);border-color:var(--wr-rule)!important;border-radius:12px!important;}
@@ -184,6 +183,11 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .sort-row,.filter-row{min-width:0;gap:6px;flex-wrap:wrap;}
 .sort-chip,.chip{font-size:calc(13px*var(--fs,1));min-height:42px;border:1px solid var(--wr-rule);box-shadow:none!important;background:var(--wr-paper-raised);}
 .sort-chip.on,.chip.on{background:var(--wr-red-btn);border-color:var(--wr-red-btn);color:#fff;}
+/* Guide panels: breathing room between heading, note, chips and first card (2026-12-23). */
+.gpanel > h3.sub{margin-bottom:12px;}
+.gpanel .note-fold{margin-bottom:12px;}
+.gpanel .filter-row{margin:6px 0 16px;}
+.gpanel .sort-row{margin:14px 0 12px;}
 /* Inn details keep the original tabs, distances, photo links and sticky reservation CTA. */
 .inn-pop-box{max-width:680px;width:100%;max-height:90dvh;border:1px solid var(--wr-rule)!important;border-radius:12px!important;background:var(--wr-paper-raised);}
 #innPopTitle{font-family:var(--wr-mincho);font-size:calc(22px*var(--fs,1));line-height:1.4;color:var(--wr-navy);}
@@ -221,7 +225,7 @@ body .hc-btn{background:var(--wr-paper-raised);color:var(--wr-navy);border:1px s
   .ippai-media img{min-height:176px;}
   .map-card{padding:10px;}
   .cards{grid-template-columns:minmax(0,1fr);}
-  .guide-panel .gtab-panels{padding-inline:0;}
+  .guide-panel .gtab-panels{padding:20px 20px 22px;}
   .gtab-rail{flex-wrap:wrap;}
   .inn-head{display:block;}
   .inn-head .rate-line{display:block;margin:6px 0 0;max-width:none;}
@@ -263,13 +267,13 @@ a.badge{display:inline-flex;align-items:center;min-height:40px;}
 html[data-theme="dark"] .tkt-card,html[data-theme="dark"] .tkt{--ink:#142238;--ink-soft:#6B665F;--pink:#B73920;--accent:#B73920;--coral:#B73920;}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]) .tkt-card,html:not([data-theme="light"]) .tkt{--ink:#142238;--ink-soft:#6B665F;--pink:#B73920;--accent:#B73920;--coral:#B73920;}}
 /* White text on accent backgrounds: use the deeper red in dark mode (white on it = 5.8:1). */
-html[data-theme="dark"] .ht-date,html[data-theme="dark"] .badge.hot,html[data-theme="dark"] .ap-now,html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .co-chip[aria-pressed="true"],html[data-theme="dark"] #rankWalk5.on,html[data-theme="dark"] .hbtn-green{background-color:#B73920;}
-html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .co-chip[aria-pressed="true"],html[data-theme="dark"] #rankWalk5.on{border-color:#B73920;}
+html[data-theme="dark"] .ht-date,html[data-theme="dark"] .badge.hot,html[data-theme="dark"] .ap-now,html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .co-chip[aria-pressed="true"],html[data-theme="dark"] .hbtn-green{background-color:#B73920;}
+html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .co-chip[aria-pressed="true"]{border-color:#B73920;}
 html[data-theme="dark"] .map-view-toggle .chip[aria-pressed="true"]{background-color:#46647A;border-color:#46647A;}
 html[data-theme="dark"] .ap-tab-n{color:#8FAE94;}
 @media(prefers-color-scheme:dark){
-  html:not([data-theme="light"]) .ht-date,html:not([data-theme="light"]) .badge.hot,html:not([data-theme="light"]) .ap-now,html:not([data-theme="light"]) .chip[aria-pressed="true"],html:not([data-theme="light"]) .co-chip[aria-pressed="true"],html:not([data-theme="light"]) #rankWalk5.on,html:not([data-theme="light"]) .hbtn-green{background-color:#B73920;}
-  html:not([data-theme="light"]) .chip[aria-pressed="true"],html:not([data-theme="light"]) .co-chip[aria-pressed="true"],html:not([data-theme="light"]) #rankWalk5.on{border-color:#B73920;}
+  html:not([data-theme="light"]) .ht-date,html:not([data-theme="light"]) .badge.hot,html:not([data-theme="light"]) .ap-now,html:not([data-theme="light"]) .chip[aria-pressed="true"],html:not([data-theme="light"]) .co-chip[aria-pressed="true"],html:not([data-theme="light"]) .hbtn-green{background-color:#B73920;}
+  html:not([data-theme="light"]) .chip[aria-pressed="true"],html:not([data-theme="light"]) .co-chip[aria-pressed="true"]{border-color:#B73920;}
   html:not([data-theme="light"]) .map-view-toggle .chip[aria-pressed="true"]{background-color:#46647A;border-color:#46647A;}
   html:not([data-theme="light"]) .ap-tab-n{color:#8FAE94;}
 }
