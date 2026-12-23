@@ -662,4 +662,10 @@
   <url><loc>https://worelu.com/onsen/shiobara/</loc></url>
   <url><loc>https://worelu.com/onsen/minakami/</loc></url>
   <url><loc>https://worelu.com/onsen/unzen/</loc></url>
+  <url>
+    <loc>https://worelu.com/feature/kaki/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
