@@ -219,7 +219,7 @@ const html = `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${mainCss}</style>
 <style>${supplementCss}</style>
-<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=12"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
+<link rel="stylesheet" href="/assets/worelu-design/editorial.css?v=13"><script defer src="/assets/worelu-design/geography.js?v=1"></script><script defer src="/assets/worelu-design/editorial.js?v=5"></script></head>
 <body>
 ${sprite}
 <header class="topnav">

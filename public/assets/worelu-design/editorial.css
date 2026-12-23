@@ -161,7 +161,8 @@ html[data-theme=dark] .japan-map.wr-geo .region.sel .wr-land{fill:var(--wr-red);
 .guide-hero{overflow:hidden;border-radius:10px;}
 .guide-hero img{max-width:100%;object-fit:cover;}
 .gtab-rail{min-width:0;max-width:100%;}
-.gtab{min-width:0;}
+.gtab{min-width:0;background:var(--wr-paper-raised)!important;border:1px solid var(--wr-rule)!important;border-radius:10px!important;color:var(--wr-navy)!important;box-shadow:var(--wr-shade);}
+.gtab.on{background:var(--wr-red-btn)!important;border-color:var(--wr-red-btn)!important;color:#fff!important;box-shadow:0 3px 8px rgba(142,36,19,.25);}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
 .card,.inn-card{min-width:0;background:var(--wr-paper-raised);border-color:var(--wr-rule)!important;border-radius:12px!important;}
 .inn-card .iphoto,.area-main .card .iphoto{border-radius:11px 11px 0 0;}
