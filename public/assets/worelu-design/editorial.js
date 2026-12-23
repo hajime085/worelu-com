@@ -25,12 +25,14 @@
       const width=(name.length >= 5 ? 285 : name.length === 4 ? 236 : name.length === 3 ? 192 : 150) + (count ? 88 : 0);
       if(x!==ax || y!==ay) g.append(svg("path",{class:"wr-map-leader",d:`M${ax} ${ay} L${x} ${y}`}));
       const wrapper=svg("g",{class:"wr-map-label",transform:`translate(${x} ${y})`});
-      wrapper.append(svg("rect",{x:-width/2,y:-39,width,height:78,rx:22}));
-      wrapper.append(svg("text",{x:count?-27:0,y:15,"text-anchor":"middle"},name));
+      const inner=svg("g",{class:"wr-map-label-in"});
+      inner.append(svg("rect",{x:-width/2,y:-39,width,height:78,rx:22}));
+      inner.append(svg("text",{x:count?-27:0,y:15,"text-anchor":"middle"},name));
       if(count) {
-        wrapper.append(svg("circle",{cx:width/2-44,cy:0,r:30,class:"wr-map-count"}));
-        wrapper.append(svg("text",{x:width/2-44,y:13,"text-anchor":"middle",class:"wr-map-number"},count));
+        inner.append(svg("circle",{cx:width/2-44,cy:0,r:30,class:"wr-map-count"}));
+        inner.append(svg("text",{x:width/2-44,y:13,"text-anchor":"middle",class:"wr-map-number"},count));
       }
+      wrapper.append(inner);
       g.append(wrapper);
     };
     const c=counts();
@@ -45,6 +47,13 @@
       g.replaceChildren(fragment);
       g.classList.add("wr-geo-region");
     }
+    // Follow the site's font-size setting (html[data-fs]): scale each label chip around its anchor.
+    const applyLabelScale=()=>{
+      const fs=parseFloat(getComputedStyle(doc.documentElement).getPropertyValue("--fs")) || 1;
+      qa(".wr-map-label-in",map).forEach(el=>el.setAttribute("transform",`scale(${fs})`));
+    };
+    applyLabelScale();
+    new MutationObserver(applyLabelScale).observe(doc.documentElement,{attributes:true,attributeFilter:["data-fs"]});
     map.setAttribute("viewBox","-35 -25 1400 1540");
     map.setAttribute("aria-label","地方別 日本地図（地方を選択）");
     map.classList.add("wr-geo");
